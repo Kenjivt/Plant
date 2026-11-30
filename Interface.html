@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Groendecor · Serres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F7F4; --kaart:#FFFFFF; --rand:#E6E8E3; --lijn:#EEF0EC; --tekst:#1A211C; --sub:#6B746D; --sub2:#59625B;
+  --groen:#1F5C3B; --groen-licht:#EEF5F0; --ok:#4FA06F; --oogst:#3B6FE0; --oogst-net:#9DBDF6; --oogst-lang:#2346A6; --aandacht:#E7A93D; --probleem:#D6483A;
+  --tegel:48px; --mono:'DM Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tekst);font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+a{color:#2F7D52}
+.mono{font-family:var(--mono)}
+[hidden]{display:none!important}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px 28px;background:#fff;border-bottom:1px solid var(--rand)}
+.merk{display:flex;align-items:center;gap:14px;margin-right:auto;min-width:0}
+.logo{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--groen);white-space:nowrap}
+.streep{width:1px;height:24px;background:var(--rand)}
+.serrekeuze{position:relative}
+.serreknop{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--rand);border-radius:10px;background:#fff;font-weight:600;font-size:15px;max-width:60vw}
+.serreknop .sub{font-weight:400;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu{position:absolute;left:0;top:52px;width:300px;padding:6px;background:#fff;border:1px solid var(--rand);border-radius:12px;box-shadow:0 12px 32px rgba(26,33,28,.12);z-index:30}
+.menu button{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 10px;border:0;border-radius:8px;background:#fff;text-align:left}
+.menu button:hover{background:#F3F5F1}
+.menu button.actief{background:var(--groen-licht)}
+.menu .m1{display:block;font-size:15px;font-weight:600}
+.menu .m2{display:block;font-size:13px;color:var(--sub)}
+.menu hr{border:0;height:1px;background:var(--lijn);margin:6px 4px}
+.menu .toevoegen{color:var(--groen);font-weight:600;min-height:44px}
+.cijfers{display:flex;flex-wrap:wrap;gap:8px}
+.pil-knop{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--rand);border-radius:999px;background:#fff}
+.pil-knop:hover,.ikoon:hover,.serreknop:hover{border-color:#C9CFC8}
+.stip{width:8px;height:8px;border-radius:50%;flex:none}
+.pil-knop .w{font-family:var(--mono);font-size:15px}
+.pil-knop .l{font-size:14px;color:var(--sub)}
+.acties{display:flex;gap:8px}
+.ikoon{width:44px;height:44px;border:1px solid var(--rand);border-radius:12px;background:#fff;color:#3F4842;display:flex;align-items:center;justify-content:center}
+.primair{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--groen);color:#fff;font-weight:600;font-size:15px}
+
+/* raster */
+main{display:flex;justify-content:center;padding:48px 28px 72px}
+.scroll{max-width:100%;overflow-x:auto;padding-bottom:8px}
+.rooster{display:flex;flex-direction:column;gap:34px;width:max-content}
+.paar{display:flex;flex-direction:column;gap:12px}
+.rooster.klein{--tegel:40px}
+.rijlijn{display:flex;align-items:center;gap:36px}
+.rijlabel{width:28px;text-align:right;font-family:var(--mono);font-size:13px;color:var(--sub)}
+.node{position:relative;display:flex;gap:8px;padding:6px;border-radius:14px}
+.node.koud{box-shadow:inset 0 0 0 1.5px var(--aandacht);background:#FCF1DC}
+.kolnr{width:var(--tegel);text-align:center;font-family:var(--mono);font-size:12px;color:#7C857E}
+.koudlabel{position:absolute;left:10px;top:-9px;padding:0 6px;border-radius:999px;background:#FCF1DC;font-family:var(--mono);font-size:11px;line-height:16px;color:#8A5A0B;white-space:nowrap}
+.tegel{width:var(--tegel);height:var(--tegel);padding:0;border:0;border-radius:10px;display:flex;align-items:center;justify-content:center;transition:transform .1s}
+.tegel:hover{transform:scale(1.06)}
+.tegel:focus-visible{outline:3px solid var(--tekst);outline-offset:2px}
+.tegel.ok{background:var(--ok)}
+.tegel.oogst{background:var(--oogst-net)}
+.tegel.oogst2{background:var(--oogst-lang)}
+.tegel.aandacht{background:var(--aandacht)}
+.tegel.probleem{background:var(--probleem)}
+.tegel.leeg{background:#fff;border:1.5px dashed #B9C0BB}
+.tegel.nieuw{background:#E7F4EC;border:1.5px solid var(--ok)}
+.tegel.mini{width:32px;height:32px;border-radius:8px;flex:none;cursor:default}
+.tegel.mini:hover{transform:none}
+
+/* lade (tray-detail) */
+.achtergrond{position:fixed;inset:0;background:rgba(26,33,28,.18);z-index:40}
+.lade{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:100%;background:var(--bg);z-index:41;box-shadow:-12px 0 40px rgba(26,33,28,.12);overflow-y:auto}
+.lade-binnen{min-height:100%;display:flex;flex-direction:column;gap:22px;padding:20px 22px 28px}
+.kop{display:flex;align-items:center;gap:14px}
+.rond{width:44px;height:44px;flex:none;border:1px solid var(--rand);border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center}
+.t1{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.t2{font-size:13px;color:var(--sub)}
+.pil{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.pil::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pil.ok{background:#E7F4EC;color:#2D6B45}
+.pil.nieuw{background:#E7F4EC;color:#2D6B45}
+.pil.oogst{background:#E9EFFC;color:#234AA5}
+.pil.oogst2{background:#DDE5F8;color:#1A3480}
+.pil.aandacht{background:#FCF1DC;color:#7A4E07}
+.pil.probleem{background:#FBE9E7;color:#A3271B}
+.groot{display:flex;align-items:baseline;gap:10px;margin-top:14px}
+.groot .mono{font-size:56px;letter-spacing:-.03em;line-height:1}
+.groot .lbl{font-size:18px;color:#3F4842}
+.klein{font-size:13px;color:var(--sub)}
+.c{text-align:center}
+.melding{padding:12px 14px;border-radius:14px;font-size:14px;line-height:1.45}
+.melding.aandacht{background:#FCF1DC;color:#5C3C06}
+.melding.probleem{background:#FBE9E7;color:#7A1D14}
+.melding button{margin-top:10px;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:#fff;font-weight:600}
+.kaart{background:#fff;border:1px solid var(--rand);border-radius:16px;overflow:hidden}
+.metingen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.meting{padding:14px 16px}
+.meting:nth-child(1),.meting:nth-child(2){border-bottom:1px solid var(--lijn)}
+.meting:nth-child(odd){border-right:1px solid var(--lijn)}
+.meting .n{font-size:13px;color:var(--sub)}
+.meting .w{font-family:var(--mono);font-size:22px;margin-top:2px}
+.rijtje{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.twee{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.schakel{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px;border:1px solid var(--rand);border-radius:14px;background:#fff;font-size:15px}
+.schakel.hand{border-color:var(--groen);box-shadow:inset 0 0 0 1px var(--groen)}
+.linkknop{border:0;background:none;color:var(--groen);font-weight:600;padding:10px 0;min-height:44px}
+.modus{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.vul{flex:1}
+#v-melding:empty{display:none}
+.knop{height:56px;border:0;border-radius:16px;color:#fff;font-size:17px;font-weight:600;width:100%}
+.knop.blauw{background:var(--oogst)}
+.knop.groen{background:var(--groen)}
+.knop:disabled{opacity:.5;cursor:default}
+h2.titel{margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em}
+.lijst{border:0;margin:0;padding:0}
+.lijst legend{font-size:13px;color:var(--sub);padding:0;margin-bottom:8px}
+.optie{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 16px;cursor:pointer}
+.optie + .optie{border-top:1px solid var(--lijn)}
+.optie:has(input:checked){background:var(--groen-licht)}
+.optie input{width:20px;height:20px;margin:0;accent-color:var(--groen)}
+.optie .a{display:block;font-size:16px;font-weight:600}
+.optie .b{display:block;font-size:13px;color:var(--sub2)}
+.veld{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px}
+.info{display:flex;align-items:center;gap:10px;font-size:14px;color:#3F4842}
+
+/* popover */
+.pop{position:fixed;z-index:35;width:320px;max-width:calc(100vw - 24px);padding:16px;background:#fff;border:1px solid var(--rand);border-radius:14px;box-shadow:0 12px 32px rgba(26,33,28,.12);font-size:14px;line-height:1.5}
+.pop h3{margin:0 0 6px;font-size:15px}
+.pop .r{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--lijn)}
+.pop .r:first-of-type{border-top:0}
+.pop .knop{height:44px;font-size:15px;margin-top:10px;border-radius:12px}
+.leg{display:flex;align-items:center;gap:10px;padding:4px 0}
+.leg .tegel{width:20px;height:20px;border-radius:5px;cursor:default}
+.leg .tegel:hover{transform:none}
+.traylink{border:0;background:none;padding:4px 0;color:var(--groen);font-weight:600;text-align:left}
+
+/* scanner */
+.scherm{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;gap:16px;padding:20px max(20px,calc((100vw - 520px) / 2))}
+.scan-kop{display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:600}
+.camera{flex:1;min-height:260px;border-radius:24px;background:#1A211C;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#C9D3CC;text-align:center;padding:0}
+.camera video{object-fit:cover}
+.typ{display:flex;flex-direction:column;gap:8px}
+.typ label{font-size:13px;color:var(--sub)}
+.typ .rij{display:flex;gap:8px}
+.typ input{flex:1;min-width:0;height:48px;padding:0 14px;border:1px solid var(--rand);border-radius:12px;background:#fff;font-family:var(--mono);font-size:16px;text-transform:uppercase}
+.vierkant{width:48px;height:48px;border:0;border-radius:12px;background:var(--groen);color:#fff;display:flex;align-items:center;justify-content:center}
+
+/* qr-pagina */
+.qrpagina{position:fixed;inset:0;z-index:45;background:var(--bg);overflow:auto;padding:24px 28px}
+.qrkop{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:8px}
+.qrkop h2{margin:0 auto 0 0;font-size:22px}
+.qrraster{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:16px}
+.qrkaart{background:#fff;border:1px solid var(--rand);border-radius:12px;padding:12px;text-align:center;break-inside:avoid}
+.qrkaart svg{width:120px;height:120px}
+.qrkaart .id{font-family:var(--mono);font-size:14px;margin-top:6px}
+.qrkaart .w{font-size:12px;color:var(--sub)}
+.waarschuwing{padding:12px 14px;border-radius:12px;background:#FCF1DC;color:#5C3C06;font-size:14px;margin-top:8px}
+
+/* dialoog, toast, sync */
+dialog{border:0;border-radius:18px;padding:22px;width:380px;max-width:calc(100vw - 24px);box-shadow:0 24px 60px rgba(26,33,28,.25)}
+dialog::backdrop{background:rgba(26,33,28,.3)}
+dialog h3{margin:0 0 14px;font-size:20px}
+.form{display:flex;flex-direction:column;gap:12px}
+.form label{font-size:13px;color:var(--sub);display:flex;flex-direction:column;gap:6px}
+.form input,.form select{height:46px;padding:0 12px;border:1px solid var(--rand);border-radius:10px;background:#fff;font-size:16px;color:var(--tekst)}
+.form .knoppen{display:flex;gap:8px;margin-top:6px}
+.form .knoppen button{flex:1;height:46px;border-radius:12px;font-weight:600;border:1px solid var(--rand);background:#fff}
+.form .knoppen .ja{background:var(--groen);color:#fff;border:0}
+.fout{color:#A3271B;font-size:13px;min-height:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--tekst);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;max-width:calc(100vw - 32px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.sync{position:fixed;left:16px;bottom:14px;z-index:10;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);background:rgba(255,255,255,.85);padding:6px 10px;border-radius:999px;border:1px solid var(--rand)}
+
+@media (max-width:760px){
+  :root{--tegel:34px}
+  .rooster.klein{--tegel:30px}
+  .top{position:static;padding:12px 14px}
+  .logo{font-size:19px}
+  .pil-knop{padding:0 10px;min-height:40px}
+  .pil-knop .l{font-size:12px}
+  .rijlijn{gap:18px}
+  .rooster{gap:24px}
+  .paar{gap:8px}
+  .node{gap:5px;padding:4px}
+  main{padding:28px 12px 72px;justify-content:flex-start}
+  .tegel{border-radius:8px}
+  .tegel svg{width:14px;height:14px}
+  .lade{width:100%}
+}
+@media print{
+  body *{visibility:hidden}
+  .qrpagina,.qrpagina *{visibility:visible}
+  .qrpagina{position:absolute;inset:0;padding:0;background:#fff}
+  .noprint{display:none!important}
+  .qrraster{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="merk">
+    <span class="logo">Groendecor</span>
+    <span class="streep" aria-hidden="true"></span>
+    <div class="serrekeuze">
+      <button id="serreKnop" class="serreknop" aria-haspopup="true" aria-expanded="false">
+        <span id="serreNaam">Serre</span><span id="serreSub" class="sub"></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3F4842" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div id="serreMenu" class="menu" role="menu" hidden></div>
+    </div>
+  </div>
+  <nav id="cijfers" class="cijfers" aria-label="Kerncijfers"></nav>
+  <div class="acties">
+    <button id="btnLegende" class="ikoon" aria-label="Legende tonen">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+    </button>
+    <button id="btnInst" class="ikoon" aria-label="Instellingen">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+    </button>
+    <button id="btnScan" class="primair" aria-label="QR-code scannen">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 12h8"/></svg>
+      Scannen
+    </button>
+  </div>
+</header>
+
+<main><div class="scroll"><div id="raster"></div></div></main>
+
+<div id="achtergrond" class="achtergrond" hidden></div>
+<aside id="lade" class="lade" hidden aria-label="Tray"><div id="ladeInhoud" class="lade-binnen"></div></aside>
+<div id="pop" class="pop" hidden></div>
+
+<div id="scanner" class="scherm" hidden>
+  <div class="scan-kop">
+    <button class="rond" id="scanSluit" aria-label="Terug">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <span>Scannen</span><span style="width:44px"></span>
+  </div>
+  <div id="reader" class="camera">Camera starten…</div>
+  <div id="scanTekst" class="klein">Richt de camera op de QR-code vooraan op de tray.</div>
+  <form id="scanForm" class="typ">
+    <label for="scanId">Of typ het tray-ID</label>
+    <div class="rij">
+      <input id="scanId" placeholder="S1-R05-T15" autocomplete="off">
+      <button class="vierkant" aria-label="Tray openen">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </form>
+</div>
+
+<section id="qrPagina" class="qrpagina" hidden>
+  <div class="qrkop noprint">
+    <button class="rond" id="qrTerug" aria-label="Terug">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <h2 id="qrTitel">QR-codes</h2>
+    <button class="primair" id="qrPrint">Afdrukken</button>
+  </div>
+  <div id="qrUitleg" class="klein noprint"></div>
+  <div id="qrRaster" class="qrraster"></div>
+</section>
+
+<dialog id="dlg"></dialog>
+<div id="toast" class="toast" hidden role="status"></div>
+<div id="sync" class="sync"><span class="stip" id="syncStip"></span><span id="syncTekst">Laden…</span></div>
+
+<script type="module">
+/* =====================================================================
+   INSTELLINGEN
+   firebase: plak hier de config van je Firebase-project (zie uitleg).
+   Leeg (null) = lokale modus: alles werkt, maar alleen op dit toestel.
+   ===================================================================== */
+const CONFIG = {
+  firebase: {
+    apiKey: "AIzaSyDOBP4gqNB_eDP2QKWLOAMZr7WtTgQm1CM",
+    authDomain: "plant-b7b97.firebaseapp.com",
+    projectId: "plant-b7b97",
+    storageBucket: "plant-b7b97.firebasestorage.app",
+    messagingSenderId: "410009444884",
+    appId: "1:410009444884:web:9d83eea83987af9d2c7d01",
+    measurementId: "G-03SVSL44VW"
+  },
+  basisUrl: null,           // optioneel: vast webadres voor de QR-codes (anders het huidige adres)
+  pincode: '1234',          // admin-pincode voor bestellingen (demo)
+  levertijdDagen: 5,        // levertijd concentraat
+};
+
+const LS_KEY = 'groendecor_demo_v1';
+const FIREBASE_VERSIE = '10.14.1';
+const LIB_QR_SCAN = 'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';
+const LIB_QR_MAAK = 'https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js';
+
+const SOORTEN = {
+  radijs:     { naam: 'Radijs',     dagen: 8.5, doel: 6, info: '7–10 dagen · oogst op 6–8 cm' },
+  tuinkers:   { naam: 'Tuinkers',   dagen: 6,   doel: 4, info: '5–7 dagen · oogst op 3–5 cm' },
+  erwt:       { naam: 'Erwt',       dagen: 12,  doel: 9, info: '10–14 dagen · oogst op 8–10 cm' },
+  zonnebloem: { naam: 'Zonnebloem', dagen: 10,  doel: 7, info: '8–12 dagen · oogst op 6–8 cm' },
+};
+const NAAM = { ok: 'Groeit normaal', oogst: 'Net oogstklaar', oogst2: 'Al ≥ 1 dag oogstklaar', aandacht: 'Groei loopt achter', probleem: 'Verstopping', leeg: 'Leeg', nieuw: 'Nieuw' };
+const ICOON = {
+  oogst: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C3D8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
+  oogst2: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
+  probleem: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 6v8M12 18v.5"/></svg>',
+  nieuw: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F7D52" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>',
+};
+const KLEUR = { ok: '#4FA06F', oogst: '#3B6FE0', aandacht: '#E7A93D', probleem: '#D6483A' };
+
+/* ---------- hulpjes ---------- */
+const $ = (s) => document.querySelector(s);
+const pad = (n) => String(n).padStart(2, '0');
+const trayId = (sid, r, t) => `${sid}-R${pad(r)}-T${pad(t)}`;
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const komma = (x, d = 1) => x.toFixed(d).replace('.', ',');
+function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { let s = hash(String(seed)) || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+function parseId(tekst) {
+  const m = /(?:(S\d+)\s*-\s*)?R\s*(\d+)\s*-\s*T\s*(\d+)/i.exec(String(tekst || ''));
+  if (!m) return null;
+  const sid = (m[1] || huidigeSerreId() || 'S1').toUpperCase();
+  return { sid, r: +m[2], t: +m[3], id: trayId(sid, +m[2], +m[3]) };
+}
+function geldig(p) {
+  const s = p && Store.data.serres[p.sid];
+  return !!s && p.r >= 1 && p.r <= s.rijen && p.t >= 1 && p.t <= s.nodes * 6;
+}
+function laadScript(src) {
+  return new Promise((ok, nok) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => nok(new Error('kan ' + src + ' niet laden')); document.head.appendChild(s); });
+}
+let toastTimer;
+function toast(tekst) { const t = $('#toast'); t.textContent = tekst; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 3500); }
+
+/* =====================================================================
+   OPSLAG: lokaal (localStorage) of gedeeld (Firebase Firestore)
+   Er wordt alleen opgeslagen wat de kweker doet (zaaien, oogsten, override).
+   De metingen zelf worden overal hetzelfde berekend (simulatie).
+   ===================================================================== */
+const Store = {
+  data: { serres: {}, trays: {}, inst: {} },
+  mode: 'laden',
+  luisteraars: [],
+  op(fn) { this.luisteraars.push(fn); },
+  meld() { this.luisteraars.forEach((f) => f()); },
+
+  async start() {
+    if (CONFIG.firebase && CONFIG.firebase.projectId) {
+      try { await this.startFirebase(); return; }
+      catch (e) { console.error(e); toast('Firebase lukt niet, de app werkt nu lokaal.'); }
+    }
+    this.startLokaal();
+  },
+
+  startLokaal() {
+    this.mode = 'lokaal';
+    const lees = () => { try { const d = JSON.parse(localStorage.getItem(LS_KEY)); if (d && d.serres) this.data = d; } catch (e) { /* leeg */ } };
+    lees();
+    if (!Object.keys(this.data.serres).length) { this.data = maakDemo(); this.bewaar(); }
+    window.addEventListener('storage', (e) => { if (e.key === LS_KEY) { lees(); this.meld(); } });
+    this.meld();
+  },
+  bewaar() { try { localStorage.setItem(LS_KEY, JSON.stringify(this.data)); } catch (e) { /* vol */ } },
+
+  async startFirebase() {
+    const fa = await import(`https://www.gstatic.com/firebasejs/${FIREBASE_VERSIE}/firebase-app.js`);
+    const fs = await import(`https://www.gstatic.com/firebasejs/${FIREBASE_VERSIE}/firebase-firestore.js`);
+    const app = fa.initializeApp(CONFIG.firebase);
+    const db = fs.getFirestore(app);
+    this.fs = fs; this.db = db;
+    // wachten tot serres én trays er zijn, zodat een gescande tray meteen juist toont
+    await new Promise((klaar, fout) => {
+      let serresKlaar = false, traysKlaar = false;
+      const check = () => { if (serresKlaar && traysKlaar) klaar(); };
+      fs.onSnapshot(fs.collection(db, 'serres'), (snap) => {
+        const s = {}; snap.forEach((d) => (s[d.id] = d.data())); this.data.serres = s;
+        this.mode = 'gedeeld';
+        if (!serresKlaar) {
+          if (snap.empty && !this.geseed) { this.geseed = true; this.seed(); return; }  // lege database: eerst demodata
+          serresKlaar = true; check();
+        }
+        this.meld();
+      }, (e) => { if (!serresKlaar) fout(e); else console.error(e); });
+      fs.onSnapshot(fs.collection(db, 'trays'), (snap) => {
+        const t = {}; snap.forEach((d) => (t[d.id] = d.data())); this.data.trays = t;
+        if (!traysKlaar) { traysKlaar = true; check(); }
+        this.meld();
+      }, (e) => { if (!traysKlaar) fout(e); else console.error(e); });
+    });
+    fs.onSnapshot(fs.doc(db, 'instellingen', 'kwekerij'), (d) => { this.data.inst = d.exists() ? d.data() : {}; this.meld(); });
+  },
+
+  async seed() {
+    const demo = maakDemo();
+    if (this.mode !== 'gedeeld') { this.data = demo; this.bewaar(); this.meld(); return; }
+    const { fs, db } = this;
+    const b = fs.writeBatch(db);
+    Object.entries(demo.serres).forEach(([id, s]) => b.set(fs.doc(db, 'serres', id), s));
+    Object.entries(demo.trays).forEach(([id, t]) => b.set(fs.doc(db, 'trays', id), t));
+    b.set(fs.doc(db, 'instellingen', 'kwekerij'), demo.inst);
+    await b.commit();
+  },
+  async reset() {
+    if (this.mode !== 'gedeeld') { this.data = maakDemo(); this.bewaar(); this.meld(); return; }
+    const { fs, db } = this;
+    const b = fs.writeBatch(db);
+    Object.keys(this.data.trays).forEach((id) => b.delete(fs.doc(db, 'trays', id)));
+    Object.keys(this.data.serres).forEach((id) => b.delete(fs.doc(db, 'serres', id)));
+    await b.commit();
+    await this.seed();
+  },
+  schrijf(pad, id, waarde, merge = false) {
+    const { fs, db } = this;
+    const ref = fs.doc(db, pad, id);
+    const p = waarde === null ? fs.deleteDoc(ref) : merge ? fs.setDoc(ref, waarde, { merge: true }) : fs.setDoc(ref, waarde);
+    p.catch((e) => { console.error(e); toast('Opslaan mislukt: ' + e.code); });
+  },
+  zetTray(id, t) { this.data.trays[id] = t; if (this.mode === 'gedeeld') this.schrijf('trays', id, t); else this.bewaar(); this.meld(); },
+  wisTray(id) { delete this.data.trays[id]; if (this.mode === 'gedeeld') this.schrijf('trays', id, null); else this.bewaar(); this.meld(); },
+  zetSerre(id, s) { this.data.serres[id] = s; if (this.mode === 'gedeeld') this.schrijf('serres', id, s); else this.bewaar(); this.meld(); },
+  zetInst(obj) { this.data.inst = { ...this.data.inst, ...obj }; if (this.mode === 'gedeeld') this.schrijf('instellingen', 'kwekerij', obj, true); else this.bewaar(); this.meld(); },
+};
+
+/* ---------- demodata ---------- */
+function maakDemo() {
+  const nu = Date.now(), dag = 120000;
+  const serres = {
+    S1: { naam: 'Serre 1', sub: 'Radijs & tuinkers', rijen: 6, nodes: 3, koud: [10], volg: 1 },
+    S2: { naam: 'Serre 2', sub: 'Erwt & zonnebloem', rijen: 4, nodes: 2, koud: [], volg: 2 },
+    S3: { naam: 'Serre 3', sub: 'Opkweek', rijen: 3, nodes: 4, koud: [], volg: 3 },
+  };
+  const plan = {
+    S1: { leeg: ['1-5', '2-11', '2-12', '3-3', '4-17', '6-1', '6-2', '6-9'], oogst: ['1-14', '3-8', '6-12'], oogst2: ['2-2', '6-13'], verstopt: ['2-7'], traag: ['5-3'], nieuw: ['5-15'], soort: (r) => (r <= 4 ? 'radijs' : 'tuinkers') },
+    S2: { leeg: ['1-3', '3-10', '4-11', '4-12'], oogst: ['2-5'], oogst2: ['2-6', '3-1'], verstopt: [], traag: ['4-2'], nieuw: ['1-8'], soort: (r) => (r <= 2 ? 'erwt' : 'zonnebloem') },
+    S3: { leeg: ['1-1', '1-2', '2-20', '3-24'], oogst: ['1-12', '3-15'], oogst2: ['2-7', '3-16'], verstopt: ['2-18'], traag: [], nieuw: ['3-3'], soort: (r) => ['radijs', 'tuinkers', 'radijs'][r - 1] },
+  };
+  const trays = {};
+  for (const [sid, s] of Object.entries(serres)) {
+    const p = plan[sid];
+    for (let r = 1; r <= s.rijen; r++) {
+      for (let t = 1; t <= s.nodes * 6; t++) {
+        const k = r + '-' + t;
+        if (p.leeg.includes(k)) continue;
+        const soort = p.soort(r), sp = SOORTEN[soort], rr = rng(sid + k), x = rr(), groei = 0.92 + rr() * 0.16;
+        const fCond = s.koud.includes((r - 1) * s.nodes + Math.ceil(t / 6)) ? 0.7 : 1;
+        const klaarVanaf = (sp.dagen - fCond) / (fCond * groei);   // leeftijd waarop de AI 'oogstklaar' zegt
+        let leeftijd = 0.8 + x * sp.dagen * 0.6;
+        if (p.oogst.includes(k)) leeftijd = klaarVanaf + 0.3;      // net klaar
+        if (p.oogst2.includes(k)) leeftijd = klaarVanaf + 1.6;     // al langer klaar
+        if (p.nieuw.includes(k)) leeftijd = 0.1;
+        if (p.traag.includes(k)) leeftijd = sp.dagen * 0.55;
+        trays[trayId(sid, r, t)] = { serre: sid, rij: r, tray: t, soort, groei: +groei.toFixed(3), gezaaid: Math.round(nu - leeftijd * dag),
+          traag: p.traag.includes(k), verstopt: p.verstopt.includes(k), klep: null, lamp: null };
+      }
+    }
+  }
+  return { serres, trays, inst: { dagMs: dag, voorraadL: 6.2, voorraadT: nu, bestelling: null } };
+}
+
+/* =====================================================================
+   SIMULATIE (zelfde idee als het prototype: groei als S-curve,
+   klep open onder 40 % vocht, AI-voorspelling, verstopping, te koud)
+   ===================================================================== */
+const dagMs = () => Store.data.inst?.dagMs || 120000;
+function curve(sp) { const k = 6 / sp.dagen, t0 = 0.55 * sp.dagen, L = sp.doel * (1 + Math.exp(-k * (sp.dagen - t0))); return { k, t0, L }; }
+function hoogte(sp, a) { const { k, t0, L } = curve(sp); return L / (1 + Math.exp(-k * (a - t0))); }
+function leeftijdVoor(sp, h) { const { k, t0, L } = curve(sp); const hh = Math.min(Math.max(h, 0.01), L * 0.999); return t0 - Math.log(L / hh - 1) / k; }
+
+function voorraad(nu) {
+  const i = Store.data.inst || {}, D = dagMs();
+  const bezet = Object.keys(Store.data.trays).length;
+  const verbruik = Math.max(0.2, bezet * 0.007);
+  let v = (i.voorraadL ?? 6.2) - verbruik * Math.max(0, (nu - (i.voorraadT ?? nu)) / D);
+  let onderweg = null;
+  if (i.bestelling) {
+    const sinds = (nu - i.bestelling.op) / D;
+    if (sinds >= CONFIG.levertijdDagen) v += i.bestelling.liters; else onderweg = CONFIG.levertijdDagen - sinds;
+  }
+  v = Math.max(0, v);
+  return { liters: v, verbruik, dagen: v / verbruik, onderweg };
+}
+function ecOp(tijd) { return voorraad(tijd).liters <= 0 ? 0.35 : 1.0 + 0.05 * Math.sin(tijd / 420000); }
+function ecMeting(nu) { const t = Math.floor(nu / 300000) * 300000; return { waarde: ecOp(t), minuten: Math.floor((nu - t) / 60000) }; }
+
+function sim(t, nu) {
+  const sp = SOORTEN[t.soort] || SOORTEN.radijs, D = dagMs();
+  const s = Store.data.serres[t.serre] || { nodes: 3, koud: [] };
+  const node = (t.rij - 1) * s.nodes + Math.ceil(t.tray / 6);
+  const koud = (s.koud || []).includes(node);
+  const r = rng(`${t.serre}-${t.rij}-${t.tray}-${t.gezaaid}`), r1 = r(), r2 = r(), r3 = r();
+  const leeftijd = Math.max(0, (nu - t.gezaaid) / D);
+  const ecLaag = ecMeting(nu).waarde < 0.6;
+  const fCond = koud ? 0.7 : 1;
+  const f = fCond * (t.traag ? 0.55 : (t.groei ?? 0.92 + r1 * 0.16)) * (ecLaag ? 0.8 : 1);
+  const h = hoogte(sp, leeftijd * f), hV = hoogte(sp, leeftijd * fCond);
+  const aiDagen = h >= sp.doel ? 0 : Math.max(0, (sp.dagen - leeftijdVoor(sp, h)) / fCond);
+  const dagenKlaar = Math.max(0, leeftijd - (sp.dagen - fCond) / f);   // hoe lang al oogstklaar
+  const temp = koud ? 14.1 : 20.6 + rng(t.serre + 'node' + node)() * 1.4;
+
+  let vocht, klep;
+  if (t.verstopt) { vocht = 31 + r2 * 3; klep = 'dicht'; }
+  else if (t.klep === 'open') { vocht = 78; klep = 'open'; }
+  else {
+    const fr = ((nu / D) / 0.6 + r2) % 1;
+    if (fr < 0.88) { vocht = 74 - 36 * fr / 0.88; klep = 'dicht'; } else { vocht = 38 + 36 * (fr - 0.88) / 0.12; klep = 'open'; }
+    if (t.klep === 'dicht') { klep = 'dicht'; vocht = Math.max(22, vocht - 8); }
+  }
+  const fase = ((nu / D) + r3 * 0.08) % 1;
+  const licht = 28 + 52 * Math.max(0, Math.sin(Math.PI * fase));
+  const lamp = t.lamp || (licht < 50 ? 'aan' : 'uit');
+
+  let status = 'ok', melding = null;
+  if (t.verstopt) {
+    status = 'probleem';
+    melding = { soort: 'probleem', tekst: 'Verstopping: de klep stond 60 s open, maar het vocht steeg niet. De klep is dicht gezet. Check de leiding, de druppelaar en de filter.', knop: 'Opgelost' };
+  } else if (h >= sp.doel * 0.98 || aiDagen <= 1) {
+    status = dagenKlaar >= 1 ? 'oogst2' : 'oogst';
+  } else if (leeftijd > 1.5 && h < 0.7 * hV) {
+    status = 'aandacht';
+    melding = { soort: 'aandacht', tekst: ecLaag ? 'Groei loopt achter én de EC in de tank is te laag: check de doseerder en het concentraat.' : 'Groei loopt achter op de AI-verwachting, terwijl water, licht, temperatuur en EC in orde zijn. Check deze tray: zaad, ziekte of een verstopte druppelaar.' };
+  } else if (leeftijd < 1) {
+    status = 'nieuw';
+  }
+  if (koud && !melding) melding = { soort: 'aandacht', tekst: `Node ${node} is te koud (14,1 °C). De groei gaat trager; de AI houdt daar rekening mee.` };
+  return { sp, node, koud, leeftijd, h, hV, aiDagen, dagenKlaar, temp, vocht, klep, licht, lamp, status, melding, fCond };
+}
+
+/* =====================================================================
+   SCHERM
+   ===================================================================== */
+let serreId = localStorage.getItem('gd_serre') || 'S1';
+function huidigeSerreId() { return Store.data.serres[serreId] ? serreId : (Object.keys(Store.data.serres).sort(sorteerSerres)[0] || null); }
+function sorteerSerres(a, b) { return (Store.data.serres[a]?.volg ?? 99) - (Store.data.serres[b]?.volg ?? 99) || a.localeCompare(b, undefined, { numeric: true }); }
+function kiesSerre(id) { if (Store.data.serres[id] && id !== serreId) { serreId = id; localStorage.setItem('gd_serre', id); renderAlles(); } }
+
+function statusVan(id, nu) { const t = Store.data.trays[id]; return t ? sim(t, nu).status : 'leeg'; }
+
+/* ---- serre-keuze ---- */
+function renderSerreKnop() {
+  const s = Store.data.serres[huidigeSerreId()];
+  $('#serreNaam').textContent = s ? s.naam : 'Geen serre';
+  $('#serreSub').textContent = s ? s.sub || '' : '';
+}
+function toonMenu() {
+  const m = $('#serreMenu'), sid = huidigeSerreId();
+  m.innerHTML = Object.keys(Store.data.serres).sort(sorteerSerres).map((id) => {
+    const s = Store.data.serres[id];
+    return `<button role="menuitem" data-serre="${esc(id)}" class="${id === sid ? 'actief' : ''}"><span style="flex:1"><span class="m1">${esc(s.naam)} <span style="font-weight:400;color:var(--sub)">· ${esc(s.sub || '')}</span></span><span class="m2">${s.rijen} rijen × ${s.nodes * 6} trays</span></span>${id === sid ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F5C3B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>' : ''}</button>`;
+  }).join('') + '<hr><button role="menuitem" class="toevoegen" data-serre="+"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Serre toevoegen</button>';
+  m.hidden = false; $('#serreKnop').setAttribute('aria-expanded', 'true');
+}
+function verbergMenu() { $('#serreMenu').hidden = true; $('#serreKnop').setAttribute('aria-expanded', 'false'); }
+
+/* ---- kerncijfers ---- */
+function serreTellers(sid, nu) {
+  const s = Store.data.serres[sid]; if (!s) return { totaal: 0, bezet: 0, oogst: [] };
+  const totaal = s.rijen * s.nodes * 6; let bezet = 0; const oogst = [];
+  for (const [id, t] of Object.entries(Store.data.trays)) if (t.serre === sid) { bezet++; const st = sim(t, nu).status; if (st === 'oogst' || st === 'oogst2') oogst.push(id); }
+  return { totaal, bezet, oogst };
+}
+function renderCijfers() {
+  const nu = Date.now(), sid = huidigeSerreId(), tel = serreTellers(sid, nu), ec = ecMeting(nu), vr = voorraad(nu);
+  const ecOk = ec.waarde >= 0.8 && ec.waarde <= 1.5;
+  const vrKleur = vr.dagen <= 1 ? KLEUR.probleem : vr.dagen <= CONFIG.levertijdDagen && !vr.onderweg ? KLEUR.aandacht : KLEUR.ok;
+  const items = [
+    { k: 'bezet', w: `${tel.bezet}/${tel.totaal}`, l: 'bezet', c: KLEUR.ok },
+    { k: 'oogst', w: String(tel.oogst.length), l: 'oogstklaar', c: KLEUR.oogst },
+    { k: 'ec', w: komma(ec.waarde, 2), l: 'EC', c: ecOk ? KLEUR.ok : KLEUR.probleem },
+    { k: 'conc', w: `${Math.floor(vr.dagen)} d`, l: 'concentraat', c: vrKleur },
+  ];
+  const nav = $('#cijfers');
+  if (nav.children.length !== items.length) {
+    nav.innerHTML = items.map((i) => `<button class="pil-knop" data-pop="${i.k}"><span class="stip"></span><span class="w"></span><span class="l"></span></button>`).join('');
+  }
+  items.forEach((i, n) => {
+    const b = nav.children[n];
+    b.querySelector('.stip').style.background = i.c;
+    b.querySelector('.w').textContent = i.w;
+    b.querySelector('.l').textContent = i.l;
+    b.setAttribute('aria-label', `${i.w} ${i.l}, details tonen`);
+  });
+}
+
+/* ---- raster ---- */
+let rasterSleutel = '';
+function renderRaster() {
+  const sid = huidigeSerreId(), s = Store.data.serres[sid], el = $('#raster');
+  if (!s) { el.innerHTML = '<p class="klein">Nog geen serre. Maak er een via het menu bovenaan.</p>'; rasterSleutel = ''; return; }
+  const sleutel = `${sid}|${s.rijen}|${s.nodes}|${(s.koud || []).join(',')}`;
+  if (sleutel !== rasterSleutel) {
+    rasterSleutel = sleutel;
+    const klein = s.nodes * 6 > 18;
+    let h = `<div class="rooster${klein ? ' klein' : ''}"><div class="rijlijn" aria-hidden="true"><div class="rijlabel"></div>`;
+    for (let k = 0; k < s.nodes; k++) h += `<div class="node" style="padding-top:0;padding-bottom:0">${[1, 2, 3, 4, 5, 6].map((i) => `<div class="kolnr">${k * 6 + i}</div>`).join('')}</div>`;
+    h += '</div>';
+    for (let r = 1; r <= s.rijen; r++) {
+      if (r % 2 === 1) h += '<div class="paar">';   // rijen per twee, met een pad ertussen
+      h += `<div class="rijlijn"><div class="rijlabel">R${r}</div>`;
+      for (let k = 0; k < s.nodes; k++) {
+        const nr = (r - 1) * s.nodes + k + 1, koud = (s.koud || []).includes(nr);
+        h += `<div class="node${koud ? ' koud' : ''}">`;
+        for (let i = 1; i <= 6; i++) h += `<button class="tegel" data-id="${trayId(sid, r, k * 6 + i)}" data-r="${r}" data-t="${k * 6 + i}"></button>`;
+        if (koud) h += `<span class="koudlabel">node ${nr} · 14,1 °C</span>`;
+        h += '</div>';
+      }
+      h += '</div>';
+      if (r % 2 === 0 || r === s.rijen) h += '</div>';
+    }
+    el.innerHTML = h + '</div>';
+  }
+  const nu = Date.now();
+  el.querySelectorAll('.tegel').forEach((b) => {
+    const st = statusVan(b.dataset.id, nu);
+    if (b.dataset.st !== st) {
+      b.dataset.st = st; b.className = 'tegel ' + st; b.innerHTML = ICOON[st] || '';
+      b.setAttribute('aria-label', `Rij ${b.dataset.r}, tray ${b.dataset.t}: ${NAAM[st].toLowerCase()}`);
+    }
+  });
+}
+
+/* ---- popovers ---- */
+let popOpen = null;
+function toonPop(knop, soort) {
+  const nu = Date.now(), sid = huidigeSerreId(), tel = serreTellers(sid, nu), ec = ecMeting(nu), vr = voorraad(nu), p = $('#pop');
+  let h = '';
+  if (soort === 'bezet') {
+    h = `<h3>Bezetting</h3><div class="r"><span>Bezet</span><b>${tel.bezet} trays</b></div><div class="r"><span>Leeg</span><b>${tel.totaal - tel.bezet} trays</b></div><p class="klein" style="margin:8px 0 0">Scan een lege tray (of tik erop) om een nieuwe teelt te starten.</p>`;
+  } else if (soort === 'oogst') {
+    h = `<h3>Oogstklaar volgens de AI</h3>` + (tel.oogst.length ? tel.oogst.sort().map((id) => { const p2 = parseId(id); const x = sim(Store.data.trays[id], nu), d = Math.floor(x.dagenKlaar); return `<div class="r"><button class="traylink" data-open="${id}">Rij ${p2.r} · Tray ${p2.t}</button><span class="klein">${esc(x.sp.naam)} · ${d >= 1 ? `al ${d} ${d === 1 ? 'dag' : 'dagen'} klaar` : 'net klaar'}</span></div>`; }).join('') : '<p class="klein" style="margin:0">Nu geen trays oogstklaar.</p>');
+  } else if (soort === 'ec') {
+    const ok = ec.waarde >= 0.8 && ec.waarde <= 1.5;
+    h = `<h3>EC in de tank</h3><div class="r"><span>Gemeten</span><b class="mono">${komma(ec.waarde, 2)} mS/cm</b></div><div class="r"><span>Doel</span><span>0,8 – 1,5 mS/cm</span></div><div class="r"><span>Laatste meting</span><span>${ec.minuten} min geleden (om de 5 min)</span></div><div class="r"><span>Doseerder</span><span>1:100 · ${ok ? 'werkt' : 'controleren'}</span></div><p class="klein" style="margin:8px 0 0">${ok ? 'De voeding is in orde. De doseerder mengt het concentraat in vaste verhouding; de sensor controleert.' : 'EC te laag: het concentraat is op of de doseerder hapert. Alle trays groeien dan trager.'}</p>`;
+  } else if (soort === 'conc') {
+    h = `<h3>Concentraat</h3><div class="r"><span>Voorraad</span><b class="mono">${komma(vr.liters)} L</b></div><div class="r"><span>Verbruik</span><span>± ${komma(vr.verbruik)} L per dag</span></div><div class="r"><span>Op over</span><b>± ${Math.floor(vr.dagen)} ${Math.floor(vr.dagen) === 1 ? 'dag' : 'dagen'}</b></div><div class="r"><span>Levertijd</span><span>${CONFIG.levertijdDagen} dagen</span></div>`;
+    if (vr.onderweg) h += `<p class="klein" style="margin:8px 0 0">Bestelling onderweg: levering over ± ${Math.ceil(vr.onderweg)} dagen.</p>`;
+    else h += `<p class="klein" style="margin:8px 0 0">${vr.dagen <= CONFIG.levertijdDagen ? 'Bestel vandaag om geen tekort te krijgen.' : 'Voorraad is voldoende.'}</p><button class="knop groen" data-bestel="1">Bestelling plaatsen (admin)</button>`;
+  } else if (soort === 'legende') {
+    h = '<h3>Legende</h3>' + ['ok', 'oogst', 'oogst2', 'aandacht', 'probleem', 'nieuw', 'leeg'].map((s) => `<div class="leg"><span class="tegel ${s}" style="display:inline-flex"></span>${NAAM[s]}</div>`).join('') + '<div class="leg"><span style="width:20px;height:20px;border-radius:5px;box-shadow:inset 0 0 0 1.5px #E7A93D;background:#FCF1DC"></span>Node te koud</div>';
+  }
+  p.innerHTML = h; p.hidden = false; popOpen = soort;
+  const r = knop.getBoundingClientRect();
+  p.style.top = (r.bottom + 8) + 'px';
+  p.style.left = Math.max(12, Math.min(r.left, window.innerWidth - p.offsetWidth - 12)) + 'px';
+}
+function verbergPop() { $('#pop').hidden = true; popOpen = null; }
+
+/* ---- lade: tray-detail of nieuwe teelt ---- */
+let ladeId = null, ladeVorm = '', oogstBevestig = 0;
+const PIJL_TERUG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+
+function openLade(id) { ladeId = id; ladeVorm = ''; oogstBevestig = 0; $('#lade').hidden = false; $('#achtergrond').hidden = false; renderLade(true); }
+function sluitLade() { ladeId = null; $('#lade').hidden = true; $('#achtergrond').hidden = true; }
+
+function renderLade(volledig) {
+  if (!ladeId) return;
+  const p = parseId(ladeId), s = Store.data.serres[p.sid], t = Store.data.trays[ladeId], box = $('#ladeInhoud');
+  if (!s) { sluitLade(); return; }
+  const vorm = t ? 'tray:' + t.gezaaid + (t.verstopt ? 'v' : '') + (t.klep || '') + (t.lamp || '') : 'leeg';
+  if (volledig || vorm !== ladeVorm) {
+    ladeVorm = vorm;
+    box.innerHTML = t ? trayHtml(p, s, t) : leegHtml(p, s);
+  }
+  if (t) updateLade(t);
+}
+
+function kopHtml(p, s, onder, tegel) {
+  return `<div class="kop"><button class="rond" data-actie="sluit" aria-label="Sluiten">${PIJL_TERUG}</button><div style="flex:1;min-width:0"><div class="t1">Rij ${p.r} · Tray ${p.t}</div><div class="t2">${onder}</div></div>${tegel}</div>`;
+}
+
+function trayHtml(p, s, t) {
+  const sp = SOORTEN[t.soort] || SOORTEN.radijs, hand = t.klep || t.lamp;
+  return kopHtml(p, s, `${esc(s.naam)} · ${esc(sp.naam)} · <span id="v-dag"></span>`, '<span id="v-tegel" class="tegel mini"></span>') + `
+  <div>
+    <span id="v-pil" class="pil"></span>
+    <div class="groot"><span id="v-dagen" class="mono"></span><span id="v-dagenlbl" class="lbl"></span></div>
+    <div id="v-hoogtetekst" class="klein" style="margin-top:6px"></div>
+  </div>
+  <div id="v-melding"></div>
+  <div class="kaart metingen">
+    <div class="meting"><div class="n">Vocht</div><div class="w" id="v-vocht"></div></div>
+    <div class="meting"><div class="n">Licht</div><div class="w" id="v-licht"></div></div>
+    <div class="meting"><div class="n">Temperatuur</div><div class="w" id="v-temp"></div></div>
+    <div class="meting"><div class="n">Hoogte</div><div class="w" id="v-hoogte"></div></div>
+  </div>
+  <div>
+    <div class="rijtje"><span class="klein">Groei · gemeten en verwacht</span><span class="klein">doel ${komma(sp.doel, 0)} cm</span></div>
+    <div class="kaart" style="padding:10px 12px"><svg id="v-curve" viewBox="0 0 300 90" width="100%" height="90" role="img" aria-label="Groeicurve"></svg></div>
+  </div>
+  <div>
+    <div class="rijtje"><span class="klein">Bediening</span>${hand
+      ? '<span class="modus" style="color:#3F4842"><span class="stip" style="background:#3F4842"></span>Handbediening</span>'
+      : '<span class="modus" style="color:var(--groen)"><span class="stip" style="background:var(--ok)"></span>Automatisch</span>'}</div>
+    <div class="twee">
+      <button class="schakel${t.klep ? ' hand' : ''}" data-actie="klep"><span>Klep</span><b id="v-klep"></b></button>
+      <button class="schakel${t.lamp ? ' hand' : ''}" data-actie="lamp"><span>Lamp</span><b id="v-lamp"></b></button>
+    </div>
+    ${hand ? '<button class="linkknop" data-actie="auto">Terug naar automatisch</button>' : ''}
+  </div>
+  <div class="vul"></div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <button class="knop blauw" data-actie="oogst" id="v-oogstknop">Oogst bevestigen</button>
+    <div class="klein c">De AI leert van deze teelt. Daarna is de tray weer leeg.</div>
+  </div>`;
+}
+
+function updateLade(t) {
+  const x = sim(t, Date.now());
+  const zet = (id, v) => { const e = document.getElementById(id); if (e && e.textContent !== v) e.textContent = v; };
+  zet('v-dag', 'dag ' + (Math.floor(x.leeftijd) + 1));
+  const tegel = $('#v-tegel'); if (tegel) { tegel.className = 'tegel mini ' + x.status; if (tegel.dataset.st !== x.status) { tegel.dataset.st = x.status; tegel.innerHTML = ICOON[x.status] || ''; } }
+  const pil = $('#v-pil'); if (pil) { pil.className = 'pil ' + x.status; pil.textContent = NAAM[x.status]; }
+  if (x.status === 'oogst2') { const d = Math.floor(x.dagenKlaar); zet('v-dagen', String(d)); zet('v-dagenlbl', d === 1 ? 'dag al oogstklaar' : 'dagen al oogstklaar'); }
+  else if (x.status === 'oogst' || x.aiDagen <= 1) { zet('v-dagen', '< 1'); zet('v-dagenlbl', 'dag tot oogst'); }
+  else { const d = Math.round(x.aiDagen); zet('v-dagen', String(d)); zet('v-dagenlbl', d === 1 ? 'dag tot oogst' : 'dagen tot oogst'); }
+  zet('v-hoogtetekst', x.status === 'oogst2' ? `Oogst zo snel mogelijk · hoogte ${komma(x.h)} cm van ${komma(x.sp.doel, 0)} cm` : `Voorspeld door de AI · hoogte ${komma(x.h)} cm van ${komma(x.sp.doel, 0)} cm`);
+  zet('v-vocht', Math.round(x.vocht) + ' %');
+  zet('v-licht', Math.round(x.licht) + ' %');
+  zet('v-temp', komma(x.temp) + ' °C');
+  zet('v-hoogte', komma(x.h) + ' cm');
+  zet('v-klep', x.klep);
+  zet('v-lamp', x.lamp);
+  const m = $('#v-melding');
+  if (m) {
+    const html = x.melding ? `<div class="melding ${x.melding.soort}">${esc(x.melding.tekst)}${x.melding.knop ? `<div><button data-actie="opgelost">${x.melding.knop}</button></div>` : ''}</div>` : '';
+    if (m.dataset.html !== html) { m.dataset.html = html; m.innerHTML = html; }
+  }
+  const svg = $('#v-curve');
+  if (svg) {
+    const maxD = x.sp.dagen * 1.25, maxH = x.sp.doel * 1.2;
+    const X = (d) => (d / maxD) * 300, Y = (h) => 86 - (h / maxH) * 80;
+    let verwacht = '', gemeten = '';
+    for (let i = 0; i <= 40; i++) { const d = (maxD * i) / 40; verwacht += `${X(d).toFixed(1)},${Y(hoogte(x.sp, d * x.fCond)).toFixed(1)} `; }
+    const nuD = Math.min(x.leeftijd, maxD), ratio = x.leeftijd > 0 ? x.h / hoogte(x.sp, x.leeftijd * x.fCond) : 1;
+    for (let i = 0; i <= 30; i++) { const d = (nuD * i) / 30; const hv = hoogte(x.sp, d * x.fCond); const hm = hv * (1 - (1 - ratio) * (i / 30)); gemeten += `${X(d).toFixed(1)},${Y(Math.min(hm, x.h)).toFixed(1)} `; }
+    svg.innerHTML = `<line x1="0" x2="300" y1="${Y(x.sp.doel).toFixed(1)}" y2="${Y(x.sp.doel).toFixed(1)}" stroke="#B9C0BB" stroke-dasharray="2 4"/><polyline points="${verwacht}" fill="none" stroke="#9AA39C" stroke-width="2" stroke-dasharray="6 5"/><polyline points="${gemeten}" fill="none" stroke="#1F5C3B" stroke-width="3" stroke-linecap="round"/><circle cx="${X(nuD).toFixed(1)}" cy="${Y(x.h).toFixed(1)}" r="4.5" fill="#1F5C3B"/>`;
+  }
+}
+
+function leegHtml(p, s) {
+  const opties = Object.entries(SOORTEN).map(([k, sp], i) => `<label class="optie"><input type="radio" name="soort" value="${k}"${i === 0 ? ' checked' : ''}><span style="flex:1"><span class="a">${sp.naam}</span><span class="b">${sp.info}</span></span></label>`).join('');
+  const vandaag = new Date().toLocaleDateString('nl-BE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  return kopHtml(p, s, `${esc(s.naam)} · <span class="mono">${p.id}</span>`, '<span class="tegel mini leeg"></span>') + `
+  <div><h2 class="titel">Nieuwe teelt</h2><div class="klein" style="font-size:15px;margin-top:4px">Deze tray is leeg. Kies wat je zaait.</div></div>
+  <fieldset class="lijst"><legend>Soort</legend><div class="kaart">${opties}</div></fieldset>
+  <div><div class="klein" style="margin-bottom:8px">Zaaidatum</div><div class="kaart veld"><span>Vandaag</span><span class="mono" style="color:var(--sub2)">${vandaag}</span></div></div>
+  <div class="info"><span class="stip" style="background:var(--oogst)"></span><span id="v-verwacht"></span></div>
+  <div class="vul"></div>
+  <button class="knop groen" data-actie="start">Teelt starten</button>`;
+}
+function updateVerwacht() {
+  const k = document.querySelector('input[name="soort"]:checked')?.value || 'radijs', e = $('#v-verwacht');
+  if (e) e.textContent = `Verwachte oogst over ± ${komma(SOORTEN[k].dagen, 0)} dagen · de AI stelt bij`;
+}
+
+function ladeActie(actie) {
+  const t = Store.data.trays[ladeId], p = parseId(ladeId);
+  if (actie === 'sluit') { location.hash = ''; return; }
+  if (actie === 'start') {
+    const soort = document.querySelector('input[name="soort"]:checked')?.value || 'radijs';
+    Store.zetTray(ladeId, { serre: p.sid, rij: p.r, tray: p.t, soort, groei: +(0.92 + Math.random() * 0.16).toFixed(3), gezaaid: Date.now(), traag: false, verstopt: false, klep: null, lamp: null });
+    toast(`Teelt gestart: ${SOORTEN[soort].naam} in rij ${p.r}, tray ${p.t}`);
+    return;
+  }
+  if (!t) return;
+  const x = sim(t, Date.now());
+  if (actie === 'klep') { const n = x.klep === 'open' ? 'dicht' : 'open'; Store.zetTray(ladeId, { ...t, klep: n }); toast(`Klep ${n} (handbediening)`); }
+  if (actie === 'lamp') { const n = x.lamp === 'aan' ? 'uit' : 'aan'; Store.zetTray(ladeId, { ...t, lamp: n }); toast(`Lamp ${n} (handbediening)`); }
+  if (actie === 'auto') { Store.zetTray(ladeId, { ...t, klep: null, lamp: null }); toast('Terug naar automatisch'); }
+  if (actie === 'opgelost') { Store.zetTray(ladeId, { ...t, verstopt: false }); toast('Verstopping opgelost, de klep werkt weer automatisch'); }
+  if (actie === 'oogst') {
+    const knop = $('#v-oogstknop');
+    if (Date.now() - oogstBevestig > 4000) { oogstBevestig = Date.now(); knop.textContent = 'Zeker? Tik nog eens'; setTimeout(() => { if (knop.isConnected) knop.textContent = 'Oogst bevestigen'; }, 4000); return; }
+    Store.wisTray(ladeId);
+    Store.zetInst({ oogsten: (Store.data.inst.oogsten || 0) + 1 });
+    toast(`Oogst bevestigd na ${Math.floor(x.leeftijd) + 1} dagen · de AI leert bij van deze teelt`);
+  }
+}
+
+/* ---- scanner ---- */
+let scanner = null;
+async function openScan() {
+  $('#scanner').hidden = false; $('#scanId').value = '';
+  const lezer = $('#reader'), tekst = $('#scanTekst');
+  lezer.textContent = 'Camera starten…';
+  tekst.textContent = 'Richt de camera op de QR-code vooraan op de tray.';
+  try {
+    if (!window.Html5Qrcode) await laadScript(LIB_QR_SCAN);
+    lezer.textContent = '';
+    scanner = new window.Html5Qrcode('reader');
+    await scanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 220, height: 220 } }, (txt) => {
+      const p = parseId(txt);
+      if (geldig(p)) { sluitScan(); location.hash = '#/t/' + p.id; }
+      else tekst.textContent = 'Deze code hoort niet bij een tray van Groendecor.';
+    }, () => {});
+  } catch (e) {
+    console.warn(e);
+    lezer.textContent = 'De camera kan niet starten. Geef toestemming voor de camera, of gebruik de pagina via https (GitHub Pages). Je kan het ID ook typen.';
+  }
+}
+function sluitScan() {
+  $('#scanner').hidden = true;
+  if (scanner) { const s = scanner; scanner = null; s.stop().then(() => s.clear()).catch(() => {}); }
+}
+
+/* ---- QR-codes afdrukken ---- */
+async function toonQr() {
+  const sid = huidigeSerreId(), s = Store.data.serres[sid];
+  $('#qrPagina').hidden = false;
+  $('#qrTitel').textContent = `QR-codes · ${s ? s.naam : ''}`;
+  const basis = CONFIG.basisUrl || (location.protocol.startsWith('http') ? location.origin + location.pathname : null);
+  $('#qrUitleg').innerHTML = basis
+    ? `Elke code opent de tray in deze app, met de knop Scannen of met de gewone gsm-camera. Adres: <span class="mono">${esc(basis)}</span>`
+    : '<div class="waarschuwing">Je opent de app als bestand op je pc. Deze codes bevatten daarom alleen het tray-ID: ze werken met de knop Scannen, maar niet met de gewone gsm-camera. Zet de app online (GitHub Pages) en druk de codes daar af.</div>';
+  const raster = $('#qrRaster'); raster.innerHTML = '<p class="klein">QR-codes maken…</p>';
+  try {
+    if (!window.qrcode) await laadScript(LIB_QR_MAAK);
+    let h = '';
+    for (let r = 1; r <= s.rijen; r++) for (let t = 1; t <= s.nodes * 6; t++) {
+      const id = trayId(sid, r, t), q = window.qrcode(0, 'M');
+      q.addData(basis ? basis + '#/t/' + id : id); q.make();
+      h += `<div class="qrkaart">${q.createSvgTag(4, 2)}<div class="id">${id}</div><div class="w">${esc(s.naam)} · rij ${r} · tray ${t}</div></div>`;
+    }
+    raster.innerHTML = h;
+  } catch (e) { raster.innerHTML = '<p class="klein">De QR-bibliotheek kon niet laden. Controleer je internet.</p>'; }
+}
+
+/* ---- dialogen ---- */
+function dialoog(html, opBevestig) {
+  const d = $('#dlg'); d.innerHTML = html;
+  d.querySelector('[data-nee]')?.addEventListener('click', () => d.close());
+  d.querySelector('form')?.addEventListener('submit', (e) => { e.preventDefault(); if (opBevestig(d) !== false) d.close(); });
+  d.showModal();
+}
+function serreToevoegen() {
+  dialoog(`<h3>Serre toevoegen</h3><form class="form">
+    <label>Naam<input name="naam" required value="Serre ${Object.keys(Store.data.serres).length + 1}"></label>
+    <label>Teelt of omschrijving<input name="sub" placeholder="bv. Kiemgroenten"></label>
+    <label>Aantal rijen<input name="rijen" type="number" min="1" max="12" value="4" required></label>
+    <label>Trays per rij<select name="per"><option value="1">6 (1 node)</option><option value="2" selected>12 (2 nodes)</option><option value="3">18 (3 nodes)</option><option value="4">24 (4 nodes)</option></select></label>
+    <div class="knoppen"><button type="button" data-nee>Annuleren</button><button class="ja">Toevoegen</button></div></form>`, (d) => {
+    const f = new FormData(d.querySelector('form'));
+    let n = 1; while (Store.data.serres['S' + n]) n++;
+    const id = 'S' + n;
+    Store.zetSerre(id, { naam: String(f.get('naam')).slice(0, 40), sub: String(f.get('sub') || '').slice(0, 40), rijen: Math.min(12, Math.max(1, +f.get('rijen'))), nodes: +f.get('per'), koud: [], volg: n });
+    kiesSerre(id); toast(`${f.get('naam')} toegevoegd. Scan of tik op een tray om te zaaien.`);
+  });
+}
+function bestellen() {
+  verbergPop();
+  dialoog(`<h3>Bestelling plaatsen</h3><form class="form"><p class="klein" style="margin:0">20 L concentraat bij de vaste leverancier. Levertijd ${CONFIG.levertijdDagen} dagen. Alleen de beheerder kan bestellen.</p>
+    <label>Admin-pincode<input name="pin" type="password" inputmode="numeric" autocomplete="off" required></label><div class="fout" id="pinFout"></div>
+    <div class="knoppen"><button type="button" data-nee>Annuleren</button><button class="ja">Bestellen</button></div></form>`, (d) => {
+    if (d.querySelector('[name="pin"]').value !== CONFIG.pincode) { $('#pinFout').textContent = 'Verkeerde pincode.'; return false; }
+    const nu = Date.now(), vr = voorraad(nu);
+    Store.zetInst({ voorraadL: vr.liters, voorraadT: nu, bestelling: { op: nu, liters: 20 } });
+    toast(`Bestelling geplaatst: 20 L concentraat, levering over ${CONFIG.levertijdDagen} dagen`);
+  });
+}
+function instellingen() {
+  const dm = dagMs();
+  const opties = [[30000, '1 dag = 30 seconden'], [120000, '1 dag = 2 minuten (demo)'], [600000, '1 dag = 10 minuten'], [3600000, '1 dag = 1 uur'], [86400000, 'Echte tijd (1 dag = 24 uur)']];
+  dialoog(`<h3>Instellingen</h3><form class="form">
+    <label>Simulatiesnelheid<select name="dag">${opties.map(([v, l]) => `<option value="${v}"${v === dm ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+    <p class="klein" style="margin:0">Opslag: <b>${Store.mode === 'gedeeld' ? 'gedeeld via Firebase (gsm en pc zien hetzelfde)' : 'lokaal (alleen op dit toestel)'}</b></p>
+    <div class="knoppen"><button type="button" id="naarQr">QR-codes afdrukken</button></div>
+    <div class="knoppen"><button type="button" id="resetKnop">Demo opnieuw starten</button></div>
+    <div class="knoppen"><button type="button" data-nee>Sluiten</button><button class="ja">Bewaren</button></div></form>`, (d) => {
+    const v = +new FormData(d.querySelector('form')).get('dag');
+    if (v !== dm) { Store.zetInst({ dagMs: v }); toast('Simulatiesnelheid aangepast'); }
+  });
+  $('#naarQr').addEventListener('click', () => { $('#dlg').close(); location.hash = '#/qr'; });
+  let zeker = false;
+  $('#resetKnop').addEventListener('click', async (e) => {
+    if (!zeker) { zeker = true; e.target.textContent = 'Zeker? Alles wordt teruggezet'; return; }
+    $('#dlg').close(); await Store.reset(); toast('Demo opnieuw gestart');
+  });
+}
+
+/* ---- routes ---- */
+function route() {
+  const h = location.hash;
+  const m = /^#\/t\/(.+)$/.exec(h);
+  if (h !== '#/scan') sluitScan();
+  if (h !== '#/qr') $('#qrPagina').hidden = true;
+  if (m) {
+    const p = parseId(decodeURIComponent(m[1]));
+    if (geldig(p)) { kiesSerre(p.sid); openLade(p.id); }
+    else { toast('Deze tray bestaat niet.'); location.hash = ''; }
+  } else {
+    sluitLade();
+    if (h === '#/scan') openScan();
+    else if (h === '#/qr') toonQr();
+  }
+}
+
+/* ---- alles tekenen ---- */
+function renderAlles() {
+  renderSerreKnop(); renderCijfers(); renderRaster();
+  if (ladeId) renderLade(false);
+  const g = Store.mode === 'gedeeld';
+  $('#syncStip').style.background = g ? KLEUR.ok : '#B9C0BB';
+  $('#syncTekst').textContent = g ? 'Gedeeld · live' : 'Lokaal · alleen dit toestel';
+}
+
+/* ---- events ---- */
+$('#serreKnop').addEventListener('click', (e) => { e.stopPropagation(); $('#serreMenu').hidden ? toonMenu() : verbergMenu(); });
+$('#serreMenu').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-serre]'); if (!b) return;
+  verbergMenu();
+  if (b.dataset.serre === '+') serreToevoegen(); else kiesSerre(b.dataset.serre);
+});
+$('#cijfers').addEventListener('click', (e) => { const b = e.target.closest('[data-pop]'); if (!b) return; e.stopPropagation(); popOpen === b.dataset.pop ? verbergPop() : toonPop(b, b.dataset.pop); });
+$('#btnLegende').addEventListener('click', (e) => { e.stopPropagation(); popOpen === 'legende' ? verbergPop() : toonPop(e.currentTarget, 'legende'); });
+$('#btnInst').addEventListener('click', () => instellingen());
+$('#btnScan').addEventListener('click', () => { location.hash = '#/scan'; });
+$('#pop').addEventListener('click', (e) => {
+  e.stopPropagation();
+  const o = e.target.closest('[data-open]'); if (o) { verbergPop(); location.hash = '#/t/' + o.dataset.open; }
+  if (e.target.closest('[data-bestel]')) bestellen();
+});
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#pop')) verbergPop();
+  if (!e.target.closest('.serrekeuze')) verbergMenu();
+});
+$('#raster').addEventListener('click', (e) => { const b = e.target.closest('.tegel'); if (b) location.hash = '#/t/' + b.dataset.id; });
+$('#achtergrond').addEventListener('click', () => { location.hash = ''; });
+$('#ladeInhoud').addEventListener('click', (e) => { const b = e.target.closest('[data-actie]'); if (b) ladeActie(b.dataset.actie); });
+$('#ladeInhoud').addEventListener('change', (e) => { if (e.target.name === 'soort') updateVerwacht(); });
+$('#scanSluit').addEventListener('click', () => { location.hash = ''; });
+$('#scanForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const p = parseId($('#scanId').value);
+  if (geldig(p)) { sluitScan(); location.hash = '#/t/' + p.id; } else $('#scanTekst').textContent = 'Onbekend tray-ID in deze serre. Voorbeeld: S1-R05-T15';
+});
+$('#qrTerug').addEventListener('click', () => { location.hash = ''; });
+$('#qrPrint').addEventListener('click', () => window.print());
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (ladeId || !$('#scanner').hidden || !$('#qrPagina').hidden)) location.hash = ''; });
+window.addEventListener('hashchange', route);
+
+/* ---- start ---- */
+Store.op(() => { renderAlles(); if (ladeId && !Store.data.trays[ladeId]) updateVerwacht(); });
+await Store.start();
+route();
+updateVerwacht();
+setInterval(() => { renderCijfers(); renderRaster(); if (ladeId) renderLade(false); }, 1000);
+</script>
+</body>
+</html>
