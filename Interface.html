@@ -351,6 +351,18 @@ h2.titel{margin:0;font-size:28px}
 .bij .bb i.plus{background:var(--aandacht)}
 .bij .bb i.min{background:var(--ok)}
 .bij .bw{font-size:13px;font-weight:600;text-align:right}
+.sensoren{padding:4px 0}
+.sens{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 16px}
+.sens + .sens{border-top:1px solid var(--lijn)}
+.sens .sn{font-size:13.5px;color:var(--inkt2)}
+.sens .sv{min-width:0;font-size:14px}
+.sens .sv b{margin-right:6px;font-weight:600}
+.sens .sv span{color:var(--inkt2)}
+.eff{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.eff svg{width:12px;height:12px}
+.eff.ok,.eff.min{background:#E4F1E8;color:#2B6743}
+.eff.plus{background:#FBF0DA;color:#77500A}
+.bij-tekst b{color:var(--inkt);font-weight:600}
 .bij-tekst{padding:10px 16px 14px;border-top:1px solid var(--lijn);font-size:13px;line-height:1.5;color:var(--inkt2)}
 .bomen{padding:12px 16px 12px;border-top:1px solid var(--lijn)}
 .bomen svg{display:block;margin:6px 0 4px}
@@ -478,6 +490,7 @@ dialog h3{margin:0 0 16px;font-size:20px}
   .tafel-label{font-size:9.5px;line-height:14px;top:-9px}
   .lade{width:100%}
   .bij{grid-template-columns:96px minmax(0,1fr) 56px;padding:7px 12px}
+  .sens{grid-template-columns:84px minmax(0,1fr) auto;gap:8px;padding:10px 12px}
   .logrij{grid-template-columns:74px minmax(0,1fr);padding:11px 14px}
   .lade-binnen{padding:14px 16px 24px}
   .taak{flex-wrap:wrap;padding:14px}
@@ -998,11 +1011,14 @@ function volgendeBias(bias, fout, timing) {   // fout > 0: de tray had meer dage
   const doel = fout + (timing === 'laat' ? -0.4 : timing === 'vroeg' ? 0.4 : 0);
   return Math.max(-1.5, Math.min(1.5, bias * 0.7 + 0.3 * doel));
 }
-function bereik(t, x) { const b = bomenVoor(t, x); return [b[0], b[9]]; }
-function bomenVoor(t, x) {   // de voorspelling van elk van de 10 bomen (dagen tot oogst)
-  const r = rng(`${t.gezaaid}bomen${Math.floor(x.leeftijd * 4)}`), z = [-1.55, -1.05, -0.7, -0.4, -0.12, 0.1, 0.38, 0.7, 1.08, 1.6];
-  return z.map((v) => Math.max(0, x.aiDagen + (x.marge * v * (0.85 + 0.3 * r())) / 1.28)).sort((a, b) => a - b);
+// Zekerheid = hoeveel de verste twee bomen van elkaar verschillen (in dagen)
+const ZEKER_HOOG = 2, ZEKER_MIDDEL = 4;   // < 2 dagen verschil: hoog · 2 tot 4: middel · > 4: laag
+function bomenLijst(t, aiDagen, marge, leeftijd) {   // de voorspelling van elk van de 10 bomen (dagen tot oogst)
+  const r = rng(`${t.gezaaid}bomen${Math.floor(leeftijd * 4)}`), z = [-1.55, -1.05, -0.7, -0.4, -0.12, 0.1, 0.38, 0.7, 1.08, 1.6];
+  return z.map((v) => Math.max(0, aiDagen + (marge * v * (0.85 + 0.3 * r())) / 1.28)).sort((a, b) => a - b);
 }
+function bomenVoor(t, x) { return x.bomen; }
+function bereik(t, x) { return [x.bomen[0], x.bomen[9]]; }
 
 /* ---------- logboek ---------- */
 function logActie(actie, detail = '', tray = null, wie = null, op = null) {
@@ -1102,7 +1118,9 @@ function sim(t, nu, binnen = false) {
   // onzekerheid: spreiding van de 10 bomen; groter bij jonge trays, afwijkingen en weinig leerdata
   const marge = klaar ? 0 : (0.22 + 0.14 * aiDagen) * (leeftijd < 2 ? 1.5 : 1) * (koud ? 1.35 : 1) * (ecLaag ? 1.3 : 1)
     * (status === 'aandacht' ? 1.8 : 1) * (t.verstopt || geenWater ? 1.4 : 1) * (0.85 + 0.6 * Math.exp(-leer.n / 400));
-  const zeker = marge <= 0.6 ? 'hoog' : marge <= 1.3 ? 'middel' : 'laag';
+  const bomen = klaar ? Array(10).fill(0) : bomenLijst(t, aiDagen, marge, leeftijd);
+  const afr = (v) => Math.round(v * 10) / 10, spreiding = afr(afr(bomen[9]) - afr(bomen[0]));   // met de afgeronde getallen van het scherm
+  const zeker = spreiding < ZEKER_HOOG ? 'hoog' : spreiding <= ZEKER_MIDDEL ? 'middel' : 'laag';
   // uitleg: hoeveel dagen elke sensor toevoegt (+) of wegneemt (−) t.o.v. een gewone teelt
   const basisRest = Math.max(0, sp.dagen - leeftijdVoor(sp, h)), omg = basisRest * (1 / fOmg - 1), lnTot = -Math.log(fOmg) || 1;
   const deel = (fx) => (fx < 1 && !klaar ? (omg * -Math.log(fx)) / lnTot : 0);
@@ -1114,7 +1132,7 @@ function sim(t, nu, binnen = false) {
   // groei in % = afgelegde groeitijd ten opzichte van de totale groeitijd die de AI verwacht
   const pct = klaar ? 100 : Math.max(0, Math.min(99, Math.round((100 * leeftijd) / (leeftijd + aiDagen || 1))));
   const klaarOp = klaar ? nu : nu + aiDagen * DAG;
-  return { sp, node, koud, leeftijd, h, hV, aiDagen, dagenKlaar, temp, vocht, klep, licht, lamp, status, label, geenWater, melding, fCond, pct, klaar, klaarOp, f, klaarVanaf: (sp.dagen - fCond) / f, ecLaag, marge, zeker, bijdrage, leerN: leer.n, bias: leer.bias, nood: false };
+  return { sp, node, koud, leeftijd, h, hV, aiDagen, dagenKlaar, temp, vocht, klep, licht, lamp, status, label, geenWater, melding, fCond, pct, klaar, klaarOp, f, klaarVanaf: (sp.dagen - fCond) / f, ecLaag, marge, zeker, bomen, spreiding, bijdrage, leerN: leer.n, bias: leer.bias, nood: false };
 }
 function verwachtGewicht(t, x) {   // als je nu oogst
   return Math.round(x.sp.g * Math.min(1.05, Math.max(0.45, x.h / x.sp.doel)) * (0.95 + 0.1 * rng(t.gezaaid + 'g')()));
@@ -1436,9 +1454,10 @@ function trayHtml(p, s, t) {
   <section>
     <div class="rijtje"><span class="kop2">Waarom deze voorspelling</span><span id="v-zeker" class="zeker"></span></div>
     <div class="kaart">
-      <div id="v-bijdragen" class="bijdragen"></div>
+      <div id="v-bijdragen" class="sensoren"></div>
       <div id="v-bijtekst" class="bij-tekst"></div>
-      <div id="v-bomenblok" class="bomen"><div class="klein">De 10 bomen van het model</div><svg id="v-bomen" viewBox="0 0 300 46" width="100%" height="46" role="img" aria-label="Voorspelling van elke boom"></svg><div id="v-bomentekst" class="klein"></div></div>
+      <div id="v-bomenblok" class="bomen"><div class="klein">De 10 bomen van het model, in dagen tot oogst</div><svg id="v-bomen" viewBox="0 0 300 56" width="100%" height="56" role="img" aria-label="Voorspelling van elke boom"></svg><div id="v-bomentekst" class="klein"></div></div>
+      <div id="v-zekertekst" class="bij-tekst"></div>
     </div>
   </section>
   <section>
@@ -1531,15 +1550,11 @@ function updateLade(t) {
     : `Oogst verwacht ${fmtDag(x.klaarOp)}. De AI schat dit uit hoogte, temperatuur, licht, vocht en EC.`);
   const zk = $('#v-zeker');
   if (zk) { zk.className = 'zeker ' + (x.klaar ? 'hoog' : x.zeker); zk.textContent = x.klaar ? 'Oogstklaar' : `Zekerheid ${x.zeker}`; }
-  // uitleg per sensor
-  const b = x.bijdrage, rijen = [
-    ['Hoogte', b.hoogte], ['Temperatuur', b.temp], ['Licht', b.licht], ['Vocht', b.water], ['EC', b.ec], ['Geleerd', b.geleerd],
-  ];
-  html('v-bijdragen', x.klaar ? '' : rijen.map(([n, v]) => {
-    const w = Math.min(50, (Math.abs(v) / 3) * 50), z = Math.abs(v) < 0.05;
-    return `<div class="bij"><span class="bl">${n}</span><span class="bb">${z ? '' : `<i class="${v > 0 ? 'plus' : 'min'}" style="${v > 0 ? 'left:50%' : `left:${50 - w}%`};width:${w}%"></i>`}</span><span class="bw">${z ? '0' : (v > 0 ? '+' : '−') + komma(Math.abs(v), 1) + ' d'}</span></div>`;
-  }).join(''));
-  zet('v-bijtekst', bijTekst(t, x));
+  // uitleg per sensor: waarde, normaal of niet, en het effect in dagen
+  const b = x.bijdrage;
+  html('v-bijdragen', sensorRijen(t, x).map((rij) => `<div class="sens"><span class="sn">${rij.naam}</span><span class="sv"><b>${esc(rij.waarde)}</b><span>${esc(rij.tekst)}</span></span>${effectHtml(rij)}</div>`).join(''));
+  html('v-bijtekst', bijTekst(t, x));
+  html('v-zekertekst', zekerTekst(t, x));
   const bb = $('#v-bomenblok'); if (bb) bb.hidden = x.klaar;
   if (!x.klaar) tekenBomen(t, x);
   // metingen en hoe oud ze zijn
@@ -1578,26 +1593,69 @@ function updateLade(t) {
     svg.innerHTML = `<line x1="0" x2="300" y1="${Y(x.sp.doel).toFixed(1)}" y2="${Y(x.sp.doel).toFixed(1)}" stroke="#B3BEB6" stroke-dasharray="2 4"/><polyline points="${verwacht}" fill="none" stroke="#9AA69E" stroke-width="2" stroke-dasharray="6 5"/><polyline points="${gemeten}" fill="none" stroke="#1E5A3A" stroke-width="3" stroke-linecap="round"/><circle cx="${X(nuD).toFixed(1)}" cy="${Y(x.h).toFixed(1)}" r="4.5" fill="#1E5A3A"/>`;
   }
 }
+const VINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+function sensorRijen(t, x) {   // elke sensor: wat ze meet, of dat normaal is, en hoeveel dagen het kost of wint
+  const b = x.bijdrage, ec = ecOp(x.nood ? x.noodSinds : vNu()), rijen = [];
+  const hNormaal = hoogte(x.sp, x.leeftijd);
+  rijen.push({ naam: 'Hoogte', waarde: `${komma(x.h, 1)} cm`, effect: b.hoogte,
+    tekst: x.klaar ? 'oogsthoogte gehaald' : Math.abs(b.hoogte) < 0.2 ? `zoals verwacht op dag ${Math.floor(x.leeftijd) + 1}` : b.hoogte > 0 ? `kleiner dan normaal (± ${komma(hNormaal, 1)} cm)` : `groter dan normaal (± ${komma(hNormaal, 1)} cm)` });
+  rijen.push({ naam: 'Temperatuur', waarde: `${komma(x.temp, 1)} °C`, effect: b.temp, afwijking: x.koud, tekst: x.koud ? 'te koud, onder 15 °C' : 'tussen 15 en 26 °C' });
+  const lichtTekst = x.licht >= 50 ? 'genoeg licht' : x.lamp === 'aan' ? 'de lamp vult aan' : 'te donker, de lamp staat uit';
+  rijen.push({ naam: 'Licht', waarde: `${Math.round(x.licht)} %`, effect: 0, afwijking: x.licht < 50 && x.lamp !== 'aan', tekst: lichtTekst });
+  const geenWater = t.verstopt || x.geenWater;
+  rijen.push({ naam: 'Vocht', waarde: `${Math.round(x.vocht)} %`, effect: b.water, afwijking: geenWater || t.klep === 'dicht',
+    tekst: geenWater ? 'krijgt geen water' : t.klep === 'dicht' ? 'klep met de hand dicht' : x.vocht < 40 ? 'klep gaat open' : 'tussen 40 en 75 %' });
+  rijen.push({ naam: 'EC', waarde: `${komma(ec, 2)} mS/cm`, effect: b.ec, afwijking: x.ecLaag, tekst: x.ecLaag ? 'te laag, alleen water' : `doel ${komma(ecDoel(), 1)}` });
+  if (Math.abs(b.geleerd) >= 0.05) rijen.push({ naam: 'Bijgeleerd', waarde: x.sp.naam, effect: b.geleerd, tekst: 'uit vorige oogsten' });
+  return rijen;
+}
+function effectHtml(rij) {
+  if (Math.abs(rij.effect) >= 0.1) return `<span class="eff ${rij.effect > 0 ? 'plus' : 'min'}">${rij.effect > 0 ? '+' : '−'}${komma(Math.abs(rij.effect), 1)} d</span>`;
+  if (rij.afwijking) return '<span class="eff plus">let op</span>';
+  return `<span class="eff ok">${VINK}normaal</span>`;
+}
 function bijTekst(t, x) {
-  if (x.klaar) return `Deze tray is oogstklaar: de hoogte (${komma(x.h, 1)} cm) haalde de oogsthoogte van ± ${komma(x.sp.doel, 0)} cm.`;
-  const totaal = x.leeftijd + x.aiDagen;
-  return `Een gewone teelt ${x.sp.naam.toLowerCase()} duurt ± ${komma(x.sp.dagen, 1)} dagen. Voor deze tray verwacht de AI ± ${komma(totaal, 1)} dagen. Plus = meer dagen nodig, min = sneller klaar.`;
+  if (x.klaar) return `<b>Oogstklaar.</b> De hoogte (${komma(x.h, 1)} cm) haalde de oogsthoogte van ± ${komma(x.sp.doel, 0)} cm.`;
+  const totaal = x.leeftijd + x.aiDagen, rijen = sensorRijen(t, x), afw = rijen.filter((r) => Math.abs(r.effect) >= 0.1);
+  const basis = `Een gewone teelt ${x.sp.naam.toLowerCase()} duurt ± ${komma(x.sp.dagen, 1)} dagen.`;
+  if (!afw.length) return `<b>Alles normaal.</b> ${basis} De AI vindt geen afwijking en rekent met ± ${komma(totaal, 1)} dagen.`;
+  return `${basis} Door ${afw.map((r) => r.naam.toLowerCase()).join(' en ')} verwacht de AI voor deze tray <b>± ${komma(totaal, 1)} dagen</b>. Plus = meer dagen nodig, min = sneller klaar.`;
+}
+function zekerRedenen(t, x) {   // waarom de bomen het (on)eens zijn, als bijzin na 'omdat'
+  const naam = x.sp.naam.toLowerCase(), uit = [];
+  if (x.aiDagen > 3) uit.push(`de oogst nog ± ${dg(x.aiDagen)} weg is (hoe verder vooruit, hoe meer de bomen uiteenlopen)`);
+  if (x.leeftijd < 2) uit.push(`de tray pas ${dg(Math.max(0.1, x.leeftijd))} oud is en er nog weinig groei te meten valt`);
+  if (x.koud) uit.push('de node te koud is');
+  if (x.ecLaag) uit.push('de EC te laag is');
+  if (x.status === 'aandacht') uit.push('de groei afwijkt van wat de AI gewoon is');
+  if (t.verstopt || x.geenWater) uit.push('de tray geen water krijgt');
+  if (x.leerN < 400) uit.push(`de AI pas van ${x.leerN} oogsten ${naam} leerde`);
+  return uit;
+}
+const opsomming = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} en ${a[a.length - 1]}`);
+function zekerTekst(t, x) {
+  if (x.klaar) return '';
+  const lo = x.bomen[0], hi = x.bomen[9], red = zekerRedenen(t, x);
+  const regel = `De regel: minder dan ${ZEKER_HOOG} dagen verschil tussen de verste bomen is hoog, ${ZEKER_HOOG} tot ${ZEKER_MIDDEL} dagen is middel, meer dan ${ZEKER_MIDDEL} dagen is laag.`;
+  const waarom = red.length ? ` Ze verschillen ${x.zeker === 'hoog' ? 'een beetje' : 'zoveel'} omdat ${opsomming(red)}.` : ' Alle metingen zijn normaal en de oogst is dichtbij, dus de bomen zijn het eens.';
+  return `<b>Zekerheid ${x.zeker}:</b> de verste bomen zeggen ${komma(lo, 1)} en ${komma(hi, 1)} dagen, dat is ${dg(x.spreiding)} verschil. ${regel}${waarom}`;
 }
 function tekenBomen(t, x) {
   const svg = $('#v-bomen'); if (!svg) return;
   const bomen = bomenVoor(t, x), max = Math.max(2, Math.ceil(bomen[9] + 0.5)), X = (d) => 8 + (d / max) * 284;
-  const sleutel = bomen.map((v) => v.toFixed(2)).join(',') + max;
+  const sleutel = bomen.map((v) => v.toFixed(2)).join(',') + max + x.zeker;
   if (svg.dataset.k !== sleutel) {
     svg.dataset.k = sleutel;
-    let h = `<line x1="8" x2="292" y1="22" y2="22" stroke="#D3DBD5"/>`;
-    for (let d = 0; d <= max; d++) h += `<line x1="${X(d)}" x2="${X(d)}" y1="19" y2="25" stroke="#BCC6BF"/><text x="${X(d)}" y="42" font-size="10" fill="#7B877F" text-anchor="middle">${d}</text>`;
-    h += `<rect x="${X(bomen[1])}" y="15" width="${Math.max(2, X(bomen[8]) - X(bomen[1]))}" height="14" rx="7" fill="#1E5A3A" fill-opacity=".08"/>`;
-    h += bomen.map((v, i) => `<circle cx="${X(v).toFixed(1)}" cy="${(i % 2 ? 18 : 26)}" r="4" fill="#2E7A50" fill-opacity=".75" stroke="#fff" stroke-width="1.5"/>`).join('');
-    h += `<line x1="${X(x.aiDagen)}" x2="${X(x.aiDagen)}" y1="8" y2="36" stroke="#13241A" stroke-width="2"/>`;
+    const a = X(bomen[0]), z = X(bomen[9]), kleur = { hoog: '#2B6743', middel: '#8A5E0A', laag: '#A0281C' }[x.zeker];
+    let h = `<line x1="8" x2="292" y1="32" y2="32" stroke="#D3DBD5"/>`;
+    for (let d = 0; d <= max; d++) h += `<line x1="${X(d)}" x2="${X(d)}" y1="29" y2="35" stroke="#BCC6BF"/><text x="${X(d)}" y="52" font-size="10" fill="#7B877F" text-anchor="middle">${d}</text>`;
+    h += `<path d="M${a} 16V11H${z}V16" fill="none" stroke="${kleur}" stroke-width="1.5"/><text x="${(a + z) / 2}" y="8" font-size="10.5" font-weight="600" fill="${kleur}" text-anchor="middle">${dg(x.spreiding)} verschil</text>`;
+    h += bomen.map((v, i) => `<circle cx="${X(v).toFixed(1)}" cy="${(i % 2 ? 28 : 36)}" r="4" fill="#2E7A50" fill-opacity=".75" stroke="#fff" stroke-width="1.5"/>`).join('');
+    h += `<line x1="${X(x.aiDagen)}" x2="${X(x.aiDagen)}" y1="20" y2="44" stroke="#13241A" stroke-width="2"/>`;
     svg.innerHTML = h;
   }
   const e = $('#v-bomentekst');
-  const t1 = `Elke stip is één boom. De streep is de mediaan (${komma(x.aiDagen, 1)} dagen): dat is de voorspelling. Hoe dichter de stippen bij elkaar, hoe zekerder.`;
+  const t1 = `Elke stip is één boom. De streep is de mediaan (${komma(x.aiDagen, 1)} dagen): dat is de voorspelling.`;
   if (e && e.textContent !== t1) e.textContent = t1;
 }
 function tekenReeks(t, x, nu) {
@@ -1673,15 +1731,10 @@ function antwoord(vraag, t, x) {
   }
   if (vraag === 'zeker') {
     if (x.klaar) return pre + 'Heel zeker: de tray haalde de oogsthoogte.';
-    const reden = [];
-    if (x.leeftijd < 2) reden.push('de tray nog jong is');
-    if (x.koud) reden.push('de node te koud is');
-    if (x.status === 'aandacht') reden.push('de groei afwijkt van wat ik gewoon ben');
-    if (x.ecLaag) reden.push('de EC te laag is');
-    if (x.leerN < 400) reden.push(`ik nog maar van ${x.leerN} oogsten ${naam} leerde`);
+    const reden = zekerRedenen(t, x).map((z) => z.replace('de AI gewoon is', 'ik gewoon ben').replace('de AI pas van', 'ik pas van'));
     const L = leerStand().perSoort[t.soort];
     const fout = L && L.fouten.length >= 3 ? L.fouten.slice(-10).reduce((s, v) => s + Math.abs(v), 0) / Math.min(10, L.fouten.length) : maeOp(Store.data.inst?.start ?? vNu());
-    return pre + `Mijn 10 bomen voorspellen tussen ${komma(lo, 1)} en ${komma(hi, 1)} dagen, dus mijn zekerheid is ${x.zeker}${reden.length ? ', omdat ' + reden.join(' en ') : ''}. Bij ${naam} zat ik de laatste tijd gemiddeld ± ${komma(fout, 1)} dag ernaast.`;
+    return pre + `Mijn verste bomen zeggen ${komma(lo, 1)} en ${komma(hi, 1)} dagen: ${dg(x.spreiding)} verschil, dus mijn zekerheid is ${x.zeker} (onder ${ZEKER_HOOG} dagen verschil is hoog, ${ZEKER_HOOG} tot ${ZEKER_MIDDEL} is middel, daarboven laag).${reden.length ? ' Ze verschillen omdat ' + opsomming(reden) + '.' : ''} Bij ${naam} zat ik de laatste tijd gemiddeld ± ${komma(fout, 1)} dag ernaast.`;
   }
   if (vraag === 'lamp') {
     if (x.lamp === 'aan') return pre + `Het licht is nu ${Math.round(x.licht)} %. De lamp staat aan omdat het licht onder 50 % zakte. Zet je ze uit, dan groeit de tray trager, ± 0,2 dag per donkere periode. Ik zou ze laten branden.`;
@@ -2111,8 +2164,8 @@ function paginaAI(nu) {
     tip: `<b>${esc(fmtDag(middag(w.a)))} tot ${esc(fmtDag(middag(w.b)))}</b><br>Gemiddeld ± ${komma(w.mae, 2)} dag ernaast<br>${meer(w.n, 'oogst', 'oogsten')}` }));
   const soortRijen = Object.entries(L.perSoort).map(([k, p]) => {
     const fout = p.fouten.length >= 3 ? p.fouten.slice(-10).reduce((a, v) => a + Math.abs(v), 0) / Math.min(10, p.fouten.length) : nuMae * (1 + 0.6 * Math.exp(-p.n / 300));
-    const spreiding = 0.85 + 0.6 * Math.exp(-p.n / 400), z = spreiding < 1 ? 'hoog' : spreiding < 1.2 ? 'middel' : 'laag';
-    return `<tr><td>${SOORTEN[k].naam}</td><td class="r">${p.n.toLocaleString('nl-BE')}</td><td class="r">± ${komma(fout, 1)} d</td><td class="r">${Math.abs(p.bias) < 0.05 ? '0' : (p.bias > 0 ? '+' : '−') + komma(Math.abs(p.bias), 1) + ' d'}</td><td><span class="zeker ${z}">${z[0].toUpperCase() + z.slice(1)}</span></td></tr>`;
+    const spreiding = 0.85 + 0.6 * Math.exp(-p.n / 400), z = spreiding < 1 ? 'hoog' : spreiding < 1.2 ? 'middel' : 'laag', zl = { hoog: 'Veel', middel: 'Genoeg', laag: 'Weinig' }[z];
+    return `<tr><td>${SOORTEN[k].naam}</td><td class="r">${p.n.toLocaleString('nl-BE')}</td><td class="r">± ${komma(fout, 1)} d</td><td class="r">${Math.abs(p.bias) < 0.05 ? '0' : (p.bias > 0 ? '+' : '−') + komma(Math.abs(p.bias), 1) + ' d'}</td><td><span class="zeker ${z}">${zl}</span></td></tr>`;
   }).join('');
   const herstel = [...L.ogs].reverse().slice(0, 8).map((o) => `<div class="logrij"><span class="lt">${esc(fmtTijd(o.op))}</span><div><div class="la">${esc(SOORTEN[o.soort]?.naam || o.soort)}, <button class="traylink" data-act="open:${o.tray}">${o.tray.replace(/-/g, ' ')}</button></div><div class="ld">${esc(o.herstel || '')}</div><div class="chipjes"><span class="chipje">${o.gewicht} g</span><span class="chipje">Kwaliteit ${esc(o.kwaliteit || '–')}</span><span class="chipje">Oogstmoment ${o.timing === 'juist' ? 'juist' : 'te ' + esc(o.timing || '–')}</span>${o.leer ? '' : '<span class="chipje">Niet geleerd</span>'}</div></div></div>`).join('');
   const belang = [['Hoogte', 46], ['Temperatuur', 22], ['Licht', 13], ['Vocht', 11], ['EC', 8]].map(([n, v]) => `<div class="bij"><span class="bl">${n}</span><span class="bb"><i style="width:${v * 2}%"></i></span><span class="bw">${v} %</span></div>`).join('');
@@ -2133,8 +2186,8 @@ function paginaAI(nu) {
     <div class="kaart grafiek">${kolommen.length ? staafGrafiek(kolommen, (v) => komma(v, 1), 'Gemiddelde fout van de oogstvoorspelling per week, in dagen') : '<div class="leegstaat">Nog geen gegevens.</div>'}</div>
     <p class="uitleg">Gemiddelde fout per week, in dagen: het verschil tussen de oogstdag die de AI op dag 2 voorspelde en de echte oogstdag. Lager is beter.</p></section>
   <div class="kolommen">
-    <section class="sectie"><h2>Per soort</h2><div class="kaart tscroll"><table class="tabel"><thead><tr><th>Soort</th><th class="r">Geleerd van</th><th class="r">Ernaast</th><th class="r">Bijsturing</th><th>Zekerheid</th></tr></thead><tbody>${soortRijen}</tbody></table></div>
-      <p class="uitleg">Bijsturing: hoeveel dagen de AI na de oogsten van deze demo bij elke voorspelling optelt of aftrekt.</p></section>
+    <section class="sectie"><h2>Per soort</h2><div class="kaart tscroll"><table class="tabel"><thead><tr><th>Soort</th><th class="r">Geleerd van</th><th class="r">Ernaast</th><th class="r">Bijsturing</th><th>Leerdata</th></tr></thead><tbody>${soortRijen}</tbody></table></div>
+      <p class="uitleg">Bijsturing: hoeveel dagen de AI na de oogsten van deze demo bij elke voorspelling optelt of aftrekt. Leerdata: met weinig oogsten lopen de bomen verder uiteen.</p></section>
     <section class="sectie"><h2>Belangrijkste sensoren</h2><div class="kaart belang">${belang}</div>
       <p class="uitleg">Hoe zwaar elke sensor gemiddeld doorweegt in de voorspelling (feature importance van het model).</p></section>
   </div>
