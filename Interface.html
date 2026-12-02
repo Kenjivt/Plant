@@ -334,6 +334,66 @@ h2.titel{margin:0;font-size:28px}
 .keuze{width:100%;height:50px;padding:0 12px;border:1px solid var(--lijn);border-radius:12px;background:var(--vlak);font-size:15px}
 .info{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--inkt2)}
 
+/* ---------- AI-uitleg, gesprek, grafiek, logboek ---------- */
+.kop2{font-size:15px;font-weight:650;color:var(--inkt)}
+.zeker{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.zeker::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.zeker.hoog{background:#E4F1E8;color:#2B6743}
+.zeker.middel{background:#FBF0DA;color:#77500A}
+.zeker.laag{background:#FBE8E5;color:#A0281C}
+.marge{margin-top:6px;font-size:14px;color:var(--inkt2)}
+.bijdragen{display:flex;flex-direction:column;padding:6px 0}
+.bij{display:grid;grid-template-columns:118px minmax(0,1fr) 62px;align-items:center;gap:10px;padding:7px 16px}
+.bij .bl{font-size:13.5px}
+.bij .bb{position:relative;height:8px;border-radius:4px;background:#E6EBE7}
+.bij .bb::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#AEB9B1}
+.bij .bb i{position:absolute;top:0;bottom:0;border-radius:4px}
+.bij .bb i.plus{background:var(--aandacht)}
+.bij .bb i.min{background:var(--ok)}
+.bij .bw{font-size:13px;font-weight:600;text-align:right}
+.bij-tekst{padding:10px 16px 14px;border-top:1px solid var(--lijn);font-size:13px;line-height:1.5;color:var(--inkt2)}
+.bomen{padding:12px 16px 12px;border-top:1px solid var(--lijn)}
+.bomen svg{display:block;margin:6px 0 4px}
+.segment{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border:1px solid var(--lijn2);border-radius:11px;background:var(--vlak2)}
+.segment label,.segment button{position:relative;display:flex;align-items:center;justify-content:center;min-height:38px;padding:0 6px;border:0;border-radius:8px;background:none;font-size:13.5px;font-weight:600;color:var(--inkt2);cursor:pointer;text-align:center}
+.segment input{position:absolute;opacity:0;pointer-events:none}
+.segment label:has(input:checked),.segment button[aria-pressed="true"]{background:var(--vlak);color:var(--inkt);box-shadow:0 1px 2px rgba(19,36,26,.12),inset 0 0 0 1px var(--lijn)}
+.segment label:has(input:focus-visible){outline:2px solid var(--merk);outline-offset:1px}
+.seg{border:0;margin:0;padding:0}
+.seg legend{padding:0;margin-bottom:6px;font-size:13px;color:var(--inkt2)}
+.lade .segment{background:var(--vlak)}
+.reeks-kaart{padding:10px 10px 6px}
+.reeks-kaart svg{display:block;margin-top:8px;cursor:crosshair}
+.berichten{display:flex;flex-direction:column;gap:8px;padding:14px 14px 10px}
+.bericht{max-width:88%;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.45}
+.bericht.ai{align-self:flex-start;background:var(--vlak);border:1px solid var(--lijn);border-bottom-left-radius:4px}
+.bericht.jij{align-self:flex-end;background:var(--merk);color:#fff;border-bottom-right-radius:4px}
+.vragen{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+.vraag{min-height:34px;padding:0 12px;border:1px solid var(--lijn);border-radius:999px;background:var(--vlak);font-size:13px;font-weight:550}
+.vraag:hover{border-color:var(--merk);color:var(--merk)}
+.logrij{display:grid;grid-template-columns:92px minmax(0,1fr);gap:2px 14px;padding:11px 18px;border-top:1px solid var(--lijn2);font-size:14px;line-height:1.45}
+.logrij:first-child{border-top:0}
+.logrij .lt{font-size:12.5px;color:var(--inkt3)}
+.logrij .la{font-weight:600}
+.logrij .ld{font-size:13px;color:var(--inkt2)}
+.lade .logrij{grid-template-columns:70px minmax(0,1fr);padding:9px 14px;border-top-color:var(--lijn)}
+.wie{display:inline-block;margin-right:6px;padding:0 7px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:18px;background:#EEF1EE;color:var(--inkt2);vertical-align:1px}
+.wie.systeem{background:#E8EFFC;color:#24479E}
+.wie.host{background:var(--merk-licht);color:var(--merk)}
+.belang{display:flex;flex-direction:column;gap:2px;padding:8px 0}
+.belang .bij{grid-template-columns:120px minmax(0,1fr) 48px}
+.belang .bb::after{display:none}
+.belang .bb i{left:0;background:var(--staaf)}
+.lijstje{margin:0;padding:14px 18px 14px 36px;font-size:14px;line-height:1.55;color:var(--inkt2)}
+.lijstje li + li{margin-top:4px}
+.chipjes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chipje{padding:0 8px;border-radius:999px;background:#EEF1EE;font-size:12px;font-weight:600;line-height:20px;color:var(--inkt2)}
+.banner.geel{background:#FBF0DA;border-color:#EFD7A6;color:#5A3C06}
+.banner.geel b{color:#4A3105}
+.tafel.nood{background:repeating-linear-gradient(135deg,#ECEFEC 0 6px,#E1E5E1 6px 12px);border-style:dashed;border-color:#94A097;box-shadow:none}
+.tafel.nood .tray{opacity:.5}
+.tafel-label.nood{background:#EEF1EE;border-color:#B2BCB5;color:#3F4A42}
+
 /* ---------- popover, scanner, qr, dialoog, toast ---------- */
 .pop{position:fixed;z-index:35;width:330px;max-width:calc(100vw - 24px);padding:16px;background:var(--vlak);border:1px solid var(--lijn);border-radius:12px;box-shadow:var(--schaduw);font-size:14px;line-height:1.5}
 .pop h3{margin:0 0 8px;font-size:15px}
@@ -417,6 +477,8 @@ dialog h3{margin:0 0 16px;font-size:20px}
   .pad{height:24px}
   .tafel-label{font-size:9.5px;line-height:14px;top:-9px}
   .lade{width:100%}
+  .bij{grid-template-columns:96px minmax(0,1fr) 56px;padding:7px 12px}
+  .logrij{grid-template-columns:74px minmax(0,1fr);padding:11px 14px}
   .lade-binnen{padding:14px 16px 24px}
   .taak{flex-wrap:wrap;padding:14px}
   .taak .kn{margin-left:32px}
@@ -481,6 +543,7 @@ dialog h3{margin:0 0 16px;font-size:20px}
     <a class="tab" href="#/" data-tab="serres"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5V11a9 7.5 0 0 1 18 0v9.5"/><path d="M2 20.5h20M12 3.5v17M3.5 14.5h17"/></svg>Serres</a>
     <a class="tab" href="#/taken" data-tab="taken"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="M3.5 6.5l1.5 1.5 2.5-3M3.5 12l1.5 1.5 2.5-3M3.5 17.5l1.5 1.5 2.5-3"/></svg>Taken<span class="badge takenBadge" hidden></span></a>
     <a class="tab" href="#/planning" data-tab="planning"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Oogstplanning</a>
+    <a class="tab" href="#/ai" data-tab="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14l-4.5-4M12 14l4.5-4M7.5 10L4.5 7M7.5 10l.5-4.5M16.5 10l3-3M16.5 10l-.5-4.5"/></svg>AI en logboek</a>
     <a class="tab alleen-host" href="#/bestellingen" data-tab="bestellingen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8.5l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8.5"/></svg>Bestellingen</a>
     <a class="tab alleen-host" href="#/financieel" data-tab="financieel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20.5h18"/></svg>Financieel</a>
   </nav>
@@ -528,6 +591,7 @@ dialog h3{margin:0 0 16px;font-size:20px}
   <a class="tab" href="#/" data-tab="serres"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5V11a9 7.5 0 0 1 18 0v9.5"/><path d="M2 20.5h20M12 3.5v17M3.5 14.5h17"/></svg>Serres</a>
   <a class="tab" href="#/taken" data-tab="taken"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="M3.5 6.5l1.5 1.5 2.5-3M3.5 12l1.5 1.5 2.5-3M3.5 17.5l1.5 1.5 2.5-3"/></svg>Taken<span class="badge takenBadge" hidden></span></a>
   <a class="tab" href="#/planning" data-tab="planning"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Planning</a>
+  <a class="tab" href="#/ai" data-tab="ai"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14l-4.5-4M12 14l4.5-4M7.5 10L4.5 7M7.5 10l.5-4.5M16.5 10l3-3M16.5 10l-.5-4.5"/></svg>AI</a>
   <a class="tab alleen-host" href="#/bestellingen" data-tab="bestellingen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8.5l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8.5"/></svg>Bestellingen</a>
   <a class="tab alleen-host" href="#/financieel" data-tab="financieel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20.5h18"/></svg>Financieel</a>
 </nav>
@@ -595,7 +659,7 @@ const CODES = {
   host: 'dc8a8c5807ee47352a0e8ba39a1299ffbd2e480263e440f9b42f3d3a7d9aa05e',   // ook 1234
 };
 
-const VERSIE = 2;                       // datamodel; bij een andere versie start de demo opnieuw
+const VERSIE = 3;                       // datamodel; bij een andere versie start de demo opnieuw
 const LS_KEY = 'groendecor_demo_v2';
 const ROL_KEY = 'groendecor_rol';
 const FIREBASE_VERSIE = '10.14.1';
@@ -717,8 +781,8 @@ async function sha256(tekst) {
    Opgeslagen wordt alleen wat mensen doen; de metingen zelf worden overal
    hetzelfde berekend (simulatie).
    ===================================================================== */
-const COLS = ['serres', 'trays', 'bestellingen', 'oogsten'];
-const leegData = () => ({ serres: {}, trays: {}, bestellingen: {}, oogsten: {}, inst: {}, taken: {} });
+const COLS = ['serres', 'trays', 'bestellingen', 'oogsten', 'log'];
+const leegData = () => ({ serres: {}, trays: {}, bestellingen: {}, oogsten: {}, log: {}, inst: {}, taken: {} });
 const Store = {
   data: leegData(),
   mode: 'laden',
@@ -835,8 +899,19 @@ function maakDemo() {
     B3: { klant: 'Hotel Ter Duinen', soort: 'zonnebloem', aantal: 3, lever: middag(vandaag + 14), gemaakt: nu, geleverd: null },
     B0: { klant: 'Bistro Groen', soort: 'erwt', aantal: 2, lever: middag(vandaag - 4), gemaakt: nu - 18 * DAG, geleverd: middag(vandaag - 4) },
   };
+  const log = {}, wie = (n) => (n % 3 ? 'Medewerker' : 'Host');
+  const lg = (op, w, actie, detail, tray = null) => { log['L' + Math.round(op).toString(36) + Object.keys(log).length] = { op: Math.round(op), wie: w, actie, detail, tray }; };
+  lg(nu - 18 * DAG, 'Host', 'Bestelling toegevoegd', 'Bistro Groen, 2 × erwt');
+  lg(nu - 5 * DAG, 'Host', 'Bestelling toegevoegd', 'Traiteur Smaakmakers, 6 × tuinkers');
+  lg(nu - 4.2 * DAG, 'Medewerker', 'Teelt gestart', '6 trays tuinkers voor Traiteur Smaakmakers, rij 5, tray 7 tot 12 in Serre 1');
+  lg(nu - 4 * DAG, 'Host', 'Bestelling geleverd', 'Bistro Groen, 2 × erwt');
+  lg(nu - 1.6 * DAG, 'Host', 'EC-doel aangepast', '1,0 mS/cm');
+  lg(nu - 0.6 * DAG, 'Medewerker', 'Taak afgevinkt', 'Node 10 in Serre 1 is te koud: verwarming bijgezet');
+  lg(nu - 0.2 * DAG, 'Host', 'Bestelling toegevoegd', 'Restaurant Het Anker, 4 × radijs');
+  lg(nu - 0.15 * DAG, 'Host', 'Bestelling toegevoegd', 'Hotel Ter Duinen, 3 × zonnebloem');
+  for (const [id, t] of Object.entries(trays)) if (nu - t.gezaaid < DAG) lg(t.gezaaid, wie(t.rij + t.tray), 'Teelt gestart', SOORTEN[t.soort].naam.toLowerCase(), id);
   return {
-    serres, trays, bestellingen, oogsten: {}, taken: {},
+    serres, trays, bestellingen, oogsten: {}, log, taken: {},
     inst: { versie: VERSIE, dagMs: 120000, klok: { anker: nu, virt: nu }, start: nu, hist, voorraadL: 6.2, voorraadT: nu, concBestelling: null },
   };
 }
@@ -889,10 +964,91 @@ function aantalZonderWater(sid, nu) {
 }
 const simDatum = () => new Date(vNu()).toLocaleString('nl-BE', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
-function sim(t, nu) {
+const fmtUur = (ms) => new Date(ms).toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' });
+function fmtTijd(ms) { return dagNr(ms) === dagNr(vNu()) ? fmtUur(ms) : `${fmtDag(ms)}, ${fmtUur(ms)}`; }
+function duurTekst(ms) {
+  const m = Math.max(0, ms) / 60000;
+  return m < 1 ? 'net nu' : m < 60 ? `${Math.round(m)} min` : m < 48 * 60 ? `${Math.round(m / 60)} u` : `${Math.round(m / 1440)} dagen`;
+}
+const dg = (v) => `${komma(Math.abs(v), 1)} ${Math.abs(v) < 1.05 ? 'dag' : 'dagen'}`;
+
+/* ---------- leren: wat de AI uit oogsten haalt ---------- */
+const MODEL_WEKEN = 8;   // het model draaide al 8 weken vóór de start van de demo
+function maeOp(t) {      // gemiddelde fout (dagen) van het model op moment t
+  const st = Store.data.inst?.start ?? Date.now();
+  const w = Math.max(0, (t - (st - MODEL_WEKEN * 7 * DAG)) / (7 * DAG));
+  return 0.35 + 1.15 * Math.exp(-w / 2.6);
+}
+let leerCache = null, leerSleutel = '';
+function leerStand() {
+  const ogs = Object.values(Store.data.oogsten).filter((o) => typeof o.fout === 'number').sort((a, b) => a.op - b.op);
+  const sleutel = `${ogs.length}|${ogs.length ? ogs[ogs.length - 1].op : 0}|${Store.data.inst?.start || 0}`;
+  if (sleutel === leerSleutel && leerCache) return leerCache;
+  const hist = Store.data.inst?.hist || {}, perSoort = {};
+  for (const k of Object.keys(SOORTEN)) perSoort[k] = { n: Math.round((hist[k] || 0) * MODEL_WEKEN * 7), bias: 0, echt: 0, fouten: [] };
+  for (const o of ogs) {
+    const p = perSoort[o.soort]; if (!p || !o.leer) continue;
+    p.n++; p.echt++; p.fouten.push(o.fout);
+    p.bias = volgendeBias(p.bias, o.fout, o.timing);
+  }
+  leerCache = { perSoort, ogs }; leerSleutel = sleutel;
+  return leerCache;
+}
+function volgendeBias(bias, fout, timing) {   // fout > 0: de tray had meer dagen nodig dan voorspeld
+  const doel = fout + (timing === 'laat' ? -0.4 : timing === 'vroeg' ? 0.4 : 0);
+  return Math.max(-1.5, Math.min(1.5, bias * 0.7 + 0.3 * doel));
+}
+function bereik(t, x) { const b = bomenVoor(t, x); return [b[0], b[9]]; }
+function bomenVoor(t, x) {   // de voorspelling van elk van de 10 bomen (dagen tot oogst)
+  const r = rng(`${t.gezaaid}bomen${Math.floor(x.leeftijd * 4)}`), z = [-1.55, -1.05, -0.7, -0.4, -0.12, 0.1, 0.38, 0.7, 1.08, 1.6];
+  return z.map((v) => Math.max(0, x.aiDagen + (x.marge * v * (0.85 + 0.3 * r())) / 1.28)).sort((a, b) => a - b);
+}
+
+/* ---------- logboek ---------- */
+function logActie(actie, detail = '', tray = null, wie = null, op = null) {
+  const nu = Math.round(op ?? vNu());
+  Store.zet('log', 'L' + nu.toString(36) + Math.random().toString(36).slice(2, 6), { op: nu, wie: wie || (rol === 'host' ? 'Host' : 'Medewerker'), actie, detail, tray });
+}
+function systeemActies(id, t, nu, van) {   // wat het systeem zelf deed bij één tray, met de reden
+  const s = Store.data.serres[t.serre]; if (!s) return [];
+  const uit = [], r = rng(`${t.serre}-${t.rij}-${t.tray}-${t.gezaaid}`); r(); const r2 = r(), r3 = r();
+  const node = (t.rij - 1) * s.nodes + Math.ceil(t.tray / 6);
+  const nood = s.noodmodus && s.noodmodus.node === node ? s.noodmodus.sinds : Infinity;
+  const tot = Math.min(nu, nood), vanaf = Math.max(van, t.gezaaid);
+  const add = (op, actie, detail) => { if (op >= vanaf && op <= tot) uit.push({ op, wie: 'Systeem', actie, detail, tray: id }); };
+  const storing = s.storing ? s.storing.sinds + r2 * 0.3 * DAG : Infinity;
+  if (!t.verstopt && !t.klep) {
+    const P = 0.6 * DAG, kc = Math.floor(tot / P + r2);
+    for (let k = kc; k > kc - 5; k--) {
+      const open = (k + 0.88 - r2) * P, dicht = (k + 1 - r2) * P;
+      if (open < storing) add(open, 'Klep open', 'vocht 38 %, onder de grens van 40 %');
+      if (dicht < storing) add(dicht, 'Klep dicht', 'vocht 74 %, genoeg water');
+    }
+  }
+  if (!t.lamp) {
+    const a = Math.asin(22 / 52) / Math.PI, dc = Math.floor(tot / DAG);
+    for (let d = dc; d > dc - 3; d--) {
+      add((d + a - r3 * 0.08) * DAG, 'Lamp uit', 'licht boven 50 %');
+      add((d + 1 - a - r3 * 0.08) * DAG, 'Lamp aan', 'licht 49 %, onder de grens van 50 %');
+    }
+  }
+  if (t.verstopt) add(Math.max(t.gezaaid, Store.data.inst?.start ?? t.gezaaid), 'Klep dicht gezet, verstopping gemeld', 'klep stond 60 s open, maar het vocht steeg niet');
+  if (storing < Infinity) add(storing, 'Klep dicht gezet, geen water', 'klep stond 60 s open, maar het vocht steeg niet');
+  if (nood < Infinity && nood <= nu && nood >= vanaf) uit.push({ op: nood, wie: 'Systeem', actie: 'Verbinding met de node weg', detail: 'Arduino werkt in noodmodus op vaste regels', tray: id });
+  return uit;
+}
+
+function sim(t, nu, binnen = false) {
   const sp = SOORTEN[t.soort] || SOORTEN.radijs;
   const s = Store.data.serres[t.serre] || { nodes: 3, koud: [] };
   const node = (t.rij - 1) * s.nodes + Math.ceil(t.tray / 6);
+  // noodmodus: geen verbinding met deze node, dus de app kent alleen de laatste metingen
+  const nood = !binnen && s.noodmodus && s.noodmodus.node === node && nu > s.noodmodus.sinds ? s.noodmodus : null;
+  if (nood) {
+    const x = sim(t, nood.sinds, true);
+    return { ...x, nood: true, noodSinds: nood.sinds, label: 'Geen verbinding',
+      melding: { soort: 'aandacht', tekst: `Geen verbinding met node ${node} sinds ${fmtTijd(nood.sinds)}. Het Arduino-bord werkt in noodmodus op vaste regels: klep open onder 40 % vocht en dicht boven 50 %, lamp aan onder 50 % licht. Wat je hier ziet, zijn de laatste metingen. De AI staat voor deze trays op pauze en leert niet bij.`, knop: 'Verbinding hersteld' } };
+  }
   const koud = (s.koud || []).includes(node);
   const r = rng(`${t.serre}-${t.rij}-${t.tray}-${t.gezaaid}`), r1 = r(), r2 = r(), r3 = r();
   const leeftijd = Math.max(0, (nu - t.gezaaid) / DAG);
@@ -903,7 +1059,7 @@ function sim(t, nu) {
   const h = hoogte(sp, leeftijd * f), hV = hoogte(sp, leeftijd * fCond);
   // AI: resterende groeitijd uit de hoogte, gecorrigeerd voor temperatuur, EC en water
   const fOmg = fCond * (ecLaag ? 0.8 : 1) * (t.verstopt || geenWater ? 0.85 : 1);
-  const aiDagen = h >= sp.doel ? 0 : Math.max(0, (sp.dagen - leeftijdVoor(sp, h)) / fOmg);
+  let aiDagen = h >= sp.doel ? 0 : Math.max(0, (sp.dagen - leeftijdVoor(sp, h)) / fOmg);
   const dagenKlaar = Math.max(0, leeftijd - (sp.dagen - fCond) / f);   // hoe lang al oogstklaar
   const temp = koud ? 14.1 : 20.6 + rng(t.serre + 'node' + node)() * 1.4;
 
@@ -939,10 +1095,26 @@ function sim(t, nu) {
   }
   if (koud && !melding) melding = { soort: 'aandacht', tekst: `Node ${node} is te koud (14,1 °C). De groei gaat trager en de AI houdt daar rekening mee.` };
   const klaar = status === 'oogst' || status === 'oogst2';
+  // bijsturing: wat de AI leerde uit vorige oogsten van deze soort
+  const leer = leerStand().perSoort[t.soort] || { bias: 0, n: 0 };
+  const ruw = aiDagen;
+  if (!klaar) aiDagen = Math.max(0.2, aiDagen + leer.bias * Math.min(1, aiDagen / 3));
+  // onzekerheid: spreiding van de 10 bomen; groter bij jonge trays, afwijkingen en weinig leerdata
+  const marge = klaar ? 0 : (0.22 + 0.14 * aiDagen) * (leeftijd < 2 ? 1.5 : 1) * (koud ? 1.35 : 1) * (ecLaag ? 1.3 : 1)
+    * (status === 'aandacht' ? 1.8 : 1) * (t.verstopt || geenWater ? 1.4 : 1) * (0.85 + 0.6 * Math.exp(-leer.n / 400));
+  const zeker = marge <= 0.6 ? 'hoog' : marge <= 1.3 ? 'middel' : 'laag';
+  // uitleg: hoeveel dagen elke sensor toevoegt (+) of wegneemt (−) t.o.v. een gewone teelt
+  const basisRest = Math.max(0, sp.dagen - leeftijdVoor(sp, h)), omg = basisRest * (1 / fOmg - 1), lnTot = -Math.log(fOmg) || 1;
+  const deel = (fx) => (fx < 1 && !klaar ? (omg * -Math.log(fx)) / lnTot : 0);
+  const bijdrage = {
+    hoogte: klaar ? 0 : Math.max(-3, Math.min(6, leeftijd - leeftijdVoor(sp, h))),
+    temp: deel(fCond), ec: deel(ecLaag ? 0.8 : 1), water: deel(t.verstopt || geenWater ? 0.85 : 1), licht: 0,
+    geleerd: klaar ? 0 : aiDagen - ruw,
+  };
   // groei in % = afgelegde groeitijd ten opzichte van de totale groeitijd die de AI verwacht
   const pct = klaar ? 100 : Math.max(0, Math.min(99, Math.round((100 * leeftijd) / (leeftijd + aiDagen || 1))));
   const klaarOp = klaar ? nu : nu + aiDagen * DAG;
-  return { sp, node, koud, leeftijd, h, hV, aiDagen, dagenKlaar, temp, vocht, klep, licht, lamp, status, label, geenWater, melding, fCond, pct, klaar, klaarOp };
+  return { sp, node, koud, leeftijd, h, hV, aiDagen, dagenKlaar, temp, vocht, klep, licht, lamp, status, label, geenWater, melding, fCond, pct, klaar, klaarOp, f, klaarVanaf: (sp.dagen - fCond) / f, ecLaag, marge, zeker, bijdrage, leerN: leer.n, bias: leer.bias, nood: false };
 }
 function verwachtGewicht(t, x) {   // als je nu oogst
   return Math.round(x.sp.g * Math.min(1.05, Math.max(0.45, x.h / x.sp.doel)) * (0.95 + 0.1 * rng(t.gezaaid + 'g')()));
@@ -1003,7 +1175,7 @@ if (rol === 'gast') rol = 'medewerker';   // oude rolnaam
 if (rol !== 'medewerker' && rol !== 'host') rol = null;
 const isHost = () => rol === 'host';
 const HOST_TABS = ['bestellingen', 'financieel'];   // medewerker: scannen, zaaien, oogsten, taken
-const TABS = { '': 'serres', '#': 'serres', '#/': 'serres', '#/serres': 'serres', '#/taken': 'taken', '#/planning': 'planning', '#/bestellingen': 'bestellingen', '#/financieel': 'financieel' };
+const TABS = { '': 'serres', '#': 'serres', '#/': 'serres', '#/serres': 'serres', '#/taken': 'taken', '#/planning': 'planning', '#/bestellingen': 'bestellingen', '#/financieel': 'financieel', '#/ai': 'ai' };
 let tab = 'serres';
 const tabHash = (t) => (t === 'serres' ? '#/' : '#/' + t);
 let voorinstelling = null;   // bij 'zaaien voor bestelling': soort en bestelling al ingevuld
@@ -1047,7 +1219,7 @@ function toonTab(t) {
   document.querySelectorAll('.tab').forEach((a) => { if (a.dataset.tab === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $('#serresPagina').hidden = t !== 'serres';
   $('#pagina').hidden = t === 'serres';
-  document.title = 'Groendecor · ' + ({ serres: 'Serres', taken: 'Taken', planning: 'Oogstplanning', bestellingen: 'Bestellingen', financieel: 'Financieel' }[t]);
+  document.title = 'Groendecor · ' + ({ serres: 'Serres', taken: 'Taken', planning: 'Oogstplanning', bestellingen: 'Bestellingen', financieel: 'Financieel', ai: 'AI en logboek' }[t]);
   paginaHtml = ''; verbergTip();
   if (t === 'serres') renderRaster(); else renderPagina();
   if (anders) window.scrollTo(0, 0);
@@ -1071,13 +1243,26 @@ function renderSerreKnop() {
 function renderSerreMelding() {
   const sid = huidigeSerreId(), s = Store.data.serres[sid], el = $('#serreMelding');
   const n = s ? aantalZonderWater(sid, vNu()) : 0;
-  const html = n >= TOEVOER_MIN ? `<div class="banner" role="alert"><span class="swatch st-probleem">${ICOON.probleem}</span><div class="tx"><b>Geen water in ${esc(s.naam)}</b>${n} trays krijgen tegelijk geen water. Dan ligt het niet aan de trays maar aan de toevoer: check de pomp, de hoofdleiding en het reservoir.</div><button class="kn" data-toevoer="${esc(sid)}">Opgelost</button></div>` : '';
+  const nood = s?.noodmodus;
+  const html = (n >= TOEVOER_MIN ? `<div class="banner" role="alert"><span class="swatch st-probleem">${ICOON.probleem}</span><div class="tx"><b>Geen water in ${esc(s.naam)}</b>${n} trays krijgen tegelijk geen water. Dan ligt het niet aan de trays maar aan de toevoer: check de pomp, de hoofdleiding en het reservoir.</div><button class="kn" data-toevoer="${esc(sid)}">Opgelost</button></div>` : '')
+    + (nood ? `<div class="banner geel" role="status"><span class="swatch st-leeg"></span><div class="tx"><b>Node ${nood.node} in noodmodus</b>Geen verbinding sinds ${esc(fmtTijd(nood.sinds))}. De 6 trays krijgen water en licht volgens vaste regels op het Arduino-bord. De AI staat voor deze trays op pauze.</div><button class="kn" data-nood="${esc(sid)}">Verbinding hersteld</button></div>` : '');
   if (el.dataset.html !== html) { el.dataset.html = html; el.innerHTML = html; el.hidden = !html; }
+  el.style.display = html ? 'flex' : ''; el.style.flexDirection = 'column'; el.style.gap = '10px';
 }
 function toevoerOpgelost(sid) {
   const s = Store.data.serres[sid]; if (!s || !rol) return;
+  if (s.storing) logActie(`Geen water in ${s.naam}`, 'meerdere kleppen stonden 60 s open zonder dat het vocht steeg: melding gestuurd, kleppen dicht', null, 'Systeem', s.storing.sinds + 0.05 * DAG);
   Store.zet('serres', sid, { ...s, storing: null }); waterCache = {};
+  logActie('Watertoevoer hersteld', s.naam);
   toast(`Watertoevoer hersteld in ${s.naam}`);
+}
+function noodOpgelost(sid) {
+  const s = Store.data.serres[sid]; if (!s || !rol || !s.noodmodus) return;
+  const n = s.noodmodus.node;
+  logActie(`Node ${n} in ${s.naam} zonder verbinding`, 'het Arduino-bord schakelde over op noodmodus, de AI pauzeerde voor deze trays', null, 'Systeem', s.noodmodus.sinds);
+  Store.zet('serres', sid, { ...s, noodmodus: null });
+  logActie('Verbinding hersteld', `node ${n} in ${s.naam}, de AI stuurt weer`);
+  toast(`Verbinding met node ${n} hersteld. De AI stuurt weer.`);
 }
 const LEGENDE = ['ok', 'nieuw', 'oogst', 'oogst2', 'aandacht', 'probleem', 'leeg'];
 function legendeHtml() {
@@ -1132,7 +1317,7 @@ function renderRaster() {
   if (tab !== 'serres') return;
   const sid = huidigeSerreId(), s = Store.data.serres[sid], el = $('#raster');
   if (!s) { el.innerHTML = `<div class="leegstaat">Nog geen serre.${isHost() ? ' Voeg er een toe via de serrekeuze bovenaan.' : ''}</div>`; rasterSleutel = ''; return; }
-  const sleutel = `${sid}|${s.rijen}|${s.nodes}|${(s.koud || []).join(',')}`;
+  const sleutel = `${sid}|${s.rijen}|${s.nodes}|${(s.koud || []).join(',')}|${s.noodmodus?.node || ''}`;
   if (sleutel !== rasterSleutel) {
     rasterSleutel = sleutel;
     const tafels = (f) => Array.from({ length: s.nodes }, (_, k) => f(k)).join('');
@@ -1142,8 +1327,8 @@ function renderRaster() {
       if (r % 2 === 1) h += '<div class="blok">';   // twee rijen rug aan rug, dan een pad
       h += `<div class="rij"><span class="rijnr">R${r}</span>`;
       h += tafels((k) => {
-        const nr = (r - 1) * s.nodes + k + 1, koud = (s.koud || []).includes(nr);
-        let t = `<div class="tafel${koud ? ' koud' : ''}">` + (koud ? `<span class="tafel-label">Node ${nr}, 14,1 °C</span>` : '');
+        const nr = (r - 1) * s.nodes + k + 1, koud = (s.koud || []).includes(nr), nood = s.noodmodus?.node === nr;
+        let t = `<div class="tafel${nood ? ' nood' : koud ? ' koud' : ''}">` + (nood ? `<span class="tafel-label nood">Node ${nr}, geen verbinding</span>` : koud ? `<span class="tafel-label">Node ${nr}, 14,1 °C</span>` : '');
         for (let i = 1; i <= 6; i++) t += `<button class="tray" data-id="${trayId(sid, r, k * 6 + i)}" data-r="${r}" data-t="${k * 6 + i}"></button>`;
         return t + '</div>';
       });
@@ -1166,7 +1351,7 @@ function trayTipHtml(id) {
   const p = parseId(id), t = Store.data.trays[id];
   if (!t) return `<b>Rij ${p.r}, tray ${p.t}</b><br>Leeg. Klik om te zaaien.`;
   const x = sim(t, vNu()), d = Math.floor(x.dagenKlaar), a = Math.max(1, Math.round(x.aiDagen));
-  const wanneer = x.status === 'oogst2' ? `al ${meer(d, 'dag', 'dagen')} oogstklaar` : x.klaar ? 'oogstklaar' : `oogst over ± ${meer(a, 'dag', 'dagen')}`;
+  const wanneer = x.status === 'oogst2' ? `al ${meer(d, 'dag', 'dagen')} oogstklaar` : x.klaar ? 'oogstklaar' : `oogst over ± ${meer(a, 'dag', 'dagen')} (${bereik(t, x).map((v) => komma(v, 1)).join(' tot ')})`;
   return `<b>Rij ${p.r}, tray ${p.t}</b><br>${esc(x.sp.naam)}, ${(x.label || NAAM[x.status]).toLowerCase()}<br>Groei ${x.pct} %, ${wanneer}`;
 }
 /* ---- popovers ---- */
@@ -1212,7 +1397,7 @@ function verbergPop() {
 let ladeId = null, ladeVorm = '';
 const PIJL_TERUG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 
-function openLade(id) { const nieuw = id !== ladeId; ladeId = id; if (nieuw) ladeVorm = ''; verbergTip(); $('#lade').hidden = false; $('#achtergrond').hidden = false; renderLade(nieuw); renderRaster(); }
+function openLade(id) { const nieuw = id !== ladeId; ladeId = id; if (nieuw) { ladeVorm = ''; reeksSleutel = ''; } verbergTip(); $('#lade').hidden = false; $('#achtergrond').hidden = false; renderLade(nieuw); renderRaster(); }
 function sluitLade() { ladeId = null; voorinstelling = null; $('#lade').hidden = true; $('#achtergrond').hidden = true; renderRaster(); }
 
 function renderLade(volledig) {
@@ -1221,7 +1406,7 @@ function renderLade(volledig) {
   if (!s) { sluitLade(); return; }
   const vorm = rol + (t ? ':tray:' + t.gezaaid + (t.verstopt ? 'v' : '') + (t.klep || '') + (t.lamp || '') : ':leeg');
   if (volledig || vorm !== ladeVorm) {
-    ladeVorm = vorm;
+    ladeVorm = vorm; reeksSleutel = '';
     box.innerHTML = t ? trayHtml(p, s, t) : leegHtml(p, s);
     if (!t) updateVerwacht();
   }
@@ -1243,22 +1428,49 @@ function trayHtml(p, s, t) {
   <div>
     <span id="v-pil" class="pil"></span>
     <div class="groot"><span id="v-dagen" class="mono"></span><span id="v-dagenlbl" class="lbl"></span></div>
+    <div id="v-marge" class="marge"></div>
   </div>
   ${GROEI_HTML}
   ${bestellingInfo(t)}
   <div id="v-melding"></div>
-  <div class="kaart metingen">
-    <div class="meting"><div class="n">Vocht</div><div class="w" id="v-vocht"></div></div>
-    <div class="meting"><div class="n">Licht</div><div class="w" id="v-licht"></div></div>
-    <div class="meting"><div class="n">Temperatuur</div><div class="w" id="v-temp"></div></div>
-    <div class="meting"><div class="n">Hoogte</div><div class="w" id="v-hoogte"></div></div>
-  </div>
-  <div>
-    <div class="rijtje"><span class="klein">Hoogte, gemeten en verwacht</span><span class="klein">oogst rond ${komma(sp.doel, 0)} cm</span></div>
+  <section>
+    <div class="rijtje"><span class="kop2">Waarom deze voorspelling</span><span id="v-zeker" class="zeker"></span></div>
+    <div class="kaart">
+      <div id="v-bijdragen" class="bijdragen"></div>
+      <div id="v-bijtekst" class="bij-tekst"></div>
+      <div id="v-bomenblok" class="bomen"><div class="klein">De 10 bomen van het model</div><svg id="v-bomen" viewBox="0 0 300 46" width="100%" height="46" role="img" aria-label="Voorspelling van elke boom"></svg><div id="v-bomentekst" class="klein"></div></div>
+    </div>
+  </section>
+  <section>
+    <div class="rijtje"><span class="kop2">Metingen</span><span id="v-gemeten" class="klein"></span></div>
+    <div class="kaart metingen">
+      <div class="meting"><div class="n">Vocht</div><div class="w" id="v-vocht"></div></div>
+      <div class="meting"><div class="n">Licht</div><div class="w" id="v-licht"></div></div>
+      <div class="meting"><div class="n">Temperatuur</div><div class="w" id="v-temp"></div></div>
+      <div class="meting"><div class="n">Hoogte</div><div class="w" id="v-hoogte"></div></div>
+    </div>
+  </section>
+  <section>
+    <div class="rijtje"><span class="kop2">Laatste 3 dagen</span><span id="v-reekslabel" class="klein"></span></div>
+    <div class="kaart reeks-kaart">
+      <div class="segment" role="group" aria-label="Meting kiezen">${Object.entries(REEKSEN).map(([k, r]) => `<button type="button" data-reeks="${k}" aria-pressed="${k === reeks}">${r.naam}</button>`).join('')}</div>
+      <svg id="v-reeks" viewBox="0 0 320 128" width="100%" height="128" role="img" aria-label="Verloop van de meting"></svg>
+    </div>
+  </section>
+  <section>
+    <div class="rijtje"><span class="kop2">Hoogte, gemeten en verwacht</span><span class="klein">oogst rond ${komma(sp.doel, 0)} cm</span></div>
     <div class="kaart" style="padding:10px 12px"><svg id="v-curve" viewBox="0 0 300 90" width="100%" height="90" role="img" aria-label="Groeicurve"></svg></div>
-  </div>
-  <div>
-    <div class="rijtje"><span class="klein">Bediening</span>${hand
+  </section>
+  <section>
+    <div class="rijtje"><span class="kop2">Vraag het de AI</span></div>
+    <div class="kaart">
+      <div id="v-gesprek" class="berichten"></div>
+      <div class="vragen">${['wanneer', 'waarom', 'zeker', 'lamp', 'gedaan'].map((v) => `<button type="button" class="vraag" data-vraag="${v}" id="v-vraag-${v}"></button>`).join('')}</div>
+    </div>
+    <p class="klein" style="margin:8px 0 0">In het echte systeem antwoordt een taalmodel (Ollama op de Raspberry Pi) met dezelfde gegevens.</p>
+  </section>
+  <section>
+    <div class="rijtje"><span class="kop2">Bediening</span>${hand
       ? '<span class="modus" style="color:#3F4842"><span class="stip" style="background:#3F4842"></span>Handbediening</span>'
       : '<span class="modus" style="color:var(--merk)"><span class="stip" style="background:var(--ok)"></span>Automatisch</span>'}</div>
     <div class="twee">
@@ -1266,46 +1478,95 @@ function trayHtml(p, s, t) {
       <button class="schakel${t.lamp ? ' hand' : ''}" data-actie="lamp"><span>Lamp</span><b id="v-lamp"></b></button>
     </div>
     ${hand ? '<button class="linkknop" data-actie="auto">Terug naar automatisch</button>' : ''}
-  </div>
+  </section>
+  <section>
+    <div class="rijtje"><span class="kop2">Logboek van deze tray</span></div>
+    <div class="kaart" id="v-log"></div>
+  </section>
   <div class="vul"></div>
   <div style="display:flex;flex-direction:column;gap:10px">
     <button class="knop blauw" data-actie="oogst" id="v-oogstknop">Oogsten</button>
     <form id="v-oogstform" class="oogstform" hidden>
-      <label for="v-gewicht">Gewicht van de oogst</label>
+      <label for="v-gewicht" class="klein">Gewicht van de oogst</label>
       <div class="invoer"><input id="v-gewicht" type="number" inputmode="numeric" min="1" max="3000" step="1" required><span>gram</span></div>
       <div id="v-gewichtinfo" class="klein"></div>
+      <fieldset class="seg"><legend>Kwaliteit</legend><div class="segment">
+        <label><input type="radio" name="kwaliteit" value="goed" checked><span>Goed</span></label>
+        <label><input type="radio" name="kwaliteit" value="matig"><span>Matig</span></label>
+        <label><input type="radio" name="kwaliteit" value="slecht"><span>Slecht</span></label></div></fieldset>
+      <fieldset class="seg"><legend>Kwam het oogstmoment juist?</legend><div class="segment">
+        <label><input type="radio" name="timing" value="vroeg"><span>Te vroeg</span></label>
+        <label><input type="radio" name="timing" value="juist" checked><span>Juist</span></label>
+        <label><input type="radio" name="timing" value="laat"><span>Te laat</span></label></div></fieldset>
       <div class="twee"><button type="button" class="knop wit" data-actie="oogst-terug">Annuleren</button><button class="knop blauw">Bevestigen</button></div>
     </form>
-    <div class="klein c">De AI leert van deze teelt. Daarna is de tray weer leeg.</div>
+    <div class="klein c">De AI leert van deze oogst. Daarna is de tray weer leeg.</div>
   </div>
   <button class="tekstknop gevaar" data-actie="stop" id="v-stop">Teelt stoppen zonder oogst</button>`;
 }
+const REEKSEN = {
+  vocht: { naam: 'Vocht', min: 0, max: 100, eenheid: '%', grens: 40, grensTekst: 'klep open', d: 0 },
+  temp: { naam: 'Temp.', min: 10, max: 30, eenheid: '°C', grens: 15, grensTekst: 'te koud', d: 1 },
+  licht: { naam: 'Licht', min: 0, max: 100, eenheid: '%', grens: 50, grensTekst: 'lamp aan', d: 0 },
+  ec: { naam: 'EC', min: 0, max: 2, eenheid: 'mS/cm', grens: null, grensTekst: 'doel', d: 2 },
+};
+let reeks = 'vocht', reeksSleutel = '', reeksPunten = [], gesprek = { id: null, berichten: [] };
 function updateLade(t) {
-  const x = sim(t, vNu());
+  const nu = vNu(), x = sim(t, nu);
   const zet = (id, v) => { const e = document.getElementById(id); if (e && e.textContent !== v) e.textContent = v; };
+  const html = (id, v) => { const e = document.getElementById(id); if (e && e.dataset.html !== v) { e.dataset.html = v; e.innerHTML = v; } };
   zet('v-dag', 'dag ' + (Math.floor(x.leeftijd) + 1));
   const tegel = $('#v-tegel'); if (tegel) { tegel.className = 'swatch st-' + x.status; if (tegel.dataset.st !== x.status) { tegel.dataset.st = x.status; tegel.innerHTML = ICOON[x.status] || ''; } }
-  const pil = $('#v-pil'); if (pil) { pil.className = 'pil ' + x.status; pil.textContent = x.label || NAAM[x.status]; }
+  const pil = $('#v-pil'); if (pil) { pil.className = 'pil ' + (x.nood ? 'leeg' : x.status); pil.textContent = x.label || NAAM[x.status]; }
   if (x.status === 'oogst2') { const d = Math.floor(x.dagenKlaar); zet('v-dagen', String(d)); zet('v-dagenlbl', d === 1 ? 'dag al oogstklaar' : 'dagen al oogstklaar'); }
   else if (x.klaar || x.aiDagen <= 1) { zet('v-dagen', '< 1'); zet('v-dagenlbl', 'dag tot oogst'); }
   else { const d = Math.round(x.aiDagen); zet('v-dagen', String(d)); zet('v-dagenlbl', d === 1 ? 'dag tot oogst' : 'dagen tot oogst'); }
+  const [lo, hi] = x.klaar ? [0, 0] : bereik(t, x);
+  zet('v-marge', x.klaar ? '' : `${x.nood ? 'Laatste voorspelling: ' : ''}tussen ${komma(lo, 1)} en ${komma(hi, 1)} dagen`.replace(/^t/, 'T'));
   zet('v-pct', x.pct + ' %');
   const balk = $('#v-balk'); if (balk) { balk.style.width = x.pct + '%'; balk.className = x.status; }
-  zet('v-ai', x.status === 'oogst2' ? 'Oogstklaar. Oogst zo snel mogelijk, want de kwaliteit gaat achteruit.'
+  zet('v-ai', x.nood ? `Geen nieuwe metingen sinds ${fmtTijd(x.noodSinds)}. De AI staat op pauze voor deze tray.`
+    : x.status === 'oogst2' ? 'Oogstklaar. Oogst zo snel mogelijk, want de kwaliteit gaat achteruit.'
     : x.klaar ? 'Oogstklaar volgens de AI.'
     : `Oogst verwacht ${fmtDag(x.klaarOp)}. De AI schat dit uit hoogte, temperatuur, licht, vocht en EC.`);
-  zet('v-oogstdatum', x.klaar ? 'nu' : fmtDag(x.klaarOp));
+  const zk = $('#v-zeker');
+  if (zk) { zk.className = 'zeker ' + (x.klaar ? 'hoog' : x.zeker); zk.textContent = x.klaar ? 'Oogstklaar' : `Zekerheid ${x.zeker}`; }
+  // uitleg per sensor
+  const b = x.bijdrage, rijen = [
+    ['Hoogte', b.hoogte], ['Temperatuur', b.temp], ['Licht', b.licht], ['Vocht', b.water], ['EC', b.ec], ['Geleerd', b.geleerd],
+  ];
+  html('v-bijdragen', x.klaar ? '' : rijen.map(([n, v]) => {
+    const w = Math.min(50, (Math.abs(v) / 3) * 50), z = Math.abs(v) < 0.05;
+    return `<div class="bij"><span class="bl">${n}</span><span class="bb">${z ? '' : `<i class="${v > 0 ? 'plus' : 'min'}" style="${v > 0 ? 'left:50%' : `left:${50 - w}%`};width:${w}%"></i>`}</span><span class="bw">${z ? '0' : (v > 0 ? '+' : '−') + komma(Math.abs(v), 1) + ' d'}</span></div>`;
+  }).join(''));
+  zet('v-bijtekst', bijTekst(t, x));
+  const bb = $('#v-bomenblok'); if (bb) bb.hidden = x.klaar;
+  if (!x.klaar) tekenBomen(t, x);
+  // metingen en hoe oud ze zijn
+  zet('v-gemeten', x.nood ? `Laatste meting ${duurTekst(nu - x.noodSinds)} geleden` : `Gemeten ${Math.floor((Date.now() % 30000) / 1000)} s geleden`);
   zet('v-vocht', Math.round(x.vocht) + ' %');
   zet('v-licht', Math.round(x.licht) + ' %');
   zet('v-temp', komma(x.temp) + ' °C');
   zet('v-hoogte', komma(x.h) + ' cm');
   zet('v-klep', x.klep);
   zet('v-lamp', x.lamp);
+  // vragen
+  zet('v-vraag-wanneer', 'Wanneer kan ik oogsten?');
+  zet('v-vraag-waarom', b.hoogte + b.temp + b.ec + b.water + b.geleerd > 0.3 ? 'Waarom duurt het langer?' : 'Waarom deze voorspelling?');
+  zet('v-vraag-zeker', 'Hoe zeker ben je?');
+  zet('v-vraag-lamp', x.lamp === 'aan' ? 'Wat als ik de lamp uitzet?' : 'Wat als ik de lamp aanzet?');
+  zet('v-vraag-gedaan', 'Wat deed je zelf bij deze tray?');
+  if (gesprek.id !== ladeId) gesprek = { id: ladeId, berichten: [{ wie: 'ai', tekst: 'Stel een vraag over deze tray. Ik antwoord met de metingen en mijn voorspelling.' }] };
+  html('v-gesprek', gesprek.berichten.map((m) => `<div class="bericht ${m.wie}">${esc(m.tekst)}</div>`).join(''));
+  // logboek van deze tray
+  const acties = trayLog(ladeId, t, nu).slice(0, 6);
+  html('v-log', acties.length ? acties.map(logRijHtml).join('') : '<div class="leegstaat">Nog geen acties.</div>');
   const m = $('#v-melding');
   if (m) {
-    const html = x.melding ? `<div class="melding ${x.melding.soort}">${esc(x.melding.tekst)}${x.melding.knop ? `<div><button data-actie="opgelost">${x.melding.knop}</button></div>` : ''}</div>` : '';
-    if (m.dataset.html !== html) { m.dataset.html = html; m.innerHTML = html; }
+    const h = x.melding ? `<div class="melding ${x.melding.soort}">${esc(x.melding.tekst)}${x.melding.knop ? `<div><button data-actie="opgelost">${x.melding.knop}</button></div>` : ''}</div>` : '';
+    if (m.dataset.html !== h) { m.dataset.html = h; m.innerHTML = h; }
   }
+  tekenReeks(t, x, nu);
   const svg = $('#v-curve');
   if (svg) {
     const maxD = x.sp.dagen * 1.25, maxH = x.sp.doel * 1.2;
@@ -1317,7 +1578,122 @@ function updateLade(t) {
     svg.innerHTML = `<line x1="0" x2="300" y1="${Y(x.sp.doel).toFixed(1)}" y2="${Y(x.sp.doel).toFixed(1)}" stroke="#B3BEB6" stroke-dasharray="2 4"/><polyline points="${verwacht}" fill="none" stroke="#9AA69E" stroke-width="2" stroke-dasharray="6 5"/><polyline points="${gemeten}" fill="none" stroke="#1E5A3A" stroke-width="3" stroke-linecap="round"/><circle cx="${X(nuD).toFixed(1)}" cy="${Y(x.h).toFixed(1)}" r="4.5" fill="#1E5A3A"/>`;
   }
 }
-
+function bijTekst(t, x) {
+  if (x.klaar) return `Deze tray is oogstklaar: de hoogte (${komma(x.h, 1)} cm) haalde de oogsthoogte van ± ${komma(x.sp.doel, 0)} cm.`;
+  const totaal = x.leeftijd + x.aiDagen;
+  return `Een gewone teelt ${x.sp.naam.toLowerCase()} duurt ± ${komma(x.sp.dagen, 1)} dagen. Voor deze tray verwacht de AI ± ${komma(totaal, 1)} dagen. Plus = meer dagen nodig, min = sneller klaar.`;
+}
+function tekenBomen(t, x) {
+  const svg = $('#v-bomen'); if (!svg) return;
+  const bomen = bomenVoor(t, x), max = Math.max(2, Math.ceil(bomen[9] + 0.5)), X = (d) => 8 + (d / max) * 284;
+  const sleutel = bomen.map((v) => v.toFixed(2)).join(',') + max;
+  if (svg.dataset.k !== sleutel) {
+    svg.dataset.k = sleutel;
+    let h = `<line x1="8" x2="292" y1="22" y2="22" stroke="#D3DBD5"/>`;
+    for (let d = 0; d <= max; d++) h += `<line x1="${X(d)}" x2="${X(d)}" y1="19" y2="25" stroke="#BCC6BF"/><text x="${X(d)}" y="42" font-size="10" fill="#7B877F" text-anchor="middle">${d}</text>`;
+    h += `<rect x="${X(bomen[1])}" y="15" width="${Math.max(2, X(bomen[8]) - X(bomen[1]))}" height="14" rx="7" fill="#1E5A3A" fill-opacity=".08"/>`;
+    h += bomen.map((v, i) => `<circle cx="${X(v).toFixed(1)}" cy="${(i % 2 ? 18 : 26)}" r="4" fill="#2E7A50" fill-opacity=".75" stroke="#fff" stroke-width="1.5"/>`).join('');
+    h += `<line x1="${X(x.aiDagen)}" x2="${X(x.aiDagen)}" y1="8" y2="36" stroke="#13241A" stroke-width="2"/>`;
+    svg.innerHTML = h;
+  }
+  const e = $('#v-bomentekst');
+  const t1 = `Elke stip is één boom. De streep is de mediaan (${komma(x.aiDagen, 1)} dagen): dat is de voorspelling. Hoe dichter de stippen bij elkaar, hoe zekerder.`;
+  if (e && e.textContent !== t1) e.textContent = t1;
+}
+function tekenReeks(t, x, nu) {
+  const svg = $('#v-reeks'); if (!svg) return;
+  const R = REEKSEN[reeks], van = Math.max(t.gezaaid, nu - 3 * DAG), span = Math.max(nu - van, DAG / 4);
+  const sleutel = `${ladeId}|${reeks}|${Math.floor(nu / (DAG / 96))}|${ecDoel()}|${x.nood}`;
+  if (sleutel === reeksSleutel) return;
+  reeksSleutel = sleutel;
+  const L = 34, Rr = 312, T = 8, B = 104, N = 72;
+  const X = (ti) => L + ((ti - (nu - span)) / span) * (Rr - L), Y = (v) => B - ((Math.min(R.max, Math.max(R.min, v)) - R.min) / (R.max - R.min)) * (B - T);
+  reeksPunten = [];
+  for (let i = 0; i <= N; i++) {
+    const ti = nu - span + (span * i) / N;
+    if (ti < t.gezaaid) continue;
+    let v = null;
+    if (!(x.nood && ti > x.noodSinds)) v = reeks === 'ec' ? ecOp(ti) : sim(t, ti)[reeks === 'temp' ? 'temp' : reeks];
+    reeksPunten.push({ ti, v, x: X(ti), y: v == null ? null : Y(v) });
+  }
+  const pts = reeksPunten.filter((p) => p.v != null);
+  const lijn = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join('');
+  const vlak = pts.length ? `${lijn}L${pts[pts.length - 1].x.toFixed(1)},${B}L${pts[0].x.toFixed(1)},${B}Z` : '';
+  const grens = reeks === 'ec' ? ecDoel() : R.grens;
+  let h = '';
+  [R.min, (R.min + R.max) / 2, R.max].forEach((v) => { h += `<line x1="${L}" x2="${Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E8EDE9"/><text x="${L - 6}" y="${Y(v) + 3.5}" font-size="10" fill="#7B877F" text-anchor="end">${komma(v, R.d && v % 1 ? 1 : 0)}</text>`; });
+  if (grens != null) h += `<line x1="${L}" x2="${Rr}" y1="${Y(grens)}" y2="${Y(grens)}" stroke="#C88A12" stroke-dasharray="4 4"/><text x="${Rr}" y="${Y(grens) - 4}" font-size="10" fill="#8A5E0A" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke">${R.grensTekst} ${komma(grens, R.d)}</text>`;
+  if (vlak) h += `<path d="${vlak}" fill="#2E7A50" fill-opacity=".08"/><path d="${lijn}" fill="none" stroke="#2E7A50" stroke-width="2" stroke-linejoin="round"/>`;
+  if (x.nood) h += `<line x1="${X(x.noodSinds)}" x2="${X(x.noodSinds)}" y1="${T}" y2="${B}" stroke="#94A097" stroke-dasharray="3 3"/><text x="${X(x.noodSinds) + 4}" y="${T + 10}" font-size="10" fill="#4A554D">geen verbinding</text>`;
+  const dagen = span / DAG;
+  [0, 0.5, 1].forEach((f) => { const ti = nu - span + span * f; h += `<text x="${X(ti)}" y="122" font-size="10" fill="#7B877F" text-anchor="${f === 0 ? 'start' : f === 1 ? 'end' : 'middle'}">${f === 1 ? 'nu' : '−' + komma(dagen * (1 - f), dagen * (1 - f) % 1 ? 1 : 0) + ' d'}</text>`; });
+  h += `<line id="v-reeks-gids" x1="0" x2="0" y1="${T}" y2="${B}" stroke="#13241A" stroke-opacity=".35" visibility="hidden"/><circle id="v-reeks-punt" r="4" fill="#2E7A50" stroke="#fff" stroke-width="2" visibility="hidden"/>`;
+  svg.innerHTML = h;
+  const lbl = $('#v-reekslabel'); if (lbl) lbl.textContent = `${R.naam === 'Temp.' ? 'Temperatuur' : R.naam} in ${R.eenheid}`;
+}
+function reeksHover(e) {
+  const svg = $('#v-reeks'); if (!svg || !reeksPunten.length) return;
+  const b = svg.getBoundingClientRect(), vx = ((e.clientX - b.left) / b.width) * 320;
+  let best = null; for (const p of reeksPunten) if (p.v != null && (!best || Math.abs(p.x - vx) < Math.abs(best.x - vx))) best = p;
+  if (!best) return;
+  const R = REEKSEN[reeks], g = $('#v-reeks-gids'), c = $('#v-reeks-punt');
+  g.setAttribute('x1', best.x); g.setAttribute('x2', best.x); g.setAttribute('visibility', 'visible');
+  c.setAttribute('cx', best.x); c.setAttribute('cy', best.y); c.setAttribute('visibility', 'visible');
+  toonTipHtml(`<b>${komma(best.v, R.d)} ${R.eenheid}</b><br>${esc(fmtTijd(best.ti))}`, b.left + (best.x / 320) * b.width, b.top + (best.y / 128) * b.height, true);
+}
+function reeksWeg() { const g = $('#v-reeks-gids'), c = $('#v-reeks-punt'); g?.setAttribute('visibility', 'hidden'); c?.setAttribute('visibility', 'hidden'); verbergTip(); }
+function trayLog(id, t, nu) {
+  const mens = Object.values(Store.data.log).filter((l) => l.tray === id && l.op >= t.gezaaid);
+  return [...mens, ...systeemActies(id, t, nu, nu - 2 * DAG)].sort((a, b) => b.op - a.op);
+}
+function logRijHtml(l) {
+  const klasse = l.wie === 'Systeem' ? 'systeem' : l.wie === 'Host' ? 'host' : '';
+  const tray = l.tray && tab === 'ai' && !ladeId ? ` <button class="traylink" data-act="open:${l.tray}">${l.tray.replace(/-/g, ' ')}</button>` : '';
+  return `<div class="logrij"><span class="lt">${esc(fmtTijd(l.op))}</span><div><div class="la"><span class="wie ${klasse}">${esc(l.wie)}</span>${esc(l.actie)}${tray}</div>${l.detail ? `<div class="ld">${esc(l.detail)}</div>` : ''}</div></div>`;
+}
+function antwoord(vraag, t, x) {
+  const sp = x.sp, b = x.bijdrage, naam = sp.naam.toLowerCase(), pre = x.nood ? `Ik heb geen verbinding met node ${x.node} sinds ${fmtTijd(x.noodSinds)}, dus dit is mijn laatste stand. ` : '';
+  const [lo, hi] = x.klaar ? [0, 0] : bereik(t, x);
+  if (vraag === 'wanneer') {
+    if (x.status === 'oogst2') return pre + `Nu. Deze tray is al ${dg(Math.floor(x.dagenKlaar))} oogstklaar. Wacht niet te lang, de kwaliteit gaat achteruit.`;
+    if (x.klaar) return pre + 'Nu. De hoogte haalde de oogsthoogte, dus deze tray is oogstklaar.';
+    return pre + `Rond ${fmtDag(x.klaarOp)}, over ± ${dg(x.aiDagen)}. Waarschijnlijk tussen ${komma(lo, 1)} en ${komma(hi, 1)} dagen.`;
+  }
+  if (vraag === 'waarom') {
+    if (x.klaar) return pre + `De hoogte is ${komma(x.h, 1)} cm, en ${naam} oogst je rond ${komma(sp.doel, 0)} cm. Daarom zeg ik dat de tray klaar is.`;
+    const delen = [];
+    if (b.hoogte >= 0.3) delen.push(`De planten zijn kleiner dan normaal voor dag ${Math.floor(x.leeftijd) + 1}: dat kost ± ${dg(b.hoogte)}.`);
+    if (b.hoogte <= -0.3) delen.push(`De planten zijn groter dan normaal voor dag ${Math.floor(x.leeftijd) + 1}: dat wint ± ${dg(b.hoogte)}.`);
+    if (b.temp >= 0.2) delen.push(`Node ${x.node} is te koud (${komma(x.temp, 1)} °C): dat kost ± ${dg(b.temp)}.`);
+    if (b.ec >= 0.2) delen.push(`De EC is te laag, de planten krijgen alleen water: dat kost ± ${dg(b.ec)}.`);
+    if (b.water >= 0.2) delen.push(`Deze tray kreeg geen water: dat kost ± ${dg(b.water)}.`);
+    if (Math.abs(b.geleerd) >= 0.1) delen.push(`Uit vorige oogsten leerde ik dat ${naam} ${b.geleerd > 0 ? 'iets langer' : 'iets korter'} nodig heeft: ${b.geleerd > 0 ? '+' : '−'}${dg(b.geleerd)}.`);
+    if (!delen.length) delen.push(`Er is niets bijzonders. Hoogte, temperatuur, licht, vocht en EC zijn normaal, dus ik reken met de gewone groeitijd van ± ${komma(sp.dagen, 1)} dagen.`);
+    return pre + delen.join(' ');
+  }
+  if (vraag === 'zeker') {
+    if (x.klaar) return pre + 'Heel zeker: de tray haalde de oogsthoogte.';
+    const reden = [];
+    if (x.leeftijd < 2) reden.push('de tray nog jong is');
+    if (x.koud) reden.push('de node te koud is');
+    if (x.status === 'aandacht') reden.push('de groei afwijkt van wat ik gewoon ben');
+    if (x.ecLaag) reden.push('de EC te laag is');
+    if (x.leerN < 400) reden.push(`ik nog maar van ${x.leerN} oogsten ${naam} leerde`);
+    const L = leerStand().perSoort[t.soort];
+    const fout = L && L.fouten.length >= 3 ? L.fouten.slice(-10).reduce((s, v) => s + Math.abs(v), 0) / Math.min(10, L.fouten.length) : maeOp(Store.data.inst?.start ?? vNu());
+    return pre + `Mijn 10 bomen voorspellen tussen ${komma(lo, 1)} en ${komma(hi, 1)} dagen, dus mijn zekerheid is ${x.zeker}${reden.length ? ', omdat ' + reden.join(' en ') : ''}. Bij ${naam} zat ik de laatste tijd gemiddeld ± ${komma(fout, 1)} dag ernaast.`;
+  }
+  if (vraag === 'lamp') {
+    if (x.lamp === 'aan') return pre + `Het licht is nu ${Math.round(x.licht)} %. De lamp staat aan omdat het licht onder 50 % zakte. Zet je ze uit, dan groeit de tray trager, ± 0,2 dag per donkere periode. Ik zou ze laten branden.`;
+    return pre + `Het licht is nu ${Math.round(x.licht)} %, boven de grens van 50 %. Extra licht verandert de groei nauwelijks (minder dan 0,1 dag) en kost wel stroom. De lamp gaat vanzelf aan als het donkerder wordt.`;
+  }
+  if (vraag === 'gedaan') {
+    const acties = systeemActies(ladeId, t, vNu(), vNu() - DAG).sort((a, b2) => b2.op - a.op).slice(0, 3);
+    if (!acties.length) return pre + 'De laatste dag hoefde ik niets te doen bij deze tray.';
+    return pre + acties.map((a) => `Om ${fmtUur(a.op)}: ${a.actie.toLowerCase()}, want ${a.detail}.`).join(' ');
+  }
+  return '';
+}
 function leegHtml(p, s) {
   const vi = voorinstelling || {}, nu = vNu(), vrij = vrijePlekken();
   const open = Object.entries(Store.data.bestellingen).filter(([id, b]) => !b.geleverd && bestStatus(id, b, nu, vrij).tekort > 0).sort((a, b) => a[1].lever - b[1].lever);
@@ -1347,18 +1723,20 @@ function ladeActie(actie) {
     const best = $('#v-best')?.value || null;
     Store.zet('trays', ladeId, { serre: p.sid, rij: p.r, tray: p.t, soort, groei: +(0.92 + Math.random() * 0.16).toFixed(3), gezaaid: Math.round(vNu()), traag: false, verstopt: false, klep: null, lamp: null, bestelling: best });
     const b = best && Store.data.bestellingen[best];
+    logActie('Teelt gestart', SOORTEN[soort].naam.toLowerCase() + (b ? ` voor ${b.klant}` : ''), ladeId);
     voorinstelling = null;
     toast(`Teelt gestart: ${SOORTEN[soort].naam.toLowerCase()} in rij ${p.r}, tray ${p.t}` + (b ? ` voor ${b.klant}` : ''));
     return;
   }
   if (!t) return;
   const x = sim(t, vNu());
-  if (actie === 'klep') { const n = x.klep === 'open' ? 'dicht' : 'open'; Store.zet('trays', ladeId, { ...t, klep: n }); toast(`Klep ${n} (handbediening)`); }
-  if (actie === 'lamp') { const n = x.lamp === 'aan' ? 'uit' : 'aan'; Store.zet('trays', ladeId, { ...t, lamp: n }); toast(`Lamp ${n} (handbediening)`); }
-  if (actie === 'auto') { Store.zet('trays', ladeId, { ...t, klep: null, lamp: null }); toast('Terug naar automatisch'); }
+  if (actie === 'klep') { const n = x.klep === 'open' ? 'dicht' : 'open'; Store.zet('trays', ladeId, { ...t, klep: n }); logActie(`Klep met de hand ${n}`, 'automatische sturing van de klep staat uit', ladeId); toast(`Klep ${n} (handbediening)`); }
+  if (actie === 'lamp') { const n = x.lamp === 'aan' ? 'uit' : 'aan'; Store.zet('trays', ladeId, { ...t, lamp: n }); logActie(`Lamp met de hand ${n}`, 'automatische sturing van de lamp staat uit', ladeId); toast(`Lamp ${n} (handbediening)`); }
+  if (actie === 'auto') { Store.zet('trays', ladeId, { ...t, klep: null, lamp: null }); logActie('Terug naar automatisch', 'klep en lamp volgen weer de sensoren', ladeId); toast('Terug naar automatisch'); }
   if (actie === 'opgelost') {
-    if (x.geenWater) toevoerOpgelost(t.serre);
-    else { Store.zet('trays', ladeId, { ...t, verstopt: false }); toast('Verstopping opgelost. De klep werkt weer automatisch.'); }
+    if (x.nood) noodOpgelost(t.serre);
+    else if (x.geenWater) toevoerOpgelost(t.serre);
+    else { Store.zet('trays', ladeId, { ...t, verstopt: false }); logActie('Verstopping opgelost', 'klep werkt weer automatisch', ladeId); toast('Verstopping opgelost. De klep werkt weer automatisch.'); }
   }
   if (actie === 'stop') {
     const k = $('#v-stop');
@@ -1367,6 +1745,7 @@ function ladeActie(actie) {
       setTimeout(() => { if (k.isConnected) { k.dataset.zeker = ''; k.textContent = 'Teelt stoppen zonder oogst'; } }, 4000);
       return;
     }
+    logActie('Teelt gestopt zonder oogst', SOORTEN[t.soort].naam.toLowerCase(), ladeId);
     Store.wis('trays', ladeId); toast(`Teelt gestopt. Rij ${p.r}, tray ${p.t} is weer leeg.`);
   }
   if (actie === 'oogst') {
@@ -1382,14 +1761,42 @@ function bevestigOogst() {
   const t = Store.data.trays[ladeId]; if (!t || !rol) return;
   const gewicht = Math.round(+$('#v-gewicht').value);
   if (!(gewicht > 0)) { $('#v-gewicht').focus(); return; }
-  const nu = vNu(), x = sim(t, nu);
+  const kwaliteit = document.querySelector('input[name="kwaliteit"]:checked')?.value || 'goed';
+  const timing = document.querySelector('input[name="timing"]:checked')?.value || 'juist';
+  const nu = vNu(), x = sim(t, nu), sp = x.sp, id = ladeId;
+  // wat voorspelde de AI op dag 2, en wanneer was de tray echt klaar?
+  const tV = Math.min(nu, t.gezaaid + 2 * DAG), xv = sim(t, tV, true);
+  const voorspeld = (tV - t.gezaaid) / DAG + xv.aiDagen;
+  const echt = x.klaar ? Math.min(x.leeftijd, x.klaarVanaf) : x.leeftijd;
+  const fout = echt - voorspeld;
+  // wanneer leert de AI niet: afwijkingen zouden het model iets verkeerds aanleren
+  const reden = t.verstopt ? 'de tray was verstopt' : x.geenWater ? 'de tray kreeg geen water' : x.nood ? 'er was geen verbinding met de node'
+    : x.status === 'aandacht' || t.traag ? 'de groei week sterk af (zaad of ziekte), dat is geen gewone teelt'
+    : !x.klaar && x.leeftijd < 0.7 * sp.dagen ? 'de tray werd te vroeg geoogst, de planten waren niet volgroeid' : null;
+  const leer = !reden;
+  const voor = leerStand().perSoort[t.soort]?.bias || 0, na = leer ? volgendeBias(voor, fout, timing) : voor, delta = na - voor;
+  let herstel;
+  if (!leer) herstel = `Deze oogst gebruik ik niet om te leren, want ${reden}. Zo leer ik geen verkeerde dingen aan.`;
+  else {
+    const kern = Math.abs(fout) < 0.75
+      ? `Goed voorspeld: ik zei ${komma(voorspeld, 1)} dagen, het werden er ${komma(echt, 1)}.`
+      : `Ik zat ernaast: ik zei ${komma(voorspeld, 1)} dagen, het werden er ${komma(echt, 1)}. De tray groeide ${fout > 0 ? 'trager' : 'sneller'} dan ik dacht.`;
+    const aanpassing = Math.abs(delta) < 0.05 ? 'Ik hoef niets aan te passen.' : `Voor ${sp.naam.toLowerCase()} reken ik voortaan ${dg(delta)} ${delta > 0 ? 'langer' : 'korter'}.`;
+    const fb = timing === 'laat' ? ' Je gaf aan dat het oogstmoment te laat kwam, dus ik meld oogstklaar voortaan iets vroeger.'
+      : timing === 'vroeg' ? ' Je gaf aan dat het oogstmoment te vroeg kwam, dus ik wacht voortaan iets langer.' : '';
+    herstel = `${kern} ${aanpassing}${fb}`;
+  }
   Store.zet('oogsten', 'O' + Math.round(nu).toString(36) + Math.random().toString(36).slice(2, 6), {
-    tray: ladeId, serre: t.serre, soort: t.soort, gewicht, verwacht: x.sp.g, dagen: +x.leeftijd.toFixed(2), op: Math.round(nu), bestelling: t.bestelling || null,
+    tray: id, serre: t.serre, soort: t.soort, gewicht, verwacht: sp.g, dagen: +x.leeftijd.toFixed(2), op: Math.round(nu), bestelling: t.bestelling || null,
+    voorspeld: +voorspeld.toFixed(2), echt: +echt.toFixed(2), fout: +fout.toFixed(2), kwaliteit, timing, leer, reden, herstel,
   });
-  Store.wis('trays', ladeId);
-  toast(`Oogst geregistreerd: ${gewicht} g na ${Math.floor(x.leeftijd) + 1} dagen. De AI leert bij.`);
+  logActie('Geoogst', `${gewicht} g ${sp.naam.toLowerCase()}, kwaliteit ${kwaliteit}, oogstmoment ${timing === 'juist' ? 'juist' : 'te ' + timing}`, id);
+  Store.wis('trays', id);
+  dialoog(`<h3>Wat de AI leert van deze oogst</h3><form class="form">
+    <p style="margin:0;font-size:15px;line-height:1.55">${esc(herstel)}</p>
+    <div class="kaart"><div class="veld"><span class="klein">Voorspeld op dag 2</span><b>${komma(voorspeld, 1)} dagen</b></div><div class="veld"><span class="klein">Werkelijk oogstklaar na</span><b>${komma(echt, 1)} dagen</b></div><div class="veld"><span class="klein">Gewicht en kwaliteit</span><b>${gewicht} g, ${kwaliteit}</b></div></div>
+    <div class="knoppen"><button class="ja">Oké</button></div></form>`, () => {});
 }
-
 /* =====================================================================
    TAKEN (host)
    ===================================================================== */
@@ -1411,6 +1818,8 @@ function maakTaken(nu) {
   groepTaak('aandacht', 7, (n) => `Check ${meer(n, 'tray', 'trays')} met achterstand`, 'De groei loopt achter op wat de AI verwacht.');
 
   for (const sid of Object.keys(serres).sort(sorteerSerres)) {
+    const nd = serres[sid].noodmodus;
+    if (nd) T.push({ prio: 1, st: 'aandacht', titel: `Node ${nd.node} in ${serres[sid].naam} heeft geen verbinding`, sub: `Noodmodus sinds ${fmtTijd(nd.sinds)}. Check de kabel en de voeding van het Arduino-bord.`, knop: ['Opgelost', 'nood:' + sid] });
     const n = aantalZonderWater(sid, nu);
     if (n >= TOEVOER_MIN) T.push({ prio: 0, st: 'probleem', titel: `Geen water in ${serres[sid].naam}`, sub: `${n} trays krijgen tegelijk geen water. Dat ligt aan de toevoer: check de pomp, de hoofdleiding en het reservoir.`, knop: ['Opgelost', 'toevoer:' + sid] });
   }
@@ -1460,7 +1869,7 @@ function paginaTaken(nu) {
    GRAFIEK (staven, met tooltip)
    ===================================================================== */
 function mooiMax(v, geheel) {
-  const ruw = Math.max(v, 4) / 4, p = Math.pow(10, Math.floor(Math.log10(ruw)));
+  const ruw = Math.max(v, geheel ? 4 : 0.4) / 4, p = Math.pow(10, Math.floor(Math.log10(ruw)));
   const stap = (geheel ? [1, 2, 5, 10] : [1, 2, 2.5, 5, 10]).map((m) => m * p).find((s) => s >= ruw);
   return { max: stap * 4, stap };
 }
@@ -1557,6 +1966,7 @@ function nieuweBestelling() {
     if (!(dagNr(lever) > vandaag)) { $('#bestFout').textContent = 'Kies een leverdatum na vandaag.'; return false; }
     const id = 'B' + Date.now().toString(36);
     Store.zet('bestellingen', id, { klant, soort: String(f.get('soort')), aantal, lever, gemaakt: Math.round(vNu()), geleverd: null });
+    logActie('Bestelling toegevoegd', `${klant}, ${aantal} × ${SOORTEN[String(f.get('soort'))]?.naam.toLowerCase()}`);
     const s = bestStatus(id, Store.data.bestellingen[id], vNu(), vrijePlekken());
     toast(`Bestelling toegevoegd. ${s.tekst}.`);
   });
@@ -1662,13 +2072,92 @@ function paginaFinancieel(nu) {
       <p class="uitleg">Per maand = afschrijving over de levensduur.</p></section>`;
 }
 
+/* =====================================================================
+   AI EN LOGBOEK
+   ===================================================================== */
+let logFilter = 'alles';
+function aiWeken(nu) {   // gemiddelde fout per week: vóór de demo uit de historiek, daarna uit echte oogsten
+  const L = leerStand(), vandaag = dagNr(nu), startDag = dagNr(Store.data.inst?.start ?? nu), hist = Store.data.inst?.hist || {};
+  const perDagHist = Object.values(hist).reduce((a, b) => a + b, 0);
+  const weken = [];
+  for (let k = 9; k >= 0; k--) {
+    const a = vandaag - 7 * k - 6, b = vandaag - 7 * k;
+    let som = 0, n = 0;
+    for (let dn = a; dn <= b; dn++) {
+      if (dn < startDag) { const r = rng('fout' + dn)(); som += maeOp(middag(dn)) * (0.9 + 0.2 * r) * perDagHist; n += perDagHist; }
+    }
+    for (const o of L.ogs) { const dn = dagNr(o.op); if (o.leer && dn >= a && dn <= b) { som += Math.abs(o.fout); n++; } }
+    if (n > 0) weken.push({ a, b, mae: som / n, n: Math.round(n) });
+  }
+  return weken;
+}
+function systeemLog(nu) {   // opvallende acties van het systeem, voor het logboek
+  const uit = [], serres = Store.data.serres;
+  for (const [sid, s] of Object.entries(serres)) {
+    if (s.storing) uit.push({ op: s.storing.sinds + 0.05 * DAG, wie: 'Systeem', actie: `Geen water in ${s.naam}`, detail: 'meerdere kleppen stonden 60 s open zonder dat het vocht steeg: melding gestuurd, kleppen dicht' });
+    if (s.noodmodus) uit.push({ op: s.noodmodus.sinds, wie: 'Systeem', actie: `Node ${s.noodmodus.node} in ${s.naam} zonder verbinding`, detail: 'het Arduino-bord schakelde over op noodmodus, de AI pauzeert voor deze trays' });
+  }
+  for (const [id, t] of bezetteTrays()) if (t.verstopt) uit.push({ op: Math.max(t.gezaaid, Store.data.inst?.start ?? t.gezaaid), wie: 'Systeem', actie: 'Verstopping gemeld', detail: 'klep stond 60 s open, maar het vocht steeg niet: klep dicht gezet', tray: id });
+  const i = Store.data.inst || {}, vr = voorraad(nu);
+  if (vr.liters <= 0 && !i.concBestelling) uit.push({ op: (i.voorraadT ?? nu) + ((i.voorraadL ?? 0) / vr.verbruik) * DAG, wie: 'Systeem', actie: 'Concentraat op', detail: 'de EC zakte naar 0,3 mS/cm: de trays krijgen alleen water' });
+  return uit.filter((l) => l.op <= nu);
+}
+function paginaAI(nu) {
+  const L = leerStand(), weken = aiWeken(nu), st = Store.data.inst?.start ?? nu;
+  const nuMae = weken.length ? weken[weken.length - 1].mae : maeOp(st), startMae = maeOp(st - MODEL_WEKEN * 7 * DAG);
+  const totaal = Object.values(L.perSoort).reduce((a, p) => a + p.n, 0);
+  const echt = L.ogs.length, geleerd = L.ogs.filter((o) => o.leer).length;
+  const kolommen = weken.map((w) => ({ waarde: +w.mae.toFixed(2), label: `${new Date(middag(w.a)).getDate()}/${new Date(middag(w.a)).getMonth() + 1}`,
+    tip: `<b>${esc(fmtDag(middag(w.a)))} tot ${esc(fmtDag(middag(w.b)))}</b><br>Gemiddeld ± ${komma(w.mae, 2)} dag ernaast<br>${meer(w.n, 'oogst', 'oogsten')}` }));
+  const soortRijen = Object.entries(L.perSoort).map(([k, p]) => {
+    const fout = p.fouten.length >= 3 ? p.fouten.slice(-10).reduce((a, v) => a + Math.abs(v), 0) / Math.min(10, p.fouten.length) : nuMae * (1 + 0.6 * Math.exp(-p.n / 300));
+    const spreiding = 0.85 + 0.6 * Math.exp(-p.n / 400), z = spreiding < 1 ? 'hoog' : spreiding < 1.2 ? 'middel' : 'laag';
+    return `<tr><td>${SOORTEN[k].naam}</td><td class="r">${p.n.toLocaleString('nl-BE')}</td><td class="r">± ${komma(fout, 1)} d</td><td class="r">${Math.abs(p.bias) < 0.05 ? '0' : (p.bias > 0 ? '+' : '−') + komma(Math.abs(p.bias), 1) + ' d'}</td><td><span class="zeker ${z}">${z[0].toUpperCase() + z.slice(1)}</span></td></tr>`;
+  }).join('');
+  const herstel = [...L.ogs].reverse().slice(0, 8).map((o) => `<div class="logrij"><span class="lt">${esc(fmtTijd(o.op))}</span><div><div class="la">${esc(SOORTEN[o.soort]?.naam || o.soort)}, <button class="traylink" data-act="open:${o.tray}">${o.tray.replace(/-/g, ' ')}</button></div><div class="ld">${esc(o.herstel || '')}</div><div class="chipjes"><span class="chipje">${o.gewicht} g</span><span class="chipje">Kwaliteit ${esc(o.kwaliteit || '–')}</span><span class="chipje">Oogstmoment ${o.timing === 'juist' ? 'juist' : 'te ' + esc(o.timing || '–')}</span>${o.leer ? '' : '<span class="chipje">Niet geleerd</span>'}</div></div></div>`).join('');
+  const belang = [['Hoogte', 46], ['Temperatuur', 22], ['Licht', 13], ['Vocht', 11], ['EC', 8]].map(([n, v]) => `<div class="bij"><span class="bl">${n}</span><span class="bb"><i style="width:${v * 2}%"></i></span><span class="bw">${v} %</span></div>`).join('');
+  // logboek
+  const opgeslagen = Object.values(Store.data.log), mens = opgeslagen.filter((l) => l.wie !== 'Systeem');
+  const sys = [...opgeslagen.filter((l) => l.wie === 'Systeem'), ...systeemLog(nu)];
+  const bezet = bezetteTrays().filter(([, t]) => !t.verstopt).length;
+  let lijst = (logFilter === 'mensen' ? mens : logFilter === 'systeem' ? sys : [...mens, ...sys]).sort((a, b) => b.op - a.op).slice(0, 40);
+  const samenvatting = `In de laatste 24 uur gaf het systeem ± ${Math.round(bezet / 0.6).toLocaleString('nl-BE')} keer water en zette het de lampen ± ${bezet.toLocaleString('nl-BE')} keer aan, telkens op basis van de sensoren.`;
+  return `<div class="pkop"><h1>AI en logboek</h1><p>Hoe de AI voorspelt, hoe zeker ze is, wat ze bijleert en wat er in de serres gebeurde. Model: River ARF met 10 bomen, op de Raspberry Pi, leert na elke oogst.</p></div>
+  <div class="stats">
+    <div class="stat"><div class="sl">Gemiddeld ernaast nu</div><div class="sw">± ${komma(nuMae, 1)}<small>dag</small></div><div class="ss">bij het voorspellen van de oogstdag</div></div>
+    <div class="stat"><div class="sl">Bij de start van het model</div><div class="sw">± ${komma(startMae, 1)}<small>dag</small></div><div class="ss">${MODEL_WEKEN} weken vóór de demo</div></div>
+    <div class="stat"><div class="sl">Geleerd van</div><div class="sw">${totaal.toLocaleString('nl-BE')}<small>oogsten</small></div><div class="ss">alle soorten samen</div></div>
+    <div class="stat"><div class="sl">In deze demo</div><div class="sw">${echt}<small>${echt === 1 ? 'oogst' : 'oogsten'}</small></div><div class="ss">${geleerd} gebruikt om te leren</div></div>
+  </div>
+  <section class="sectie"><h2>De AI wordt beter</h2>
+    <div class="kaart grafiek">${kolommen.length ? staafGrafiek(kolommen, (v) => komma(v, 1), 'Gemiddelde fout van de oogstvoorspelling per week, in dagen') : '<div class="leegstaat">Nog geen gegevens.</div>'}</div>
+    <p class="uitleg">Gemiddelde fout per week, in dagen: het verschil tussen de oogstdag die de AI op dag 2 voorspelde en de echte oogstdag. Lager is beter.</p></section>
+  <div class="kolommen">
+    <section class="sectie"><h2>Per soort</h2><div class="kaart tscroll"><table class="tabel"><thead><tr><th>Soort</th><th class="r">Geleerd van</th><th class="r">Ernaast</th><th class="r">Bijsturing</th><th>Zekerheid</th></tr></thead><tbody>${soortRijen}</tbody></table></div>
+      <p class="uitleg">Bijsturing: hoeveel dagen de AI na de oogsten van deze demo bij elke voorspelling optelt of aftrekt.</p></section>
+    <section class="sectie"><h2>Belangrijkste sensoren</h2><div class="kaart belang">${belang}</div>
+      <p class="uitleg">Hoe zwaar elke sensor gemiddeld doorweegt in de voorspelling (feature importance van het model).</p></section>
+  </div>
+  <section class="sectie"><h2>Wat de AI bijleerde</h2><div class="kaart">${herstel || '<div class="leegstaat">Nog geen oogsten in deze demo. Na elke oogst zie je hier wat de AI aanpaste.</div>'}</div></section>
+  <section class="sectie"><h2>Wanneer de AI niet leert</h2><div class="kaart"><ul class="lijstje">
+    <li>Als een tray verstopt was of geen water kreeg: dat zegt niets over hoe de plant gewoon groeit.</li>
+    <li>In noodmodus: zonder verbinding komen er geen metingen binnen.</li>
+    <li>Als de groei sterk afwijkt door slecht zaad of ziekte.</li>
+    <li>Als een tray te vroeg geoogst werd, voor de planten volgroeid waren.</li>
+    <li>Na een oogst mag de bijsturing per soort hoogstens 1,5 dag worden, zodat één rare oogst het model niet omgooit.</li></ul></div></section>
+  <section class="sectie"><h2>Logboek</h2>
+    <div class="segment" role="group" aria-label="Logboek filteren" style="max-width:420px">${[['alles', 'Alles'], ['systeem', 'Systeem'], ['mensen', 'Mensen']].map(([k, n]) => `<button type="button" data-act="logfilter:${k}" aria-pressed="${logFilter === k}">${n}</button>`).join('')}</div>
+    ${logFilter !== 'mensen' ? `<p class="uitleg">${samenvatting}</p>` : ''}
+    <div class="kaart">${lijst.length ? lijst.map(logRijHtml).join('') : '<div class="leegstaat">Nog niets in het logboek.</div>'}</div></section>`;
+}
+
 /* ---- pagina tekenen (alleen als er iets veranderd is) ---- */
 let paginaHtml = '';
 function renderPagina() {
   if (tab === 'serres' || !rol) return;
   if (HOST_TABS.includes(tab) && !isHost()) return;
   const nu = vNu();
-  const html = { taken: paginaTaken, planning: paginaPlanning, bestellingen: paginaBestellingen, financieel: paginaFinancieel }[tab](nu);
+  const html = { taken: paginaTaken, planning: paginaPlanning, bestellingen: paginaBestellingen, financieel: paginaFinancieel, ai: paginaAI }[tab](nu);
   if (html !== paginaHtml) { paginaHtml = html; $('#pagina').innerHTML = html; }
 }
 function renderBadge() {
@@ -1743,6 +2232,7 @@ function serreToevoegen() {
     const f = new FormData(d.querySelector('form'));
     let n = 1; while (Store.data.serres['S' + n]) n++;
     const id = 'S' + n;
+    logActie('Serre toegevoegd', String(f.get('naam')).slice(0, 40));
     Store.zet('serres', id, { naam: String(f.get('naam')).slice(0, 40), sub: String(f.get('sub') || '').slice(0, 40), rijen: Math.min(12, Math.max(1, +f.get('rijen'))), nodes: +f.get('per'), koud: [], volg: n });
     kiesSerre(id); toast(`${f.get('naam')} toegevoegd. Scan of tik op een tray om te zaaien.`);
   });
@@ -1761,13 +2251,14 @@ function serreBewerken() {
     const f = new FormData(d.querySelector('form')), naam = String(f.get('naam')).trim().slice(0, 40);
     if (!naam) return false;
     Store.zet('serres', sid, { ...s, naam, sub: String(f.get('sub') || '').trim().slice(0, 40) });
+    logActie('Serre bewerkt', naam);
     toast(`${naam} opgeslagen`);
   });
   let zeker = false;
   $('#serreWis')?.addEventListener('click', (e) => {
     if (bezet) return;
     if (!zeker) { zeker = true; e.target.textContent = 'Zeker? Klik nog eens om te verwijderen'; return; }
-    $('#dlg').close(); Store.wis('serres', sid);
+    $('#dlg').close(); Store.wis('serres', sid); logActie('Serre verwijderd', s.naam);
     serreId = huidigeSerreId() || 'S1'; localStorage.setItem('gd_serre', serreId);
     toast(`${s.naam} verwijderd`); renderAlles();
   });
@@ -1780,6 +2271,7 @@ function bestellen() {
     <div class="knoppen"><button type="button" data-nee>Annuleren</button><button class="ja">Bestellen</button></div></form>`, () => {
     const nu = Math.round(vNu()), v = voorraad(nu);
     Store.zetInst({ voorraadL: v.liters, voorraadT: nu, concBestelling: { op: nu, liters: 20 } });
+    logActie('Concentraat besteld', `20 L, levering over ${CONFIG.levertijdDagen} dagen`);
     toast(`Bestelling geplaatst: 20 L concentraat, levering over ${CONFIG.levertijdDagen} dagen`);
   });
 }
@@ -1790,7 +2282,8 @@ function instellingen() {
   dialoog(`<h3>Instellingen</h3><form class="form">
     <label>Simulatiesnelheid<select name="dag">${opties.map(([v, l]) => `<option value="${v}"${v === dm ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
     <label>EC-doel van de voeding<select name="ec">${ecOpties.map((v) => `<option value="${v}"${Math.abs(v - ed) < 1e-9 ? ' selected' : ''}>${komma(v, 1)} mS/cm${v === 1.0 ? ' (standaard)' : ''}</option>`).join('')}</select></label>
-    ${serre ? `<div class="knoppen"><button type="button" id="storingKnop">${serre.storing ? `Storing stoppen in ${esc(serre.naam)}` : `Geen water simuleren in ${esc(serre.naam)}`}</button></div>` : ''}
+    ${serre ? `<div class="knoppen"><button type="button" id="storingKnop">${serre.storing ? `Storing stoppen in ${esc(serre.naam)}` : `Geen water simuleren in ${esc(serre.naam)}`}</button></div>
+    <div class="knoppen"><button type="button" id="noodKnop">${serre.noodmodus ? `Verbinding herstellen in ${esc(serre.naam)}` : `Noodmodus simuleren (node ${Math.min(4, serre.rijen * serre.nodes)})`}</button></div>` : ''}
     <p class="hint">Opslag: <b>${Store.mode === 'gedeeld' ? 'gedeeld via Firebase, gsm en pc zien hetzelfde' : 'lokaal, alleen op dit toestel'}</b></p>
     <div class="knoppen"><button type="button" id="naarQr">QR-codes afdrukken</button></div>
     <div class="knoppen"><button type="button" id="resetKnop">Demo opnieuw starten</button></div>
@@ -1800,13 +2293,22 @@ function instellingen() {
     if (Math.abs(e - ed) > 1e-9) {
       const nu = Math.round(vNu()), vr = voorraad(nu);   // voorraad vastzetten, daarna verbruik volgens het nieuwe doel
       Store.zetInst({ ecDoel: e, voorraadL: vr.liters, voorraadT: nu, concBestelling: vr.onderweg ? Store.data.inst.concBestelling : null });
+      logActie('EC-doel aangepast', `${komma(e, 1)} mS/cm`);
       toast(`EC-doel op ${komma(e, 1)} mS/cm gezet. De doseerpomp regelt bij.`);
     }
   });
   $('#storingKnop')?.addEventListener('click', () => {
     $('#dlg').close();
     if (serre.storing) toevoerOpgelost(sid);
-    else { Store.zet('serres', sid, { ...serre, storing: { sinds: Math.round(vNu()) } }); waterCache = {}; toast(`Storing gestart: geen waterdruk in ${serre.naam}`); }
+    else { Store.zet('serres', sid, { ...serre, storing: { sinds: Math.round(vNu()) } }); waterCache = {}; logActie('Storing gesimuleerd', `geen waterdruk in ${serre.naam}`); toast(`Storing gestart: geen waterdruk in ${serre.naam}`); }
+  });
+  $('#noodKnop')?.addEventListener('click', () => {
+    $('#dlg').close();
+    if (serre.noodmodus) { noodOpgelost(sid); return; }
+    const node = Math.min(4, serre.rijen * serre.nodes);
+    Store.zet('serres', sid, { ...serre, noodmodus: { node, sinds: Math.round(vNu()) } });
+    logActie('Noodmodus gesimuleerd', `node ${node} in ${serre.naam} verliest de verbinding`);
+    toast(`Node ${node} heeft geen verbinding meer. Het bord werkt in noodmodus.`);
   });
   $('#naarQr').addEventListener('click', () => { $('#dlg').close(); location.hash = '#/qr'; });
   let zeker = false;
@@ -1823,17 +2325,19 @@ function paginaActie(act) {
   if (soort === 'open') { location.hash = '#/t/' + arg; return; }
   if (soort === 'tab') { location.hash = tabHash(arg); return; }
   if (!rol) return;
-  if (soort === 'klaar') { Store.zetTaak(arg, Math.round(nu)); toast('Afgevinkt'); }
+  if (soort === 'klaar') { Store.zetTaak(arg, Math.round(nu)); logActie('Taak afgevinkt', arg === 'ec' ? 'EC onder het doel' : arg.replace(/^koud-(S\d+)-(\d+)$/, (m, s2, n) => `node ${n} in ${Store.data.serres[s2]?.naam || s2} te koud`)); toast('Afgevinkt'); }
   if (soort === 'toevoer') toevoerOpgelost(arg);
+  if (soort === 'nood') noodOpgelost(arg);
+  if (soort === 'logfilter') { logFilter = arg; paginaHtml = ''; renderPagina(); }
   if (['bestel-conc', 'nieuw-best', 'geleverd', 'wis-best'].includes(soort) && !isHost()) return;   // beheer
   if (soort === 'bestel-conc') bestellen();
   if (soort === 'nieuw-best') nieuweBestelling();
-  if (soort === 'geleverd') { const b = Store.data.bestellingen[arg]; if (b) { Store.zet('bestellingen', arg, { ...b, geleverd: Math.round(nu) }); toast(`Geleverd aan ${b.klant}`); } }
+  if (soort === 'geleverd') { const b = Store.data.bestellingen[arg]; if (b) { Store.zet('bestellingen', arg, { ...b, geleverd: Math.round(nu) }); logActie('Bestelling geleverd', `${b.klant}, ${b.aantal} × ${SOORTEN[b.soort]?.naam.toLowerCase()}`); toast(`Geleverd aan ${b.klant}`); } }
   if (soort === 'wis-best') {
     if (wisZeker !== arg) { wisZeker = arg; renderPagina(); setTimeout(() => { if (wisZeker === arg) { wisZeker = null; renderPagina(); } }, 4000); return; }
     wisZeker = null;
     for (const [id, t] of Object.entries(Store.data.trays)) if (t.bestelling === arg) Store.zet('trays', id, { ...t, bestelling: null });
-    Store.wis('bestellingen', arg); toast('Bestelling verwijderd');
+    const bw = Store.data.bestellingen[arg]; Store.wis('bestellingen', arg); if (bw) logActie('Bestelling verwijderd', bw.klant); toast('Bestelling verwijderd');
   }
   if (soort === 'zaai') {
     const b = Store.data.bestellingen[arg]; if (!b) return;
@@ -1922,7 +2426,7 @@ $('#raster').addEventListener('mouseover', (e) => {
   const r = b.getBoundingClientRect(); toonTipHtml(trayTipHtml(b.dataset.id), r.left + r.width / 2, r.top, true);
 });
 $('#raster').addEventListener('mouseout', (e) => { if (e.target.closest('.tray') && !e.relatedTarget?.closest?.('.tray')) verbergTip(); });
-$('#serreMelding').addEventListener('click', (e) => { const b = e.target.closest('[data-toevoer]'); if (b) toevoerOpgelost(b.dataset.toevoer); });
+$('#serreMelding').addEventListener('click', (e) => { const b = e.target.closest('[data-toevoer]'); if (b) toevoerOpgelost(b.dataset.toevoer); const n = e.target.closest('[data-nood]'); if (n) noodOpgelost(n.dataset.nood); });
 $('#pagina').addEventListener('click', (e) => {
   const kol = e.target.closest('.gr-kol'); if (kol) { toonTip(kol, e.clientX, e.clientY); return; }
   const a = e.target.closest('[data-act]'); if (a) paginaActie(a.dataset.act);
@@ -1933,7 +2437,24 @@ $('#pagina').addEventListener('toggle', (e) => { const d = e.target; if (d.match
 window.addEventListener('scroll', verbergTip, { passive: true });
 document.querySelector('.plan-scroll').addEventListener('scroll', verbergTip, { passive: true });
 $('#achtergrond').addEventListener('click', () => { location.hash = tabHash(tab); });
-$('#ladeInhoud').addEventListener('click', (e) => { const b = e.target.closest('[data-actie]'); if (b) ladeActie(b.dataset.actie); });
+$('#ladeInhoud').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-actie]'); if (b) { ladeActie(b.dataset.actie); return; }
+  const rk = e.target.closest('[data-reeks]');
+  if (rk) { reeks = rk.dataset.reeks; reeksSleutel = ''; document.querySelectorAll('[data-reeks]').forEach((k) => k.setAttribute('aria-pressed', String(k === rk))); const t = Store.data.trays[ladeId]; if (t) updateLade(t); return; }
+  const v = e.target.closest('[data-vraag]');
+  if (v) {
+    const t = Store.data.trays[ladeId]; if (!t) return;
+    const x = sim(t, vNu());
+    gesprek.berichten.push({ wie: 'jij', tekst: v.textContent }, { wie: 'ai', tekst: antwoord(v.dataset.vraag, t, x) });
+    gesprek.berichten = gesprek.berichten.slice(-7);
+    updateLade(t);
+    $('#v-gesprek')?.lastElementChild?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+});
+$('#ladeInhoud').addEventListener('mousemove', (e) => { if (e.target.closest('#v-reeks')) reeksHover(e); });
+$('#ladeInhoud').addEventListener('mouseleave', reeksWeg);
+$('#ladeInhoud').addEventListener('mouseout', (e) => { if (e.target.closest('#v-reeks') && !e.relatedTarget?.closest?.('#v-reeks')) reeksWeg(); });
+$('#lade').addEventListener('scroll', verbergTip, { passive: true });
 $('#ladeInhoud').addEventListener('submit', (e) => { e.preventDefault(); if (e.target.id === 'v-oogstform') bevestigOogst(); });
 $('#ladeInhoud').addEventListener('change', (e) => {
   if (e.target.name === 'soort') updateVerwacht();
