@@ -3,323 +3,437 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EDF1EE">
 <title>Groendecor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231E5A3A'/%3E%3Cpath d='M6 18c0-7 4.5-11 12-12-.8 7.5-5 12-12 12z' fill='%23fff'/%3E%3Cpath d='M6.5 17.5l6.5-6.5' stroke='%231E5A3A' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
 <style>
+/* =====================================================================
+   Groendecor · stijl
+   Basis: koel serrelicht, diepgroen, staal voor de kweektafels.
+   Eén opvallend element: de serre als plattegrond. De rest blijft rustig.
+   ===================================================================== */
 :root{
-  --bg:#F7F7F4; --kaart:#FFFFFF; --rand:#E6E8E3; --lijn:#EEF0EC; --tekst:#1A211C; --sub:#6B746D; --sub2:#59625B;
-  --groen:#1F5C3B; --groen-licht:#EEF5F0; --ok:#4FA06F; --oogst:#3B6FE0; --oogst-net:#9DBDF6; --oogst-lang:#2346A6; --aandacht:#E7A93D; --probleem:#D6483A;
-  --staaf:#2F7D52; --tegel:48px; --mono:'DM Mono',ui-monospace,monospace;
+  --glas:#EDF1EE; --vlak:#FFFFFF; --vlak2:#F5F8F6;
+  --inkt:#13241A; --inkt2:#536158; --inkt3:#7B877F;
+  --lijn:#D9E1DB; --lijn2:#E8EDE9;
+  --merk:#1E5A3A; --merk-donker:#164530; --merk-licht:#E6F0E9;
+  --staal:#E3E8E4; --staal-rand:#C4CDC6; --wand:#A9B9AE; --vloer:#FAFCFA;
+  --ok:#4E9168; --oogst-net:#8DB1EE; --oogst-lang:#2A4C9E; --aandacht:#DDA235; --probleem:#CC4539;
+  --staaf:#2E7A50;
+  --zij:252px;
+  --schaduw:0 18px 48px rgba(19,36,26,.16);
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--tekst);font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--glas);color:var(--inkt);font:15px/1.5 'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-a{color:#2F7D52}
-.mono{font-family:var(--mono)}
+a{color:var(--merk)}
+h1,h2,h3{font-weight:650;letter-spacing:-.015em}
 [hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--merk);outline-offset:2px}
+.mono{font-variant-numeric:tabular-nums}
 body[data-rol="gast"] .alleen-host{display:none!important}
 body:not([data-tab="serres"]) .alleen-serres{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* login */
-.login{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px 16px;overflow:auto}
-.login-kaart{width:420px;max-width:100%;background:#fff;border:1px solid var(--rand);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;gap:18px}
-.login h1{margin:0;font-size:26px;letter-spacing:-.02em}
+/* merk */
+.merk{display:inline-flex;align-items:center;gap:10px;font-weight:650;font-stretch:86%;font-size:21px;letter-spacing:-.01em;color:var(--merk);text-decoration:none;white-space:nowrap}
+.merk svg{flex:none}
+
+/* ---------- inloggen ---------- */
+.login{position:fixed;inset:0;z-index:70;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--vlak)}
+.login-beeld{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:40px 48px;background:var(--merk);color:#fff;overflow:hidden}
+.login-beeld .merk{color:#fff}
+.login-plan{align-self:center;display:flex;flex-direction:column;gap:5px;padding:16px 18px 18px;border:1.5px solid rgba(255,255,255,.32);border-radius:6px;background:rgba(255,255,255,.04)}
+.lp-rij{display:flex;gap:16px}
+.lp-rij.pad{margin-bottom:14px}
+.lp-tafel{display:flex;gap:4px;padding:4px;border-radius:4px;background:rgba(255,255,255,.08)}
+.lp-tafel i{width:15px;height:25px;border-radius:2px;background:rgba(255,255,255,.3)}
+.lp-tafel i.b{background:#A9C6FA}
+.lp-tafel i.d{background:#5F86D8}
+.lp-tafel i.a{background:#E6B24C}
+.lp-tafel i.l{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.login-beeld p{margin:0;max-width:24ch;font-size:23px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.login-vorm{display:flex;align-items:center;justify-content:center;padding:32px 24px;overflow:auto}
+.login-kaart{width:380px;max-width:100%;display:flex;flex-direction:column;gap:20px}
+.login-kaart h1{margin:0;font-size:28px}
+.login-kaart .intro{margin:6px 0 0;color:var(--inkt2)}
 .rollen{border:0;padding:0;margin:0}
-.rollen legend{font-size:13px;color:var(--sub);padding:0;margin-bottom:8px}
-.rollen .twee{gap:10px}
-.rol{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--rand);border-radius:14px;cursor:pointer;min-height:96px}
-.rol:has(input:checked){border-color:var(--groen);box-shadow:inset 0 0 0 1px var(--groen);background:var(--groen-licht)}
-.rol:has(input:focus-visible){outline:3px solid var(--tekst);outline-offset:2px}
+.rollen legend{padding:0;margin-bottom:8px;font-size:13px;color:var(--inkt2)}
+.rol{position:relative;display:flex;flex-direction:column;gap:4px;min-height:98px;padding:14px;border:1px solid var(--lijn);border-radius:12px;cursor:pointer}
+.rol:hover{border-color:#B9C4BC}
+.rol:has(input:checked){border-color:var(--merk);box-shadow:inset 0 0 0 1px var(--merk);background:var(--merk-licht)}
+.rol:has(input:focus-visible){outline:2px solid var(--merk);outline-offset:2px}
 .rol input{position:absolute;opacity:0;pointer-events:none}
-.rol b{font-size:16px}
-.rol span{font-size:13px;color:var(--sub2);line-height:1.4}
-.veldlabel{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--sub)}
-.veldlabel input{height:50px;padding:0 14px;border:1px solid var(--rand);border-radius:12px;background:#fff;font-size:18px;color:var(--tekst);font-family:var(--mono);letter-spacing:.2em}
+.rol b{font-size:16px;font-weight:650}
+.rol span{font-size:13px;line-height:1.4;color:var(--inkt2)}
+.veldlabel{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--inkt2)}
+.veldlabel input{height:50px;padding:0 14px;border:1px solid var(--lijn);border-radius:10px;background:var(--vlak);font-size:18px;letter-spacing:.25em;color:var(--inkt)}
+.veldlabel input:focus{outline:0;border-color:var(--merk);box-shadow:inset 0 0 0 1px var(--merk)}
+.alleen-mobiel{display:none}
 
-/* header */
-.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px 28px 0;background:#fff;border-bottom:1px solid var(--rand)}
-.merk{display:flex;align-items:center;gap:14px;margin-right:auto;min-width:0}
-.logo{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--groen);white-space:nowrap}
-.streep{width:1px;height:24px;background:var(--rand)}
+/* ---------- app-schil ---------- */
+.zijbalk{position:fixed;top:0;left:0;bottom:0;z-index:20;width:var(--zij);display:flex;flex-direction:column;gap:22px;padding:22px 16px 16px;background:var(--vlak);border-right:1px solid var(--lijn);overflow-y:auto}
+.zijbalk>.merk{padding:2px 8px}
+.scanknop{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border:0;border-radius:10px;background:var(--merk);color:#fff;font-weight:600}
+.scanknop:hover{background:var(--merk-donker)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav .tab{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 10px;border-radius:8px;color:var(--inkt2);font-weight:550;text-decoration:none}
+.nav .tab svg{flex:none;color:var(--inkt3)}
+.nav .tab:hover{background:var(--vlak2);color:var(--inkt)}
+.nav .tab[aria-current="page"]{background:var(--merk-licht);color:var(--merk)}
+.nav .tab[aria-current="page"] svg{color:var(--merk)}
+.badge{margin-left:auto;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:var(--probleem);color:#fff;font-size:12px;font-weight:650;display:inline-flex;align-items:center;justify-content:center}
+.zij-onder{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.zij-item{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--inkt2);font-weight:550;text-align:left}
+.zij-item svg{color:var(--inkt3)}
+.zij-item:hover{background:var(--vlak2);color:var(--inkt)}
+.status{padding:12px;border-radius:10px;background:var(--vlak2);font-size:13px;line-height:1.45;color:var(--inkt2)}
+.status .r1{display:flex;align-items:center;gap:8px;color:var(--inkt);font-weight:550}
+.account{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px 8px 8px;border:1px solid var(--lijn);border-radius:10px;background:var(--vlak);text-align:left}
+.account:hover{border-color:#B9C4BC}
+.avatar{width:32px;height:32px;flex:none;border-radius:50%;background:var(--merk-licht);color:var(--merk);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:650}
+.account .n{display:block;font-size:14px;font-weight:600;line-height:1.2}
+.account .s{display:block;font-size:12px;color:var(--inkt3)}
+.inhoud{margin-left:var(--zij);min-height:100vh}
+.mobielbalk,.onderbalk{display:none}
+.ikoon{width:40px;height:40px;flex:none;border:1px solid var(--lijn);border-radius:10px;background:var(--vlak);color:var(--inkt2);display:flex;align-items:center;justify-content:center}
+.ikoon:hover{border-color:#B9C4BC;color:var(--inkt)}
+.stip{width:8px;height:8px;flex:none;border-radius:50%}
+.alarm{display:inline-block;width:8px;height:8px;flex:none;border-radius:50%;background:var(--probleem)}
+
+/* ---------- serres ---------- */
+.serres{max-width:1280px;margin:0 auto;padding:30px 32px 56px;display:flex;flex-direction:column;gap:18px}
+.serre-kop{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px}
 .serrekeuze{position:relative}
-.serreknop{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--rand);border-radius:10px;background:#fff;font-weight:600;font-size:15px;max-width:60vw}
-.serreknop .sub{font-weight:400;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.menu{position:absolute;left:0;top:52px;width:300px;padding:6px;background:#fff;border:1px solid var(--rand);border-radius:12px;box-shadow:0 12px 32px rgba(26,33,28,.12);z-index:30}
-.menu button{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 10px;border:0;border-radius:8px;background:#fff;text-align:left}
-.menu button:hover{background:#F3F5F1}
-.menu button.actief{background:var(--groen-licht)}
-.menu .m1{display:block;font-size:15px;font-weight:600}
-.menu .m2{display:block;font-size:13px;color:var(--sub)}
-.menu hr{border:0;height:1px;background:var(--lijn);margin:6px 4px}
-.menu .toevoegen{color:var(--groen);font-weight:600;min-height:44px}
-.cijfers{display:flex;flex-wrap:wrap;gap:8px}
-.pil-knop{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--rand);border-radius:999px;background:#fff}
-.pil-knop:hover,.ikoon:hover,.serreknop:hover{border-color:#C9CFC8}
-.stip{width:8px;height:8px;border-radius:50%;flex:none}
-.pil-knop .w{font-family:var(--mono);font-size:15px}
-.pil-knop .l{font-size:14px;color:var(--sub)}
-.acties{display:flex;gap:8px}
-.ikoon{width:44px;height:44px;border:1px solid var(--rand);border-radius:12px;background:#fff;color:#3F4842;display:flex;align-items:center;justify-content:center}
-.primair{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--groen);color:#fff;font-weight:600;font-size:15px}
-.tabs{flex-basis:100%;display:flex;gap:2px;margin:0 -12px;overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{position:relative;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;color:var(--sub);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
-.tab:hover{color:var(--tekst)}
-.tab[aria-current="page"]{color:var(--tekst)}
-.tab[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:2px;background:var(--groen)}
-.badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--probleem);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono)}
+.serreknop{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:2px 10px 2px 0;border:0;border-radius:8px;background:none;text-align:left}
+.serreknop .t{display:flex;align-items:center;gap:10px;font-size:30px;font-weight:650;line-height:1.15;letter-spacing:-.02em}
+.serreknop .t svg{color:var(--inkt3);transition:transform .15s}
+.serreknop[aria-expanded="true"] .t svg{transform:rotate(180deg)}
+.serreknop:hover .t svg{color:var(--inkt)}
+.serreknop .sub{font-size:14px;color:var(--inkt2)}
+.menu{position:absolute;left:0;top:calc(100% + 8px);z-index:30;width:330px;padding:6px;background:var(--vlak);border:1px solid var(--lijn);border-radius:12px;box-shadow:var(--schaduw)}
+.menu button{width:100%;display:flex;align-items:center;gap:10px;min-height:54px;padding:6px 10px;border:0;border-radius:8px;background:none;text-align:left}
+.menu button:hover{background:var(--vlak2)}
+.menu button.actief{background:var(--merk-licht)}
+.menu .m1{display:flex;align-items:center;gap:8px;font-weight:600}
+.menu .m2{display:block;font-size:13px;color:var(--inkt2)}
+.menu hr{height:1px;margin:6px 4px;border:0;background:var(--lijn2)}
+.menu .extra{min-height:42px;color:var(--merk);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));overflow:hidden;background:var(--vlak);border:1px solid var(--lijn);border-radius:12px}
+.stat,.stat-knop{padding:12px 18px;box-shadow:-1px 0 0 var(--lijn2),0 -1px 0 var(--lijn2)}
+.stat-knop{display:flex;flex-direction:column;gap:3px;min-height:66px;border:0;background:none;text-align:left}
+.stat-knop:hover{background:var(--vlak2)}
+.stat-knop[aria-expanded="true"]{background:var(--merk-licht)}
+.sl{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--inkt2)}
+.sw{font-size:21px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.sw small{margin-left:4px;font-size:13px;font-weight:500;color:var(--inkt3);letter-spacing:0}
+.ss{font-size:12px;color:var(--inkt3)}
+.serre-kop .stats{flex:0 1 640px}
+.banner{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border-radius:12px;background:#FBE8E5;border:1px solid #F1C8C2;color:#6E1A12;font-size:14px;line-height:1.45}
+.banner b{display:block;font-size:15px;color:#561209}
+.banner .tx{flex:1;min-width:0}
+.banner .kn{background:var(--vlak);border-color:#EBC0B9}
+.plan-paneel{background:var(--vlak);border:1px solid var(--lijn);border-radius:16px;padding:18px 20px 12px}
+.plan-balk{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--inkt2)}
+.leg{display:inline-flex;align-items:center;gap:7px}
+.leg .swatch{width:10px;height:16px;border-radius:2px}
+.leg .koudje{width:16px;height:12px;border-radius:3px;border:1.5px solid var(--aandacht);background:#F8EBD0}
+.plan-scroll{overflow-x:auto;padding:16px 4px 34px}
 
-/* raster */
-.serres{display:flex;justify-content:center;padding:48px 28px 72px}
-.scroll{max-width:100%;overflow-x:auto;padding-bottom:8px}
-.rooster{display:flex;flex-direction:column;gap:34px;width:max-content}
-.paar{display:flex;flex-direction:column;gap:12px}
-.rooster.klein{--tegel:40px}
-.rijlijn{display:flex;align-items:center;gap:36px}
-.rijlabel{width:28px;text-align:right;font-family:var(--mono);font-size:13px;color:var(--sub)}
-.node{position:relative;display:flex;gap:8px;padding:6px;border-radius:14px}
-.node.koud{box-shadow:inset 0 0 0 1.5px var(--aandacht);background:#FCF1DC}
-.kolnr{width:var(--tegel);text-align:center;font-family:var(--mono);font-size:12px;color:#7C857E}
-.koudlabel{position:absolute;left:10px;top:-9px;padding:0 6px;border-radius:999px;background:#FCF1DC;font-family:var(--mono);font-size:11px;line-height:16px;color:#8A5A0B;white-space:nowrap}
-.tegel{width:var(--tegel);height:var(--tegel);padding:0;border:0;border-radius:10px;display:flex;align-items:center;justify-content:center;transition:transform .1s}
-.tegel:hover{transform:scale(1.06)}
-.tegel:focus-visible{outline:3px solid var(--tekst);outline-offset:2px}
-.tegel.ok{background:var(--ok)}
-.tegel.oogst{background:var(--oogst-net)}
-.tegel.oogst2{background:var(--oogst-lang)}
-.tegel.aandacht{background:var(--aandacht)}
-.tegel.probleem{background:var(--probleem)}
-.tegel.leeg{background:#fff;border:1.5px dashed #B9C0BB}
-.tegel.nieuw{background:#E7F4EC;border:1.5px solid var(--ok)}
-.tegel.mini{width:32px;height:32px;border-radius:8px;flex:none;cursor:default}
-.tegel.mini:hover{transform:none}
+/* plattegrond */
+.serre-plan{--tw:28px;--th:46px;--tg:4px;--tp:5px;--aw:30px;--lw:28px;--lg:12px;--vp:16px;
+  position:relative;width:max-content;margin:0 auto;padding:7px;border-radius:6px;
+  background:repeating-linear-gradient(90deg,var(--wand) 0 1.5px,transparent 1.5px 56px),repeating-linear-gradient(180deg,var(--wand) 0 1.5px,transparent 1.5px 56px),#E4EBE6;
+  box-shadow:inset 0 0 0 1.5px var(--wand)}
+.serre-plan.klein{--tw:22px;--th:38px}
+.vloer{display:flex;flex-direction:column;padding:24px 30px 30px var(--vp);border-radius:2px;background:var(--vloer);box-shadow:inset 0 0 0 1px #CBD6CF}
+.rij{display:flex;align-items:center;gap:var(--aw)}
+.rijnr{width:var(--lw);flex:none;margin-right:calc(var(--lg) - var(--aw));font-size:12px;font-weight:600;color:var(--inkt3);text-align:right}
+.blok{display:flex;flex-direction:column;gap:6px}
+.pad{position:relative;height:34px}
+.pad::after{content:"";position:absolute;left:calc(var(--lw) + var(--lg));right:0;top:50%;border-top:1px dashed #C6D2CA}
+.koprij{margin-bottom:8px}
+.tafel{position:relative;display:flex;gap:var(--tg);padding:var(--tp);background:var(--staal);border:1px solid var(--staal-rand);border-radius:5px}
+.tafel.koptafel{padding-top:0;padding-bottom:0;background:none;border-color:transparent}
+.tafel.koptafel span{width:var(--tw);font-size:11px;line-height:1;color:var(--inkt3);text-align:center}
+.tafel.koud{background:#F7E9CB;border-color:var(--aandacht);box-shadow:0 0 0 1px var(--aandacht)}
+.tafel-label{position:absolute;left:6px;top:-10px;padding:0 7px;border-radius:999px;background:#F7E9CB;border:1px solid #E7BF74;font-size:10.5px;line-height:16px;color:#6E4606;white-space:nowrap}
+.ingang{position:absolute;bottom:0;width:62px;height:7px;transform:translateX(-50%);
+  left:calc(7px + var(--vp) + var(--lw) + var(--lg) + 6 * var(--tw) + 5 * var(--tg) + 2 * var(--tp) + 2px + var(--aw) / 2);
+  background:var(--vloer);border-left:1.5px solid var(--wand);border-right:1.5px solid var(--wand)}
+.ingang span{position:absolute;top:13px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--inkt3);white-space:nowrap}
 
-/* pagina's */
-.pagina{max-width:1100px;margin:0 auto;padding:32px 28px 88px;display:flex;flex-direction:column;gap:28px}
-.pkop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-.pkop h1{margin:0 auto 0 0;font-size:28px;letter-spacing:-.02em}
-.pkop p{flex-basis:100%;margin:0;font-size:14px;color:var(--sub)}
+/* trays (en kleine stalen in lijsten) */
+.tray{position:relative;width:var(--tw);height:var(--th);flex:none;padding:0;border:0;border-radius:3px;display:flex;align-items:center;justify-content:center;transition:opacity .15s,transform .1s}
+.tray:hover{transform:translateY(-1px)}
+.tray:focus-visible{outline:2px solid var(--inkt);outline-offset:2px}
+.tray.gekozen{outline:2px solid var(--inkt);outline-offset:2px}
+.tray svg{width:13px;height:13px}
+.swatch{width:18px;height:30px;flex:none;border-radius:3px;display:inline-flex;align-items:center;justify-content:center}
+.swatch svg{width:10px;height:10px}
+.st-ok,.st-oogst,.st-oogst2,.st-aandacht,.st-probleem{background-size:5px 5px;box-shadow:inset 0 0 0 1px rgba(19,36,26,.08)}
+.st-ok{background-color:var(--ok);background-image:radial-gradient(rgba(255,255,255,.24) 1px,transparent 1.6px)}
+.st-oogst{background-color:var(--oogst-net);background-image:radial-gradient(rgba(255,255,255,.4) 1px,transparent 1.6px)}
+.st-oogst2{background-color:var(--oogst-lang);background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.6px)}
+.st-aandacht{background-color:var(--aandacht);background-image:radial-gradient(rgba(255,255,255,.26) 1px,transparent 1.6px)}
+.st-probleem{background-color:var(--probleem);background-image:radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.6px)}
+.st-nieuw{background-color:#DCEDE2;background-image:radial-gradient(rgba(46,107,69,.5) .8px,transparent 1.3px);background-size:6px 6px;box-shadow:inset 0 0 0 1px #8DBE9F}
+.st-leeg{background:transparent;border:1px dashed #A3B0A7}
+#raster[data-markeer="oogst"] .tray:not(.st-oogst):not(.st-oogst2),
+#raster[data-markeer="leeg"] .tray:not(.st-leeg){opacity:.18}
+#raster[data-markeer="leeg"] .tray.st-leeg{border:1.5px solid var(--merk);background:var(--merk-licht)}
+
+/* ---------- pagina's ---------- */
+.pagina{max-width:1120px;margin:0 auto;padding:30px 32px 64px;display:flex;flex-direction:column;gap:28px}
+.pkop{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px}
+.pkop h1{grid-column:1;margin:0;font-size:30px;line-height:1.15;letter-spacing:-.02em}
+.pkop>.kn{grid-column:2;grid-row:1}
+.pkop p{grid-column:1 / -1;max-width:78ch;margin:0;color:var(--inkt2)}
 .sectie{display:flex;flex-direction:column;gap:10px}
 .sectie h2{margin:0;font-size:17px}
-.sectie .uitleg{margin:0;font-size:13px;color:var(--sub)}
+.sectie h2 .tel{margin-left:6px;font-weight:500;color:var(--inkt3)}
+.uitleg{margin:0;font-size:13px;color:var(--inkt2)}
 .kolommen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.kn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--rand);border-radius:10px;background:#fff;font-weight:600;font-size:14px;white-space:nowrap}
-.kn:hover{border-color:#C9CFC8}
-.kn.groen{background:var(--groen);color:#fff;border:0}
-.kn.sm{min-height:36px;padding:0 10px;font-size:13px}
-.taak{display:flex;align-items:flex-start;gap:14px;padding:14px 16px}
-.taak + .taak{border-top:1px solid var(--lijn)}
-.taak .tegel.mini{margin-top:2px}
+.kaart{overflow:hidden;background:var(--vlak);border:1px solid var(--lijn);border-radius:12px}
+.kn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 14px;border:1px solid var(--lijn);border-radius:9px;background:var(--vlak);font-size:14px;font-weight:600;white-space:nowrap}
+.kn:hover{border-color:#B2BEB6}
+.kn.groen{background:var(--merk);border-color:var(--merk);color:#fff}
+.kn.groen:hover{background:var(--merk-donker)}
+.kn.sm{min-height:34px;padding:0 10px;font-size:13px}
+.kn.gevaar{color:#A3271B}
+.taak{display:flex;align-items:flex-start;gap:14px;padding:14px 18px}
+.taak + .taak{border-top:1px solid var(--lijn2)}
+.taak .swatch{margin-top:2px}
 .taak .tx{flex:1;min-width:0}
-.taak .a{font-weight:600;font-size:15px}
-.taak .b{font-size:13px;color:var(--sub2);margin-top:2px;line-height:1.45}
-.taak .kn{margin-top:2px}
+.taak .a{font-weight:600}
+.taak .b{margin-top:2px;font-size:13px;line-height:1.45;color:var(--inkt2)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{min-height:36px;padding:0 10px;border:1px solid var(--rand);border-radius:8px;background:#fff;font-family:var(--mono);font-size:13px}
-.chip:hover{border-color:var(--groen)}
-.leegstaat{padding:28px 18px;text-align:center;color:var(--sub);font-size:14px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.kpis.drie{grid-template-columns:repeat(3,minmax(0,1fr))}
-.kpi{background:#fff;border:1px solid var(--rand);border-radius:16px;padding:16px 18px}
-.kpi .n{font-size:13px;color:var(--sub)}
-.kpi .w{font-family:var(--mono);font-size:26px;margin-top:6px;letter-spacing:-.02em}
-.kpi .s{font-size:12px;color:var(--sub);margin-top:4px}
+.chip{min-height:34px;padding:0 10px;border:1px solid var(--lijn);border-radius:8px;background:var(--vlak);font-size:13px;font-weight:550;letter-spacing:.01em}
+.chip:hover{border-color:var(--merk);color:var(--merk)}
+.leegstaat{padding:30px 18px;text-align:center;color:var(--inkt2);font-size:14px}
 .tscroll{overflow-x:auto}
 .tabel{width:100%;border-collapse:collapse;font-size:14px}
-.tabel th{text-align:left;font-weight:500;color:var(--sub);font-size:13px;padding:11px 14px;border-bottom:1px solid var(--rand);white-space:nowrap}
-.tabel td{padding:12px 14px;border-bottom:1px solid var(--lijn);vertical-align:middle}
+.tabel th{padding:11px 16px;border-bottom:1px solid var(--lijn);font-size:13px;font-weight:500;color:var(--inkt2);text-align:left;white-space:nowrap;background:var(--vlak2)}
+.tabel td{padding:12px 16px;border-bottom:1px solid var(--lijn2);vertical-align:middle}
 .tabel tbody tr:last-child td{border-bottom:0}
-.tabel .r{text-align:right;font-family:var(--mono);white-space:nowrap}
-.tabel tfoot td{font-weight:700;border-top:1px solid var(--rand);border-bottom:0}
+.tabel .r{text-align:right;white-space:nowrap}
+.tabel tfoot td{font-weight:650;border-top:1px solid var(--lijn);border-bottom:0}
 .tabel .klein{margin-top:2px}
-.tabel .acts{display:flex;gap:6px;justify-content:flex-end}
-.dag{border-top:1px solid var(--lijn)}
+.tabel .acts{display:flex;justify-content:flex-end;gap:6px}
+.dag{border-top:1px solid var(--lijn2)}
 .dag:first-child{border-top:0}
-.dag summary{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 16px;cursor:pointer;list-style:none}
+.dag summary{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 18px;cursor:pointer;list-style:none}
 .dag summary::-webkit-details-marker{display:none}
-.dag summary::before{content:"";width:7px;height:7px;border-right:2px solid #8A938C;border-bottom:2px solid #8A938C;transform:rotate(-45deg);transition:transform .15s;flex:none}
+.dag summary::before{content:"";flex:none;width:7px;height:7px;border-right:2px solid #8A968E;border-bottom:2px solid #8A968E;transform:rotate(-45deg);transition:transform .15s}
 .dag[open] summary::before{transform:rotate(45deg)}
-.dag .d1{width:120px;font-weight:600}
-.dag .d2{flex:1;font-size:13px;color:var(--sub2)}
-.dag .d3{font-family:var(--mono);font-size:15px}
-.dag .chips{padding:0 16px 14px 37px;margin-top:0}
-.levering{display:block;font-size:13px;color:#234AA5;margin-top:2px}
+.dag summary:hover{background:var(--vlak2)}
+.dag .d1{width:126px;font-weight:600}
+.dag .d2{flex:1;font-size:13px;color:var(--inkt2)}
+.dag .d3{font-size:16px;font-weight:600}
+.dag .chips{margin-top:0;padding:0 18px 14px 39px}
+.levering{display:block;margin-top:2px;font-size:13px;color:#2A4C9E}
 
 /* grafiek */
-.grafiek{padding:18px 18px 14px}
-.gr-leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--sub2);margin-bottom:14px}
-.sw{width:12px;height:12px;border-radius:3px;display:inline-block;vertical-align:-1px;margin-right:6px;background:var(--staaf)}
-.sw.verwacht,.gr-staaf.verwacht{background:repeating-linear-gradient(135deg,var(--staaf) 0 2px,#E3EFE7 2px 6px);box-shadow:inset 0 0 0 1.5px var(--staaf)}
+.grafiek{padding:18px 20px 14px}
+.gr-leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px;font-size:13px;color:var(--inkt2)}
+.sw-g{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:3px;vertical-align:-1px;background:var(--staaf)}
+.sw-g.verwacht,.gr-staaf.verwacht{background:repeating-linear-gradient(135deg,var(--staaf) 0 2px,#E1EEE6 2px 6px);box-shadow:inset 0 0 0 1.5px var(--staaf)}
 .gr-vlak{position:relative;height:190px;margin-left:44px}
-.gr-lijn{position:absolute;left:0;right:0;border-top:1px solid var(--lijn)}
-.gr-lijn.nul{border-top-color:#C9CFC8}
-.gr-lijn span{position:absolute;right:calc(100% + 8px);top:-8px;font-family:var(--mono);font-size:11px;color:var(--sub);white-space:nowrap}
+.gr-lijn{position:absolute;left:0;right:0;border-top:1px solid var(--lijn2)}
+.gr-lijn.nul{border-top-color:#BFC9C2}
+.gr-lijn span{position:absolute;right:calc(100% + 8px);top:-9px;font-size:11.5px;color:var(--inkt3);white-space:nowrap}
 .gr-staven{position:absolute;inset:0;display:flex;gap:2px}
 .gr-kol{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;border-radius:6px}
-.gr-kol:hover{background:rgba(31,92,59,.05)}
-.gr-staaf{width:min(72%,34px);background:var(--staaf);border-radius:4px 4px 0 0}
-.gr-x{display:flex;gap:2px;margin-left:44px;margin-top:8px}
-.gr-x span{flex:1;min-width:0;text-align:center;font-size:11px;line-height:1.3;color:var(--sub);overflow:hidden}
-.tip{position:fixed;z-index:65;pointer-events:none;background:#fff;border:1px solid var(--rand);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.5;box-shadow:0 8px 24px rgba(26,33,28,.14);max-width:260px}
-.tip b{font-weight:600}
+.gr-kol:hover{background:rgba(30,90,58,.05)}
+.gr-staaf{width:min(72%,34px);border-radius:4px 4px 0 0;background:var(--staaf)}
+.gr-x{display:flex;gap:2px;margin:8px 0 0 44px}
+.gr-x span{flex:1;min-width:0;overflow:hidden;font-size:11.5px;line-height:1.3;color:var(--inkt3);text-align:center}
+.tip{position:fixed;z-index:65;max-width:260px;padding:9px 12px;pointer-events:none;background:var(--inkt);color:#E9F0EB;border-radius:9px;font-size:13px;line-height:1.5;box-shadow:0 10px 28px rgba(19,36,26,.25)}
+.tip b{color:#fff;font-weight:600}
 
-/* lade (tray-detail) */
-.achtergrond{position:fixed;inset:0;background:rgba(26,33,28,.18);z-index:40}
-.lade{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:100%;background:var(--bg);z-index:41;box-shadow:-12px 0 40px rgba(26,33,28,.12);overflow-y:auto}
-.lade-binnen{min-height:100%;display:flex;flex-direction:column;gap:22px;padding:20px 22px 28px}
+/* ---------- lade (tray-detail) ---------- */
+.achtergrond{position:fixed;inset:0;z-index:40;background:rgba(19,36,26,.24)}
+.lade{position:fixed;top:0;right:0;bottom:0;z-index:41;width:460px;max-width:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--vlak);box-shadow:-16px 0 48px rgba(19,36,26,.14)}
+.lade-binnen{min-height:100%;display:flex;flex-direction:column;gap:22px;padding:18px 24px 28px}
 .kop{display:flex;align-items:center;gap:14px}
-.rond{width:44px;height:44px;flex:none;border:1px solid var(--rand);border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center}
-.t1{font-size:20px;font-weight:700;letter-spacing:-.01em}
-.t2{font-size:13px;color:var(--sub)}
-.pil{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
-.pil::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.pil.ok,.pil.nieuw{background:#E7F4EC;color:#2D6B45}
-.pil.oogst{background:#E9EFFC;color:#234AA5}
-.pil.oogst2{background:#DDE5F8;color:#1A3480}
-.pil.aandacht{background:#FCF1DC;color:#7A4E07}
-.pil.probleem{background:#FBE9E7;color:#A3271B}
-.pil.leeg{background:#EFF1EE;color:#4A534C}
+.rond{width:40px;height:40px;flex:none;border:1px solid var(--lijn);border-radius:50%;background:var(--vlak);color:var(--inkt2);display:flex;align-items:center;justify-content:center}
+.rond:hover{color:var(--inkt);border-color:#B2BEB6}
+.t1{font-size:19px;font-weight:650;letter-spacing:-.01em}
+.t2{font-size:13px;color:var(--inkt2)}
+.pil{display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.pil::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pil.ok,.pil.nieuw{background:#E4F1E8;color:#2B6743}
+.pil.oogst{background:#E8EFFC;color:#24479E}
+.pil.oogst2{background:#DCE4F7;color:#1B347A}
+.pil.aandacht{background:#FBF0DA;color:#77500A}
+.pil.probleem{background:#FBE8E5;color:#A0281C}
+.pil.leeg{background:#EEF1EE;color:#4A554D}
 .groot{display:flex;align-items:baseline;gap:10px;margin-top:14px}
-.groot .mono{font-size:56px;letter-spacing:-.03em;line-height:1}
-.groot .lbl{font-size:18px;color:#3F4842}
-.klein{font-size:13px;color:var(--sub)}
+.groot .mono{font-size:54px;font-weight:600;line-height:1;letter-spacing:-.03em}
+.groot .lbl{font-size:18px;color:var(--inkt2)}
+.klein{font-size:13px;color:var(--inkt2)}
 .c{text-align:center}
-.groei .rijtje{margin-bottom:6px}
-.groei .mono{font-size:15px}
-.balk{height:8px;border-radius:4px;background:#E3E6E1;overflow:hidden}
+.groei .rijtje{margin-bottom:7px}
+.groei b{font-size:15px;font-weight:650}
+.balk{height:8px;overflow:hidden;border-radius:4px;background:#E2E7E3}
 .balk div{height:100%;border-radius:4px;background:var(--ok);transition:width .4s}
-.balk div.oogst,.balk div.oogst2{background:var(--oogst)}
+.balk div.oogst,.balk div.oogst2{background:#4C77D6}
 .balk div.aandacht{background:var(--aandacht)}
 .balk div.probleem{background:var(--probleem)}
-.melding{padding:12px 14px;border-radius:14px;font-size:14px;line-height:1.45}
-.melding.aandacht{background:#FCF1DC;color:#5C3C06}
-.melding.probleem{background:#FBE9E7;color:#7A1D14}
-.melding.klant{background:#E9EFFC;color:#1A3480}
-.melding button{margin-top:10px;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:#fff;font-weight:600}
-.kaart{background:#fff;border:1px solid var(--rand);border-radius:16px;overflow:hidden}
+.melding{padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.45}
+.melding.aandacht{background:#FBF0DA;color:#5A3C06}
+.melding.probleem{background:#FBE8E5;color:#6E1A12}
+.melding.klant{background:#E8EFFC;color:#1B347A}
+.melding button{margin-top:10px;min-height:38px;padding:0 14px;border:0;border-radius:9px;background:var(--vlak);font-weight:600}
+.lade .kaart{background:var(--vlak2);border-color:var(--lijn2)}
 .metingen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .meting{padding:14px 16px}
 .meting:nth-child(1),.meting:nth-child(2){border-bottom:1px solid var(--lijn)}
 .meting:nth-child(odd){border-right:1px solid var(--lijn)}
-.meting .n{font-size:13px;color:var(--sub)}
-.meting .w{font-family:var(--mono);font-size:22px;margin-top:2px}
-.rijtje{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:12px}
+.meting .n{font-size:13px;color:var(--inkt2)}
+.meting .w{margin-top:2px;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.rijtje{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
 .twee{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.schakel{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px;border:1px solid var(--rand);border-radius:14px;background:#fff;font-size:15px}
-.schakel.hand{border-color:var(--groen);box-shadow:inset 0 0 0 1px var(--groen)}
-.linkknop{border:0;background:none;color:var(--groen);font-weight:600;padding:10px 0;min-height:44px}
+.schakel{display:flex;justify-content:space-between;align-items:center;min-height:50px;padding:0 16px;border:1px solid var(--lijn);border-radius:12px;background:var(--vlak);font-size:15px}
+.schakel:hover{border-color:#B2BEB6}
+.schakel.hand{border-color:var(--merk);box-shadow:inset 0 0 0 1px var(--merk)}
+.linkknop{min-height:44px;padding:10px 0;border:0;background:none;color:var(--merk);font-weight:600}
 .modus{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
 .vul{flex:1}
 #v-melding:empty{display:none}
-.knop{height:56px;border:0;border-radius:16px;color:#fff;font-size:17px;font-weight:600;width:100%}
-.knop.blauw{background:var(--oogst)}
-.knop.groen{background:var(--groen)}
-.knop.wit{background:#fff;color:var(--tekst);border:1px solid var(--rand)}
+.knop{width:100%;height:52px;border:0;border-radius:12px;color:#fff;font-size:16px;font-weight:600}
+.knop.blauw{background:#2F5BC4}
+.knop.blauw:hover{background:#264CA8}
+.knop.groen{background:var(--merk)}
+.knop.groen:hover{background:var(--merk-donker)}
+.knop.wit{background:var(--vlak);color:var(--inkt);border:1px solid var(--lijn)}
 .knop:disabled{opacity:.5;cursor:default}
+.tekstknop{align-self:center;min-height:40px;padding:0 10px;border:0;background:none;font-size:14px;font-weight:600;color:var(--inkt2)}
+.tekstknop.gevaar{color:#A3271B}
 .oogstform{display:flex;flex-direction:column;gap:10px}
-.oogstform label{font-size:13px;color:var(--sub);display:flex;flex-direction:column;gap:6px}
-.invoer{display:flex;align-items:center;gap:10px;height:56px;padding:0 16px;border:1px solid var(--rand);border-radius:14px;background:#fff;color:var(--tekst);font-size:17px}
-.invoer input{flex:1;min-width:0;border:0;outline:0;font-family:var(--mono);font-size:22px;background:none}
-.invoer:focus-within{border-color:var(--groen);box-shadow:inset 0 0 0 1px var(--groen)}
-h2.titel{margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em}
+.invoer{display:flex;align-items:center;gap:10px;height:56px;padding:0 16px;border:1px solid var(--lijn);border-radius:12px;background:var(--vlak);font-size:16px;color:var(--inkt2)}
+.invoer input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:24px;font-weight:600;color:var(--inkt)}
+.invoer:focus-within{border-color:var(--merk);box-shadow:inset 0 0 0 1px var(--merk)}
+h2.titel{margin:0;font-size:28px}
 .lijst{border:0;margin:0;padding:0}
-.lijst legend{font-size:13px;color:var(--sub);padding:0;margin-bottom:8px}
-.optie{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 16px;cursor:pointer}
-.optie + .optie{border-top:1px solid var(--lijn)}
-.optie:has(input:checked){background:var(--groen-licht)}
-.optie input{width:20px;height:20px;margin:0;accent-color:var(--groen)}
-.optie .a{display:block;font-size:16px;font-weight:600}
-.optie .b{display:block;font-size:13px;color:var(--sub2)}
-.veld{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 16px}
+.lijst legend{padding:0;margin-bottom:8px;font-size:13px;color:var(--inkt2)}
+.optie{display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 16px;cursor:pointer;background:var(--vlak)}
+.optie + .optie{border-top:1px solid var(--lijn2)}
+.optie:has(input:checked){background:var(--merk-licht)}
+.optie input{width:19px;height:19px;margin:0;accent-color:var(--merk)}
+.optie .a{display:block;font-weight:600}
+.optie .b{display:block;font-size:13px;color:var(--inkt2)}
+.veld{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;padding:0 16px}
 .veld + .veld{border-top:1px solid var(--lijn)}
-.keuze{width:100%;height:52px;padding:0 12px;border:1px solid var(--rand);border-radius:14px;background:#fff;font-size:15px}
-.info{display:flex;align-items:center;gap:10px;font-size:14px;color:#3F4842}
+.keuze{width:100%;height:50px;padding:0 12px;border:1px solid var(--lijn);border-radius:12px;background:var(--vlak);font-size:15px}
+.info{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--inkt2)}
 
-/* popover */
-.pop{position:fixed;z-index:35;width:320px;max-width:calc(100vw - 24px);padding:16px;background:#fff;border:1px solid var(--rand);border-radius:14px;box-shadow:0 12px 32px rgba(26,33,28,.12);font-size:14px;line-height:1.5}
-.pop h3{margin:0 0 6px;font-size:15px}
-.pop .r{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--lijn)}
+/* ---------- popover, scanner, qr, dialoog, toast ---------- */
+.pop{position:fixed;z-index:35;width:330px;max-width:calc(100vw - 24px);padding:16px;background:var(--vlak);border:1px solid var(--lijn);border-radius:12px;box-shadow:var(--schaduw);font-size:14px;line-height:1.5}
+.pop h3{margin:0 0 8px;font-size:15px}
+.pop .r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--lijn2)}
 .pop .r:first-of-type{border-top:0}
-.pop .knop{height:44px;font-size:15px;margin-top:10px;border-radius:12px}
-.leg{display:flex;align-items:center;gap:10px;padding:4px 0}
-.leg .tegel{width:20px;height:20px;border-radius:5px;cursor:default}
-.leg .tegel:hover{transform:none}
-.traylink{border:0;background:none;padding:4px 0;color:var(--groen);font-weight:600;text-align:left}
-
-/* scanner */
-.scherm{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;gap:16px;padding:20px max(20px,calc((100vw - 520px) / 2))}
+.pop .knop{height:44px;margin-top:12px;font-size:15px;border-radius:10px}
+.pop .leg{display:flex;padding:4px 0}
+.pop .leg .swatch{width:14px;height:22px}
+.traylink{padding:4px 0;border:0;background:none;color:var(--merk);font-weight:600;text-align:left}
+.scherm{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;gap:16px;padding:20px max(20px,calc((100vw - 520px) / 2));background:var(--glas)}
 .scan-kop{display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:600}
-.camera{flex:1;min-height:260px;border-radius:24px;background:#1A211C;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#C9D3CC;text-align:center;padding:0}
+.camera{flex:1;min-height:260px;overflow:hidden;border-radius:20px;background:var(--inkt);color:#C9D3CC;display:flex;align-items:center;justify-content:center;text-align:center;padding:0}
 .camera video{object-fit:cover}
 .typ{display:flex;flex-direction:column;gap:8px}
-.typ label{font-size:13px;color:var(--sub)}
-.typ .rij{display:flex;gap:8px}
-.typ input{flex:1;min-width:0;height:48px;padding:0 14px;border:1px solid var(--rand);border-radius:12px;background:#fff;font-family:var(--mono);font-size:16px;text-transform:uppercase}
-.vierkant{width:48px;height:48px;border:0;border-radius:12px;background:var(--groen);color:#fff;display:flex;align-items:center;justify-content:center}
-
-/* qr-pagina */
-.qrpagina{position:fixed;inset:0;z-index:45;background:var(--bg);overflow:auto;padding:24px 28px}
+.typ label{font-size:13px;color:var(--inkt2)}
+.typ .rij{gap:8px}
+.typ input{flex:1;min-width:0;height:48px;padding:0 14px;border:1px solid var(--lijn);border-radius:10px;background:var(--vlak);font-size:16px;letter-spacing:.04em;text-transform:uppercase}
+.vierkant{width:48px;height:48px;border:0;border-radius:10px;background:var(--merk);color:#fff;display:flex;align-items:center;justify-content:center}
+.qrpagina{position:fixed;inset:0;z-index:45;overflow:auto;padding:24px 28px;background:var(--glas)}
 .qrkop{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:8px}
 .qrkop h2{margin:0 auto 0 0;font-size:22px}
 .qrraster{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:16px}
-.qrkaart{background:#fff;border:1px solid var(--rand);border-radius:12px;padding:12px;text-align:center;break-inside:avoid}
+.qrkaart{padding:12px;background:var(--vlak);border:1px solid var(--lijn);border-radius:10px;text-align:center;break-inside:avoid}
 .qrkaart svg{width:120px;height:120px}
-.qrkaart .id{font-family:var(--mono);font-size:14px;margin-top:6px}
-.qrkaart .w{font-size:12px;color:var(--sub)}
-.waarschuwing{padding:12px 14px;border-radius:12px;background:#FCF1DC;color:#5C3C06;font-size:14px;margin-top:8px}
-
-/* dialoog, toast, sync */
-dialog{border:0;border-radius:18px;padding:22px;width:400px;max-width:calc(100vw - 24px);box-shadow:0 24px 60px rgba(26,33,28,.25)}
-dialog::backdrop{background:rgba(26,33,28,.3)}
-dialog h3{margin:0 0 14px;font-size:20px}
+.qrkaart .id{margin-top:6px;font-weight:600;letter-spacing:.03em}
+.qrkaart .w{font-size:12px;color:var(--inkt2)}
+.waarschuwing{margin-top:8px;padding:12px 14px;border-radius:10px;background:#FBF0DA;color:#5A3C06;font-size:14px}
+.primair{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:0;border-radius:10px;background:var(--merk);color:#fff;font-weight:600}
+dialog{width:420px;max-width:calc(100vw - 24px);padding:24px;border:0;border-radius:16px;box-shadow:0 24px 60px rgba(19,36,26,.28);color:var(--inkt)}
+dialog::backdrop{background:rgba(19,36,26,.32)}
+dialog h3{margin:0 0 16px;font-size:20px}
 .form{display:flex;flex-direction:column;gap:12px}
-.form label{font-size:13px;color:var(--sub);display:flex;flex-direction:column;gap:6px}
-.form input,.form select{height:46px;padding:0 12px;border:1px solid var(--rand);border-radius:10px;background:#fff;font-size:16px;color:var(--tekst)}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--inkt2)}
+.form input,.form select{height:46px;padding:0 12px;border:1px solid var(--lijn);border-radius:10px;background:var(--vlak);font-size:16px;color:var(--inkt)}
+.form input:focus,.form select:focus{outline:0;border-color:var(--merk);box-shadow:inset 0 0 0 1px var(--merk)}
 .form .knoppen{display:flex;gap:8px;margin-top:6px}
-.form .knoppen button{flex:1;height:46px;border-radius:12px;font-weight:600;border:1px solid var(--rand);background:#fff}
-.form .knoppen .ja{background:var(--groen);color:#fff;border:0}
-.fout{color:#A3271B;font-size:13px;min-height:18px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;background:var(--tekst);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;max-width:calc(100vw - 32px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.sync{position:fixed;left:16px;bottom:14px;z-index:10;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);background:rgba(255,255,255,.9);padding:6px 10px;border-radius:999px;border:1px solid var(--rand)}
+.form .knoppen button{flex:1;height:46px;border:1px solid var(--lijn);border-radius:10px;background:var(--vlak);font-weight:600}
+.form .knoppen button:hover{border-color:#B2BEB6}
+.form .knoppen .ja{background:var(--merk);border-color:var(--merk);color:#fff}
+.form .knoppen .rood{color:#A3271B}
+.form .knoppen button:disabled{opacity:.45;cursor:default}
+.form .scheiding{height:1px;margin:4px 0;background:var(--lijn2)}
+.form .hint{margin:0;font-size:13px;color:var(--inkt2)}
+.fout{min-height:18px;font-size:13px;color:#A3271B}
+.toast{position:fixed;left:50%;bottom:24px;z-index:80;max-width:calc(100vw - 32px);padding:12px 18px;transform:translateX(-50%);border-radius:10px;background:var(--inkt);color:#fff;font-size:14px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
 
-@media (max-width:860px){
+/* ---------- smal scherm ---------- */
+@media (max-width:1080px){
   .kolommen{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:760px){
-  :root{--tegel:34px}
-  .rooster.klein{--tegel:30px}
-  .top{position:static;padding:12px 14px 0}
-  .logo{font-size:19px}
-  .pil-knop{padding:0 10px;min-height:40px}
-  .pil-knop .l{font-size:12px}
-  .rijlijn{gap:18px}
-  .rooster{gap:24px}
-  .paar{gap:8px}
-  .node{gap:5px;padding:4px}
-  .serres{padding:28px 12px 72px;justify-content:flex-start}
-  .pagina{padding:22px 14px 88px;gap:22px}
-  .pkop h1{font-size:24px}
-  .tegel{border-radius:8px}
-  .tegel svg{width:14px;height:14px}
+@media (max-width:959px){
+  .login{grid-template-columns:1fr}
+  .login-beeld{display:none}
+  .alleen-mobiel{display:flex}
+  .zijbalk{display:none}
+  .inhoud{margin-left:0;padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  .mobielbalk{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--vlak);border-bottom:1px solid var(--lijn)}
+  .mobielbalk .merk{margin-right:auto;font-size:19px}
+  .mobielbalk .primair{height:40px;padding:0 14px}
+  .onderbalk{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding-bottom:env(safe-area-inset-bottom);background:var(--vlak);border-top:1px solid var(--lijn)}
+  .onderbalk .tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:60px;font-size:11px;font-weight:600;color:var(--inkt3);text-decoration:none}
+  .onderbalk .tab[aria-current="page"]{color:var(--merk)}
+  .onderbalk .badge{position:absolute;top:6px;left:calc(50% + 5px);min-width:18px;height:16px;margin:0;padding:0 4px;font-size:10px}
+  .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .serres,.pagina{padding:20px 14px 28px}
+  .pagina{gap:22px}
+  .pkop h1,.serreknop .t{font-size:25px}
+  .serre-kop .stats{flex:1 1 100%}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats.drie{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat,.stat-knop{padding:11px 14px}
+  .sw{font-size:19px}
+  .plan-paneel{padding:12px 10px 6px;border-radius:14px}
+  .legenda{display:none}
+  .plan-balk{margin-bottom:4px}
+  .serre-plan{--tw:16px;--th:27px;--tg:3px;--tp:3px;--aw:14px;--lw:22px;--lg:8px;--vp:8px}
+  .serre-plan.klein{--tw:13px;--th:23px}
+  .vloer{padding:16px 14px 20px var(--vp)}
+  .tray svg{width:9px;height:9px}
+  .tafel.koptafel span{font-size:9.5px}
+  .pad{height:24px}
+  .tafel-label{font-size:9.5px;line-height:14px;top:-9px}
   .lade{width:100%}
-  .gr-vlak{height:160px;margin-left:38px}
-  .gr-x{margin-left:38px}
-  .gr-x span{font-size:10px}
-  .dag .d1{width:92px}
-  .taak{flex-wrap:wrap}
-  .taak .kn{margin-left:46px}
-  .kpi{padding:14px}
-  .kpi .w{font-size:22px}
+  .lade-binnen{padding:14px 16px 24px}
+  .taak{flex-wrap:wrap;padding:14px}
+  .taak .kn{margin-left:32px}
+  .dag .d1{width:96px}
   .tabel.stapel thead{display:none}
-  .tabel.stapel tr{display:flex;flex-wrap:wrap;gap:10px 18px;padding:14px 16px;border-bottom:1px solid var(--lijn)}
+  .tabel.stapel tr{display:flex;flex-wrap:wrap;gap:10px 18px;padding:14px 16px;border-bottom:1px solid var(--lijn2)}
   .tabel.stapel tbody tr:last-child{border-bottom:0}
   .tabel.stapel td{padding:0;border:0;text-align:left}
-  .tabel.stapel td[data-l]::before{content:attr(data-l);display:block;font-family:'DM Sans',system-ui,sans-serif;font-size:12px;color:var(--sub);margin-bottom:2px}
+  .tabel.stapel td[data-l]::before{content:attr(data-l);display:block;margin-bottom:2px;font-size:12px;color:var(--inkt2)}
   .tabel.stapel td.vol{flex-basis:100%}
   .tabel.stapel .acts{justify-content:flex-start}
+  .gr-vlak{height:160px;margin-left:36px}
+  .gr-x{margin-left:36px}
+  .gr-x span{font-size:10px}
+}
+@media (min-width:960px){
+  #btnLegende{display:none}
 }
 @media print{
   body *{visibility:hidden}
@@ -333,64 +447,90 @@ dialog h3{margin:0 0 14px;font-size:20px}
 <body data-tab="serres" data-rol="uit">
 
 <section id="login" class="login" hidden>
-  <form id="loginForm" class="login-kaart" novalidate>
-    <span class="logo">Groendecor</span>
-    <div><h1>Inloggen</h1><p class="klein" style="margin:6px 0 0;font-size:14px">Kies je rol en geef je code in.</p></div>
-    <fieldset class="rollen">
-      <legend>Rol</legend>
-      <div class="twee">
-        <label class="rol"><input type="radio" name="rol" value="gast" checked><b>Gast</b><span>Overzicht van de serres en de oogstplanning</span></label>
-        <label class="rol"><input type="radio" name="rol" value="host"><b>Host</b><span>Alles: sensoren, bediening, taken, bestellingen en financiën</span></label>
-      </div>
-    </fieldset>
-    <label class="veldlabel">Code<input id="loginCode" type="password" inputmode="numeric" autocomplete="off" aria-describedby="loginFout"></label>
-    <div id="loginFout" class="fout" role="alert"></div>
-    <button class="knop groen">Inloggen</button>
-    <p id="loginTray" class="klein c" style="margin:0" hidden></p>
-  </form>
+  <div class="login-beeld" aria-hidden="true">
+    <span class="merk"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.5 5-13.2 14-14-.9 9-5.6 14-14 14z" fill="currentColor"/><path d="M5.6 18.4l7.6-7.6" stroke="#1E5A3A" stroke-width="1.6" stroke-linecap="round"/></svg>Groendecor</span>
+    <div id="loginPlan" class="login-plan"></div>
+    <p>Elke serre, elke tray en elke oogst in één overzicht.</p>
+  </div>
+  <div class="login-vorm">
+    <form id="loginForm" class="login-kaart" novalidate>
+      <span class="merk alleen-mobiel"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.5 5-13.2 14-14-.9 9-5.6 14-14 14z" fill="currentColor"/><path d="M5.6 18.4l7.6-7.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>Groendecor</span>
+      <div><h1>Inloggen</h1><p class="intro">Kies je rol en geef je code in.</p></div>
+      <fieldset class="rollen">
+        <legend>Rol</legend>
+        <div class="twee">
+          <label class="rol"><input type="radio" name="rol" value="gast" checked><b>Gast</b><span>Overzicht van de serres en de oogstplanning</span></label>
+          <label class="rol"><input type="radio" name="rol" value="host"><b>Host</b><span>Alles: sensoren, bediening, taken, bestellingen en financiën</span></label>
+        </div>
+      </fieldset>
+      <label class="veldlabel">Code<input id="loginCode" type="password" inputmode="numeric" autocomplete="off" aria-describedby="loginFout"></label>
+      <div id="loginFout" class="fout" role="alert"></div>
+      <button class="knop groen">Inloggen</button>
+      <p id="loginTray" class="klein c" style="margin:0" hidden></p>
+    </form>
+  </div>
 </section>
 
-<header class="top">
-  <div class="merk">
-    <span class="logo">Groendecor</span>
-    <span class="streep alleen-serres" aria-hidden="true"></span>
-    <div class="serrekeuze alleen-serres">
-      <button id="serreKnop" class="serreknop" aria-haspopup="true" aria-expanded="false">
-        <span id="serreNaam">Serre</span><span id="serreSub" class="sub"></span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3F4842" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div id="serreMenu" class="menu" role="menu" hidden></div>
-    </div>
-  </div>
-  <nav id="cijfers" class="cijfers alleen-serres" aria-label="Kerncijfers"></nav>
-  <div class="acties">
-    <button id="btnLegende" class="ikoon alleen-serres" aria-label="Legende tonen">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
-    </button>
-    <button id="btnInst" class="ikoon alleen-host" aria-label="Instellingen">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
-    </button>
-    <button id="btnAccount" class="ikoon" aria-label="Account">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg>
-    </button>
-    <button id="btnScan" class="primair" aria-label="QR-code scannen">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 12h8"/></svg>
-      Scannen
-    </button>
-  </div>
-  <nav class="tabs" aria-label="Pagina's">
-    <a class="tab" href="#/" data-tab="serres">Serres</a>
-    <a class="tab alleen-host" href="#/taken" data-tab="taken">Taken <span id="takenBadge" class="badge" hidden></span></a>
-    <a class="tab" href="#/planning" data-tab="planning">Oogstplanning</a>
-    <a class="tab alleen-host" href="#/bestellingen" data-tab="bestellingen">Bestellingen</a>
-    <a class="tab alleen-host" href="#/financieel" data-tab="financieel">Financieel</a>
+<aside class="zijbalk" aria-label="Navigatie">
+  <span class="merk"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.5 5-13.2 14-14-.9 9-5.6 14-14 14z" fill="currentColor"/><path d="M5.6 18.4l7.6-7.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>Groendecor</span>
+  <button class="scanknop btnScan">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 12h8"/></svg>
+    QR-code scannen
+  </button>
+  <nav class="nav">
+    <a class="tab" href="#/" data-tab="serres"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5V11a9 7.5 0 0 1 18 0v9.5"/><path d="M2 20.5h20M12 3.5v17M3.5 14.5h17"/></svg>Serres</a>
+    <a class="tab alleen-host" href="#/taken" data-tab="taken"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="M3.5 6.5l1.5 1.5 2.5-3M3.5 12l1.5 1.5 2.5-3M3.5 17.5l1.5 1.5 2.5-3"/></svg>Taken<span class="badge takenBadge" hidden></span></a>
+    <a class="tab" href="#/planning" data-tab="planning"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Oogstplanning</a>
+    <a class="tab alleen-host" href="#/bestellingen" data-tab="bestellingen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8.5l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8.5"/></svg>Bestellingen</a>
+    <a class="tab alleen-host" href="#/financieel" data-tab="financieel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20.5h18"/></svg>Financieel</a>
   </nav>
-</header>
+  <div class="zij-onder">
+    <button class="zij-item btnInst alleen-host"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Instellingen</button>
+    <div class="status"><div class="r1"><span id="syncStip" class="stip"></span><span id="syncTekst">Laden</span></div><div id="simKlok"></div></div>
+    <button class="account btnAccount"><span class="avatar rolLetter">G</span><span><span class="n rolNaam">Gast</span><span class="s">Uitloggen of wisselen</span></span></button>
+  </div>
+</aside>
 
-<main>
-  <div id="serresPagina" class="serres"><div class="scroll"><div id="raster"></div></div></div>
-  <div id="pagina" class="pagina" hidden></div>
-</main>
+<div class="inhoud">
+  <header class="mobielbalk">
+    <span class="merk"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8.5 5-13.2 14-14-.9 9-5.6 14-14 14z" fill="currentColor"/><path d="M5.6 18.4l7.6-7.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>Groendecor</span>
+    <button class="ikoon btnInst alleen-host" aria-label="Instellingen"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    <button class="ikoon btnAccount" aria-label="Account"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></button>
+    <button class="primair btnScan" aria-label="QR-code scannen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 12h8"/></svg>Scan</button>
+  </header>
+
+  <main>
+    <div id="serresPagina" class="serres">
+      <div class="serre-kop">
+        <div class="serrekeuze">
+          <button id="serreKnop" class="serreknop" aria-haspopup="true" aria-expanded="false">
+            <span class="t"><span id="serreAlarm" class="alarm" hidden title="Probleem in een andere serre"></span><span id="serreNaam">Serre</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            <span id="serreSub" class="sub"></span>
+          </button>
+          <div id="serreMenu" class="menu" role="menu" hidden></div>
+        </div>
+        <div id="cijfers" class="stats" aria-label="Kerncijfers"></div>
+      </div>
+      <div id="serreMelding" hidden></div>
+      <section class="plan-paneel" aria-label="Plattegrond van de serre">
+        <div class="plan-balk">
+          <div id="legenda" class="legenda"></div>
+          <button id="btnLegende" class="kn sm">Legende</button>
+        </div>
+        <div class="plan-scroll"><div id="raster"></div></div>
+      </section>
+    </div>
+    <div id="pagina" class="pagina" hidden></div>
+  </main>
+</div>
+
+<nav class="onderbalk" aria-label="Pagina's">
+  <a class="tab" href="#/" data-tab="serres"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5V11a9 7.5 0 0 1 18 0v9.5"/><path d="M2 20.5h20M12 3.5v17M3.5 14.5h17"/></svg>Serres</a>
+  <a class="tab alleen-host" href="#/taken" data-tab="taken"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="M3.5 6.5l1.5 1.5 2.5-3M3.5 12l1.5 1.5 2.5-3M3.5 17.5l1.5 1.5 2.5-3"/></svg>Taken<span class="badge takenBadge" hidden></span></a>
+  <a class="tab" href="#/planning" data-tab="planning"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Planning</a>
+  <a class="tab alleen-host" href="#/bestellingen" data-tab="bestellingen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8.5l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8.5"/></svg>Bestellingen</a>
+  <a class="tab alleen-host" href="#/financieel" data-tab="financieel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20.5h18"/></svg>Financieel</a>
+</nav>
 
 <div id="achtergrond" class="achtergrond" hidden></div>
 <aside id="lade" class="lade" hidden aria-label="Tray"><div id="ladeInhoud" class="lade-binnen"></div></aside>
@@ -402,13 +542,13 @@ dialog h3{margin:0 0 14px;font-size:20px}
     <button class="rond" id="scanSluit" aria-label="Terug">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
     </button>
-    <span>Scannen</span><span style="width:44px"></span>
+    <span>QR-code scannen</span><span style="width:40px"></span>
   </div>
   <div id="reader" class="camera">Camera starten…</div>
   <div id="scanTekst" class="klein">Richt de camera op de QR-code vooraan op de tray.</div>
   <form id="scanForm" class="typ">
     <label for="scanId">Of typ het tray-ID</label>
-    <div class="rij">
+    <div class="rij" style="display:flex">
       <input id="scanId" placeholder="S1-R05-T15" autocomplete="off">
       <button class="vierkant" aria-label="Tray openen">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
@@ -431,7 +571,6 @@ dialog h3{margin:0 0 14px;font-size:20px}
 
 <dialog id="dlg"></dialog>
 <div id="toast" class="toast" hidden role="status"></div>
-<div id="sync" class="sync"><span class="stip" id="syncStip"></span><span id="syncTekst">Laden…</span></div>
 
 <script type="module">
 /* =====================================================================
@@ -453,7 +592,7 @@ try {
 // Inlogcodes, zoals in het Teeltdashboard: SHA-256 van "teeltdashboard:" + code
 const CODES = {
   gast: 'dc8a8c5807ee47352a0e8ba39a1299ffbd2e480263e440f9b42f3d3a7d9aa05e',
-  host: 'e74f7a596b71056b77ff67474a4dd346a30dc185cf8bbb4012d31770f5f8d77c',
+  host: 'dc8a8c5807ee47352a0e8ba39a1299ffbd2e480263e440f9b42f3d3a7d9aa05e',   // ook 1234
 };
 
 const VERSIE = 2;                       // datamodel; bij een andere versie start de demo opnieuw
@@ -466,10 +605,10 @@ const DAG = 864e5;
 
 // Soorten. Opbrengst, prijs en zaadkost per tray komen uit het Teeltdashboard.
 const SOORTEN = {
-  radijs:     { naam: 'Radijs',     dagen: 8.5, doel: 6, info: '7–10 dagen · oogst op 6–8 cm',   g: 300, eur: 3.0, zaad: 1.2 },
-  tuinkers:   { naam: 'Tuinkers',   dagen: 6,   doel: 4, info: '5–7 dagen · oogst op 3–5 cm',    g: 250, eur: 3.0, zaad: 0.6 },
-  erwt:       { naam: 'Erwt',       dagen: 12,  doel: 9, info: '10–14 dagen · oogst op 8–10 cm', g: 350, eur: 2.5, zaad: 1.5 },
-  zonnebloem: { naam: 'Zonnebloem', dagen: 10,  doel: 7, info: '8–12 dagen · oogst op 6–8 cm',   g: 400, eur: 2.5, zaad: 1.4 },
+  radijs:     { naam: 'Radijs',     dagen: 8.5, doel: 6, info: '7 tot 10 dagen, oogst op 6 à 8 cm',   g: 300, eur: 3.0, zaad: 1.2 },
+  tuinkers:   { naam: 'Tuinkers',   dagen: 6,   doel: 4, info: '5 tot 7 dagen, oogst op 3 à 5 cm',    g: 250, eur: 3.0, zaad: 0.6 },
+  erwt:       { naam: 'Erwt',       dagen: 12,  doel: 9, info: '10 tot 14 dagen, oogst op 8 à 10 cm', g: 350, eur: 2.5, zaad: 1.5 },
+  zonnebloem: { naam: 'Zonnebloem', dagen: 10,  doel: 7, info: '8 tot 12 dagen, oogst op 6 à 8 cm',   g: 400, eur: 2.5, zaad: 1.4 },
 };
 const prijsTray = (sp) => (sp.g / 100) * sp.eur;
 
@@ -482,27 +621,29 @@ const FIN = {
   concentraatPerL: 2.0,
   investeringen: [  // [post, bedrag, per (plek | node | vast), levensduur in jaren]
     ['Kweektrays', 2, 'plek', 3],
-    ['Klep en druppelaar per tray', 6, 'plek', 5],
+    ['Kweektafel per 6 trays (naast elkaar, geen rek)', 40, 'node', 10],
+    ['Klep (1 per tray) en druppelaar', 6, 'plek', 5],
     ['Vochtsensor per tray', 3, 'plek', 3],
     ['QR-labels (waterbestendig)', 0.15, 'plek', 2],
     ['Node: Arduino, licht- en temperatuursensor', 15, 'node', 4],
     ['LED-balk per node', 25, 'node', 5],
     ['Raspberry Pi 5 met voeding', 110, 'vast', 4],
-    ['Pomp, leidingen en filter', 250, 'vast', 5],
-    ['Proportionele doseerder 1:100', 350, 'vast', 8],
-    ['EC-sensor in de tank', 70, 'vast', 3],
-    ['Concentraat- en mengtank', 80, 'vast', 8],
+    ['Pomp met drukschakelaar, leidingen en filter', 250, 'vast', 5],
+    ['Doseerpomp, gestuurd door de EC-sensor', 180, 'vast', 6],
+    ['EC-sensor (continu, na de doseerpomp)', 70, 'vast', 3],
+    ['Concentraatvat', 30, 'vast', 8],
   ],
 };
 
-const NAAM = { ok: 'Groeit normaal', oogst: 'Net oogstklaar', oogst2: 'Al ≥ 1 dag oogstklaar', aandacht: 'Groei loopt achter', probleem: 'Verstopping', leeg: 'Leeg', nieuw: 'Nieuw' };
+const NAAM = { ok: 'Groeit normaal', oogst: 'Net oogstklaar', oogst2: 'Al ≥ 1 dag oogstklaar', aandacht: 'Groei loopt achter', probleem: 'Krijgt geen water', leeg: 'Leeg', nieuw: 'Pas gezaaid' };
 const ICOON = {
   oogst: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C3D8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
   oogst2: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
   probleem: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 6v8M12 18v.5"/></svg>',
   nieuw: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F7D52" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>',
 };
-const KLEUR = { ok: '#4FA06F', oogst: '#3B6FE0', aandacht: '#E7A93D', probleem: '#D6483A' };
+const KLEUR = { ok: '#4E9168', oogst: '#5D86DD', aandacht: '#DDA235', probleem: '#CC4539' };
+const CHECK_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E5A3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
 
 /* ---------- hulpjes ---------- */
 const $ = (s) => document.querySelector(s);
@@ -714,7 +855,7 @@ function leeftijdVoor(sp, h) { const { k, t0, L } = curve(sp); const hh = Math.m
 function voorraad(nu) {
   const i = Store.data.inst || {};
   const bezet = Object.keys(Store.data.trays).length;
-  const verbruik = Math.max(0.2, bezet * 0.007);
+  const verbruik = Math.max(0.2, bezet * 0.007 * ecDoel());   // hoger EC-doel = meer concentraat
   let v = (i.voorraadL ?? 6.2) - verbruik * Math.max(0, (nu - (i.voorraadT ?? nu)) / DAG);
   let onderweg = null;
   const b = i.concBestelling;
@@ -725,11 +866,28 @@ function voorraad(nu) {
   v = Math.max(0, v);
   return { liters: v, verbruik, dagen: v / verbruik, onderweg };
 }
-function ecOp(tijd) { return voorraad(tijd).liters <= 0 ? 0.35 : 1.0 + 0.05 * Math.sin(tijd / 420000); }
-function ecMeting() {   // de sensor meet om de 5 minuten
-  const echt = Date.now(), slot = Math.floor(echt / 300000) * 300000;
-  return { waarde: ecOp(vNu() - ((echt - slot) * DAG) / dagMs()), minuten: Math.floor((echt - slot) / 60000) };
+// Eén leiding met één klep per tray, altijd water mét een beetje voeding. De EC-sensor meet continu
+// na de doseerpomp; de pomp mengt concentraat bij tot de EC op het doel staat. Er is geen tankniveau:
+// het water komt onder druk uit de leiding. Concentraat op = alleen water (± 0,3 mS/cm).
+const ecDoel = () => Store.data.inst?.ecDoel ?? 1.0;
+function ecOp(tijd) { return voorraad(tijd).liters <= 0 ? 0.3 : ecDoel() + 0.03 * Math.sin(tijd / 420000); }
+function ecMeting() { const w = ecOp(vNu()); return { waarde: w, ok: Math.abs(w - ecDoel()) <= 0.2 }; }
+
+// Geen water: de klep gaat open, maar het vocht stijgt niet. Eén tray = verstopping bij die tray;
+// meerdere trays in dezelfde serre tegelijk = de toevoer (pomp, hoofdleiding of reservoir).
+const TOEVOER_MIN = 3;
+const trayR2 = (t) => { const r = rng(`${t.serre}-${t.rij}-${t.tray}-${t.gezaaid}`); r(); return r(); };
+function zonderWater(t, s, nu, r2 = trayR2(t)) { return !!s?.storing && !t.verstopt && (nu - s.storing.sinds) / DAG > r2 * 0.3; }
+let waterCache = {}, waterMinuut = 0;
+function aantalZonderWater(sid, nu) {
+  const m = Math.floor(nu / 60000);
+  if (m !== waterMinuut) { waterCache = {}; waterMinuut = m; }
+  if (waterCache[sid] != null) return waterCache[sid];
+  const s = Store.data.serres[sid]; let n = 0;
+  if (s?.storing) for (const t of Object.values(Store.data.trays)) if (t.serre === sid && zonderWater(t, s, nu)) n++;
+  return (waterCache[sid] = n);
 }
+const simDatum = () => new Date(vNu()).toLocaleString('nl-BE', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 function sim(t, nu) {
   const sp = SOORTEN[t.soort] || SOORTEN.radijs;
@@ -738,18 +896,19 @@ function sim(t, nu) {
   const koud = (s.koud || []).includes(node);
   const r = rng(`${t.serre}-${t.rij}-${t.tray}-${t.gezaaid}`), r1 = r(), r2 = r(), r3 = r();
   const leeftijd = Math.max(0, (nu - t.gezaaid) / DAG);
-  const ecLaag = ecOp(nu) < 0.6;
+  const ecLaag = ecOp(nu) < ecDoel() * 0.7;
+  const geenWater = zonderWater(t, s, nu, r2);
   const fCond = koud ? 0.7 : 1;
   const f = fCond * (t.traag ? 0.55 : (t.groei ?? 0.92 + r1 * 0.16)) * (ecLaag ? 0.8 : 1);
   const h = hoogte(sp, leeftijd * f), hV = hoogte(sp, leeftijd * fCond);
   // AI: resterende groeitijd uit de hoogte, gecorrigeerd voor temperatuur, EC en water
-  const fOmg = fCond * (ecLaag ? 0.8 : 1) * (t.verstopt ? 0.85 : 1);
+  const fOmg = fCond * (ecLaag ? 0.8 : 1) * (t.verstopt || geenWater ? 0.85 : 1);
   const aiDagen = h >= sp.doel ? 0 : Math.max(0, (sp.dagen - leeftijdVoor(sp, h)) / fOmg);
   const dagenKlaar = Math.max(0, leeftijd - (sp.dagen - fCond) / f);   // hoe lang al oogstklaar
   const temp = koud ? 14.1 : 20.6 + rng(t.serre + 'node' + node)() * 1.4;
 
   let vocht, klep;
-  if (t.verstopt) { vocht = 31 + r2 * 3; klep = 'dicht'; }
+  if (t.verstopt || geenWater) { vocht = 31 + r2 * 3; klep = 'dicht'; }
   else if (t.klep === 'open') { vocht = 78; klep = 'open'; }
   else {
     const fr = ((nu / DAG) / 0.6 + r2) % 1;
@@ -760,10 +919,16 @@ function sim(t, nu) {
   const licht = 28 + 52 * Math.max(0, Math.sin(Math.PI * fase));
   const lamp = t.lamp || (licht < 50 ? 'aan' : 'uit');
 
-  let status = 'ok', melding = null;
+  let status = 'ok', melding = null, label = null;
   if (t.verstopt) {
-    status = 'probleem';
-    melding = { soort: 'probleem', tekst: 'Verstopping: de klep stond 60 s open, maar het vocht steeg niet. De klep is dicht gezet. Check de leiding, de druppelaar en de filter.', knop: 'Opgelost' };
+    status = 'probleem'; label = 'Verstopping';
+    melding = { soort: 'probleem', tekst: 'Verstopping: de klep stond 60 s open, maar het vocht steeg niet. Alleen deze tray heeft het probleem, dus check het slangetje, de druppelaar en de filter. De klep is dicht gezet.', knop: 'Opgelost' };
+  } else if (geenWater) {
+    status = 'probleem'; label = 'Geen water';
+    const n = aantalZonderWater(t.serre, nu);
+    melding = n >= TOEVOER_MIN
+      ? { soort: 'probleem', tekst: `Geen water: in ${s.naam} krijgen ${n} trays tegelijk geen water. Dan ligt het niet aan deze tray maar aan de toevoer. Check de pomp, de hoofdleiding en het reservoir.`, knop: 'Toevoer opgelost' }
+      : { soort: 'probleem', tekst: 'De klep stond 60 s open, maar het vocht steeg niet. De klep is dicht gezet. Gebeurt dit bij meerdere trays tegelijk, dan meldt de app een probleem met de toevoer.', knop: 'Toevoer opgelost' };
   } else if (h >= sp.doel * 0.98 || aiDagen <= 1) {
     status = dagenKlaar >= 1 ? 'oogst2' : 'oogst';
   } else if (leeftijd > 1.5 && h < 0.7 * hV) {
@@ -772,12 +937,12 @@ function sim(t, nu) {
   } else if (leeftijd < 1) {
     status = 'nieuw';
   }
-  if (koud && !melding) melding = { soort: 'aandacht', tekst: `Node ${node} is te koud (14,1 °C). De groei gaat trager; de AI houdt daar rekening mee.` };
+  if (koud && !melding) melding = { soort: 'aandacht', tekst: `Node ${node} is te koud (14,1 °C). De groei gaat trager en de AI houdt daar rekening mee.` };
   const klaar = status === 'oogst' || status === 'oogst2';
   // groei in % = afgelegde groeitijd ten opzichte van de totale groeitijd die de AI verwacht
   const pct = klaar ? 100 : Math.max(0, Math.min(99, Math.round((100 * leeftijd) / (leeftijd + aiDagen || 1))));
   const klaarOp = klaar ? nu : nu + aiDagen * DAG;
-  return { sp, node, koud, leeftijd, h, hV, aiDagen, dagenKlaar, temp, vocht, klep, licht, lamp, status, melding, fCond, pct, klaar, klaarOp };
+  return { sp, node, koud, leeftijd, h, hV, aiDagen, dagenKlaar, temp, vocht, klep, licht, lamp, status, label, geenWater, melding, fCond, pct, klaar, klaarOp };
 }
 function verwachtGewicht(t, x) {   // als je nu oogst
   return Math.round(x.sp.g * Math.min(1.05, Math.max(0.45, x.h / x.sp.doel)) * (0.95 + 0.1 * rng(t.gezaaid + 'g')()));
@@ -842,14 +1007,32 @@ let tab = 'serres';
 const tabHash = (t) => (t === 'serres' ? '#/' : '#/' + t);
 let voorinstelling = null;   // bij 'zaaien voor bestelling': soort en bestelling al ingevuld
 
+function zetRolLabels() {
+  document.querySelectorAll('.rolNaam').forEach((e) => (e.textContent = rol === 'host' ? 'Host' : 'Gast'));
+  document.querySelectorAll('.rolLetter').forEach((e) => (e.textContent = rol === 'host' ? 'H' : 'G'));
+}
 function zetRol(r) {
   rol = r;
   try { if (r) localStorage.setItem(ROL_KEY, r); else localStorage.removeItem(ROL_KEY); } catch (e) { /* geen opslag */ }
   document.body.dataset.rol = r || 'uit';
   $('#login').hidden = !!r;
   ladeVorm = ''; paginaHtml = ''; $('#cijfers').innerHTML = '';
+  zetRolLabels();
   if (!r) { sluitLade(); sluitScan(); verbergPop(); $('#qrPagina').hidden = true; toonLoginInfo(); setTimeout(() => $('#loginCode').focus(), 50); return; }
   renderAlles(); route();
+}
+function tekenLoginPlan() {   // decoratieve plattegrond op het inlogscherm
+  const r = rng('groendecor'); let h = '';
+  for (let rij = 0; rij < 8; rij++) {
+    h += `<div class="lp-rij${rij % 2 === 1 && rij < 7 ? ' pad' : ''}">`;
+    for (let k = 0; k < 3; k++) {
+      h += '<div class="lp-tafel">';
+      for (let i = 0; i < 6; i++) { const x = r(); h += `<i class="${x < 0.06 ? 'l' : x < 0.13 ? 'b' : x < 0.16 ? 'd' : x < 0.19 ? 'a' : ''}"></i>`; }
+      h += '</div>';
+    }
+    h += '</div>';
+  }
+  $('#loginPlan').innerHTML = h;
 }
 function toonLoginInfo() {
   const m = /^#\/t\/(.+)$/.exec(location.hash), e = $('#loginTray');
@@ -879,16 +1062,33 @@ function kiesSerre(id) { if (Store.data.serres[id] && id !== serreId) { serreId 
 function statusVan(id, nu) { const t = Store.data.trays[id]; return t ? sim(t, nu).status : 'leeg'; }
 
 function renderSerreKnop() {
-  const s = Store.data.serres[huidigeSerreId()];
+  const sid = huidigeSerreId(), s = Store.data.serres[sid], nu = vNu();
   $('#serreNaam').textContent = s ? s.naam : 'Geen serre';
-  $('#serreSub').textContent = s ? s.sub || '' : '';
+  $('#serreSub').textContent = s ? `${s.sub ? s.sub + ', ' : ''}${s.rijen} rijen van ${s.nodes * 6} trays` : '';
+  $('#serreAlarm').hidden = !Object.keys(Store.data.serres).some((id) => id !== sid && aantalZonderWater(id, nu) >= TOEVOER_MIN);
 }
+function renderSerreMelding() {
+  const sid = huidigeSerreId(), s = Store.data.serres[sid], el = $('#serreMelding');
+  const n = s ? aantalZonderWater(sid, vNu()) : 0;
+  const html = n >= TOEVOER_MIN ? `<div class="banner" role="alert"><span class="swatch st-probleem">${ICOON.probleem}</span><div class="tx"><b>Geen water in ${esc(s.naam)}</b>${n} trays krijgen tegelijk geen water. Dan ligt het niet aan de trays maar aan de toevoer: check de pomp, de hoofdleiding en het reservoir.</div>${isHost() ? `<button class="kn" data-toevoer="${esc(sid)}">Opgelost</button>` : ''}</div>` : '';
+  if (el.dataset.html !== html) { el.dataset.html = html; el.innerHTML = html; el.hidden = !html; }
+}
+function toevoerOpgelost(sid) {
+  const s = Store.data.serres[sid]; if (!s || !isHost()) return;
+  Store.zet('serres', sid, { ...s, storing: null }); waterCache = {};
+  toast(`Watertoevoer hersteld in ${s.naam}`);
+}
+const LEGENDE = ['ok', 'nieuw', 'oogst', 'oogst2', 'aandacht', 'probleem', 'leeg'];
+function legendeHtml() {
+  return LEGENDE.map((s) => `<span class="leg"><span class="swatch st-${s}"></span>${NAAM[s]}</span>`).join('') + '<span class="leg"><span class="koudje"></span>Node te koud</span>';
+}
+function renderLegenda() { $('#legenda').innerHTML = legendeHtml(); }
 function toonMenu() {
-  const m = $('#serreMenu'), sid = huidigeSerreId();
+  const m = $('#serreMenu'), sid = huidigeSerreId(), nu = vNu();
   m.innerHTML = Object.keys(Store.data.serres).sort(sorteerSerres).map((id) => {
-    const s = Store.data.serres[id];
-    return `<button role="menuitem" data-serre="${esc(id)}" class="${id === sid ? 'actief' : ''}"><span style="flex:1"><span class="m1">${esc(s.naam)} <span style="font-weight:400;color:var(--sub)">· ${esc(s.sub || '')}</span></span><span class="m2">${s.rijen} rijen × ${s.nodes * 6} trays</span></span>${id === sid ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F5C3B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>' : ''}</button>`;
-  }).join('') + (isHost() ? '<hr><button role="menuitem" class="toevoegen" data-serre="+"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Serre toevoegen</button>' : '');
+    const s = Store.data.serres[id], alarm = aantalZonderWater(id, nu) >= TOEVOER_MIN;
+    return `<button role="menuitem" data-serre="${esc(id)}" class="${id === sid ? 'actief' : ''}"><span style="flex:1"><span class="m1">${alarm ? '<span class="alarm" title="Geen water"></span>' : ''}${esc(s.naam)}</span><span class="m2">${esc(s.sub || '')}${s.sub ? ', ' : ''}${s.rijen} rijen van ${s.nodes * 6} trays</span></span>${id === sid ? CHECK_SVG : ''}</button>`;
+  }).join('') + (isHost() ? '<hr><button role="menuitem" class="extra" data-serre="~">Deze serre bewerken</button><button role="menuitem" class="extra" data-serre="+">Serre toevoegen</button>' : '');
   m.hidden = false; $('#serreKnop').setAttribute('aria-expanded', 'true');
 }
 function verbergMenu() { $('#serreMenu').hidden = true; $('#serreKnop').setAttribute('aria-expanded', 'false'); }
@@ -902,102 +1102,116 @@ function serreTellers(sid, nu) {
 function renderCijfers() {
   const nu = vNu(), sid = huidigeSerreId(), tel = serreTellers(sid, nu);
   const items = [
-    { k: 'bezet', w: `${tel.bezet}/${tel.totaal}`, l: 'bezet', c: KLEUR.ok },
-    { k: 'oogst', w: String(tel.oogst.length), l: 'oogstklaar', c: KLEUR.oogst },
+    { k: 'bezet', l: 'Bezet', w: String(tel.bezet), u: `van ${tel.totaal}`, c: KLEUR.ok },
+    { k: 'oogst', l: 'Oogstklaar', w: String(tel.oogst.length), u: tel.oogst.length === 1 ? 'tray' : 'trays', c: KLEUR.oogst },
   ];
   if (isHost()) {
-    const ec = ecMeting(), vr = voorraad(nu), ecOk = ec.waarde >= 0.8 && ec.waarde <= 1.5;
+    const ec = ecMeting(), vr = voorraad(nu), d = Math.floor(vr.dagen);
     const vrKleur = vr.dagen <= 1 ? KLEUR.probleem : vr.dagen <= CONFIG.levertijdDagen && !vr.onderweg ? KLEUR.aandacht : KLEUR.ok;
-    items.push({ k: 'ec', w: komma(ec.waarde, 2), l: 'EC', c: ecOk ? KLEUR.ok : KLEUR.probleem }, { k: 'conc', w: `${Math.floor(vr.dagen)} d`, l: 'concentraat', c: vrKleur });
+    items.push({ k: 'ec', l: 'EC voeding', w: komma(ec.waarde, 2), u: 'mS/cm', c: ec.ok ? KLEUR.ok : KLEUR.probleem },
+      { k: 'conc', l: 'Concentraat', w: String(d), u: d === 1 ? 'dag' : 'dagen', c: vrKleur });
   }
   const nav = $('#cijfers');
   if (nav.children.length !== items.length) {
-    nav.innerHTML = items.map((i) => `<button class="pil-knop" data-pop="${i.k}"><span class="stip"></span><span class="w"></span><span class="l"></span></button>`).join('');
+    nav.innerHTML = items.map((i) => `<button class="stat-knop" data-pop="${i.k}" aria-expanded="false"><span class="sl"><span class="stip"></span><span class="lt"></span></span><span class="sw"><span class="v"></span><small></small></span></button>`).join('');
   }
   items.forEach((i, n) => {
     const b = nav.children[n];
     b.dataset.pop = i.k;
     b.querySelector('.stip').style.background = i.c;
-    b.querySelector('.w').textContent = i.w;
-    b.querySelector('.l').textContent = i.l;
-    b.setAttribute('aria-label', `${i.w} ${i.l}, details tonen`);
+    b.querySelector('.lt').textContent = i.l;
+    b.querySelector('.v').textContent = i.w;
+    b.querySelector('small').textContent = i.u;
+    b.setAttribute('aria-label', `${i.l}: ${i.w} ${i.u}. Details tonen`);
   });
 }
-
 let rasterSleutel = '';
 function renderRaster() {
   if (tab !== 'serres') return;
   const sid = huidigeSerreId(), s = Store.data.serres[sid], el = $('#raster');
-  if (!s) { el.innerHTML = '<p class="klein">Nog geen serre. Maak er een via het menu bovenaan.</p>'; rasterSleutel = ''; return; }
+  if (!s) { el.innerHTML = `<div class="leegstaat">Nog geen serre.${isHost() ? ' Voeg er een toe via de serrekeuze bovenaan.' : ''}</div>`; rasterSleutel = ''; return; }
   const sleutel = `${sid}|${s.rijen}|${s.nodes}|${(s.koud || []).join(',')}`;
   if (sleutel !== rasterSleutel) {
     rasterSleutel = sleutel;
-    const klein = s.nodes * 6 > 18;
-    let h = `<div class="rooster${klein ? ' klein' : ''}"><div class="rijlijn" aria-hidden="true"><div class="rijlabel"></div>`;
-    for (let k = 0; k < s.nodes; k++) h += `<div class="node" style="padding-top:0;padding-bottom:0">${[1, 2, 3, 4, 5, 6].map((i) => `<div class="kolnr">${k * 6 + i}</div>`).join('')}</div>`;
-    h += '</div>';
+    const tafels = (f) => Array.from({ length: s.nodes }, (_, k) => f(k)).join('');
+    let h = `<div class="serre-plan${s.nodes > 3 ? ' klein' : ''}"><div class="vloer">`;
+    h += `<div class="rij koprij" aria-hidden="true"><span class="rijnr"></span>${tafels((k) => `<div class="tafel koptafel">${[1, 2, 3, 4, 5, 6].map((i) => `<span>${k * 6 + i}</span>`).join('')}</div>`)}</div>`;
     for (let r = 1; r <= s.rijen; r++) {
-      if (r % 2 === 1) h += '<div class="paar">';   // rijen per twee, met een pad ertussen
-      h += `<div class="rijlijn"><div class="rijlabel">R${r}</div>`;
-      for (let k = 0; k < s.nodes; k++) {
+      if (r % 2 === 1) h += '<div class="blok">';   // twee rijen rug aan rug, dan een pad
+      h += `<div class="rij"><span class="rijnr">R${r}</span>`;
+      h += tafels((k) => {
         const nr = (r - 1) * s.nodes + k + 1, koud = (s.koud || []).includes(nr);
-        h += `<div class="node${koud ? ' koud' : ''}">`;
-        for (let i = 1; i <= 6; i++) h += `<button class="tegel" data-id="${trayId(sid, r, k * 6 + i)}" data-r="${r}" data-t="${k * 6 + i}"></button>`;
-        if (koud) h += `<span class="koudlabel">node ${nr} · 14,1 °C</span>`;
-        h += '</div>';
-      }
+        let t = `<div class="tafel${koud ? ' koud' : ''}">` + (koud ? `<span class="tafel-label">Node ${nr}, 14,1 °C</span>` : '');
+        for (let i = 1; i <= 6; i++) t += `<button class="tray" data-id="${trayId(sid, r, k * 6 + i)}" data-r="${r}" data-t="${k * 6 + i}"></button>`;
+        return t + '</div>';
+      });
       h += '</div>';
-      if (r % 2 === 0 || r === s.rijen) h += '</div>';
+      if (r % 2 === 0 || r === s.rijen) h += '</div>' + (r < s.rijen ? '<div class="pad" aria-hidden="true"></div>' : '');
     }
-    el.innerHTML = h + '</div>';
+    el.innerHTML = h + '</div><div class="ingang" aria-hidden="true"><span>Ingang</span></div></div>';
   }
   const nu = vNu();
-  el.querySelectorAll('.tegel').forEach((b) => {
-    const st = statusVan(b.dataset.id, nu);
-    if (b.dataset.st !== st) {
-      b.dataset.st = st; b.className = 'tegel ' + st; b.innerHTML = ICOON[st] || '';
-      b.setAttribute('aria-label', `Rij ${b.dataset.r}, tray ${b.dataset.t}: ${NAAM[st].toLowerCase()}`);
+  el.querySelectorAll('.tray').forEach((b) => {
+    const t = Store.data.trays[b.dataset.id], x = t ? sim(t, nu) : null, st = x ? x.status : 'leeg', lbl = x?.label || NAAM[st];
+    if (b.dataset.st !== st + lbl) {
+      b.dataset.st = st + lbl; b.className = 'tray st-' + st; b.innerHTML = ICOON[st] || '';
+      b.setAttribute('aria-label', `Rij ${b.dataset.r}, tray ${b.dataset.t}: ${lbl.toLowerCase()}`);
     }
+    b.classList.toggle('gekozen', b.dataset.id === ladeId);
   });
 }
-
+function trayTipHtml(id) {
+  const p = parseId(id), t = Store.data.trays[id];
+  if (!t) return `<b>Rij ${p.r}, tray ${p.t}</b><br>Leeg${isHost() ? '. Klik om te zaaien.' : ''}`;
+  const x = sim(t, vNu()), d = Math.floor(x.dagenKlaar), a = Math.max(1, Math.round(x.aiDagen));
+  const wanneer = x.status === 'oogst2' ? `al ${meer(d, 'dag', 'dagen')} oogstklaar` : x.klaar ? 'oogstklaar' : `oogst over ± ${meer(a, 'dag', 'dagen')}`;
+  return `<b>Rij ${p.r}, tray ${p.t}</b><br>${esc(x.sp.naam)}, ${(x.label || NAAM[x.status]).toLowerCase()}<br>Groei ${x.pct} %, ${wanneer}`;
+}
 /* ---- popovers ---- */
-let popOpen = null;
+let popOpen = null, popKnop = null;
 function toonPop(knop, soort) {
+  verbergPop();
   const nu = vNu(), sid = huidigeSerreId(), tel = serreTellers(sid, nu), p = $('#pop');
   let h = '';
   if (soort === 'bezet') {
-    h = `<h3>Bezetting</h3><div class="r"><span>Bezet</span><b>${tel.bezet} trays</b></div><div class="r"><span>Leeg</span><b>${tel.totaal - tel.bezet} trays</b></div>` + (isHost() ? '<p class="klein" style="margin:8px 0 0">Scan een lege tray (of tik erop) om een nieuwe teelt te starten.</p>' : '');
+    h = `<h3>Bezetting</h3><div class="r"><span>Bezet</span><b>${meer(tel.bezet, 'tray', 'trays')}</b></div><div class="r"><span>Leeg</span><b>${meer(tel.totaal - tel.bezet, 'tray', 'trays')}</b></div><p class="klein" style="margin:8px 0 0">De lege plaatsen zijn nu aangeduid op de plattegrond.${isHost() ? ' Klik erop of scan de tray om te zaaien.' : ''}</p>`;
   } else if (soort === 'oogst') {
-    h = `<h3>Oogstklaar volgens de AI</h3>` + (tel.oogst.length ? tel.oogst.sort().map((id) => { const p2 = parseId(id); const x = sim(Store.data.trays[id], nu), d = Math.floor(x.dagenKlaar); return `<div class="r"><button class="traylink" data-open="${id}">Rij ${p2.r} · Tray ${p2.t}</button><span class="klein">${esc(x.sp.naam)} · ${d >= 1 ? `al ${meer(d, 'dag', 'dagen')} klaar` : 'net klaar'}</span></div>`; }).join('') : '<p class="klein" style="margin:0">Nu geen trays oogstklaar.</p>');
+    h = `<h3>Oogstklaar volgens de AI</h3>` + (tel.oogst.length ? tel.oogst.sort().map((id) => { const p2 = parseId(id); const x = sim(Store.data.trays[id], nu), d = Math.floor(x.dagenKlaar); return `<div class="r"><button class="traylink" data-open="${id}">Rij ${p2.r}, tray ${p2.t}</button><span class="klein">${esc(x.sp.naam)}, ${d >= 1 ? `al ${meer(d, 'dag', 'dagen')} klaar` : 'net klaar'}</span></div>`; }).join('') : '<p class="klein" style="margin:0">Nu zijn er geen trays oogstklaar.</p>');
   } else if (soort === 'ec') {
-    const ec = ecMeting(), ok = ec.waarde >= 0.8 && ec.waarde <= 1.5;
-    h = `<h3>EC in de tank</h3><div class="r"><span>Gemeten</span><b class="mono">${komma(ec.waarde, 2)} mS/cm</b></div><div class="r"><span>Doel</span><span>0,8 – 1,5 mS/cm</span></div><div class="r"><span>Laatste meting</span><span>${ec.minuten} min geleden (om de 5 min)</span></div><div class="r"><span>Doseerder</span><span>1:100 · ${ok ? 'werkt' : 'controleren'}</span></div><p class="klein" style="margin:8px 0 0">${ok ? 'De voeding is in orde. De doseerder mengt het concentraat in vaste verhouding; de sensor controleert.' : 'EC te laag: het concentraat is op of de doseerder hapert. Alle trays groeien dan trager.'}</p>`;
+    const ec = ecMeting();
+    h = `<h3>EC van de voeding</h3><div class="r"><span>Gemeten</span><b>${komma(ec.waarde, 2)} mS/cm</b></div><div class="r"><span>Doel</span><span>${komma(ecDoel(), 1)} mS/cm</span></div><div class="r"><span>Meting</span><span>Continu, na de doseerpomp</span></div><div class="r"><span>Doseerpomp</span><span>${ec.ok ? 'Regelt bij op de EC' : 'Haalt het doel niet'}</span></div><p class="klein" style="margin:8px 0 0">${ec.ok ? 'Eén leiding en één klep per tray: elke tray krijgt altijd water met een beetje voeding. De EC-sensor bepaalt hoeveel concentraat de doseerpomp bijmengt.' : 'De EC is te laag: het concentraat is op of de doseerpomp hapert. Alle trays krijgen dan alleen water en groeien trager.'}</p>` + (isHost() ? '<p class="klein" style="margin:6px 0 0">Het doel pas je aan bij Instellingen.</p>' : '');
   } else if (soort === 'conc') {
     const vr = voorraad(nu);
-    h = `<h3>Concentraat</h3><div class="r"><span>Voorraad</span><b class="mono">${komma(vr.liters)} L</b></div><div class="r"><span>Verbruik</span><span>± ${komma(vr.verbruik)} L per dag</span></div><div class="r"><span>Op over</span><b>± ${meer(Math.floor(vr.dagen), 'dag', 'dagen')}</b></div><div class="r"><span>Levertijd</span><span>${CONFIG.levertijdDagen} dagen</span></div>`;
-    if (vr.onderweg) h += `<p class="klein" style="margin:8px 0 0">Bestelling onderweg: levering over ± ${meer(Math.ceil(vr.onderweg), 'dag', 'dagen')}.</p>`;
-    else h += `<p class="klein" style="margin:8px 0 0">${vr.dagen <= CONFIG.levertijdDagen ? 'Bestel vandaag om geen tekort te krijgen.' : 'Voorraad is voldoende.'}</p><button class="knop groen" data-bestel="1">20 L bestellen</button>`;
+    h = `<h3>Concentraat</h3><div class="r"><span>Voorraad</span><b>${komma(vr.liters)} L</b></div><div class="r"><span>Verbruik</span><span>± ${komma(vr.verbruik)} L per dag</span></div><div class="r"><span>Op over</span><b>± ${meer(Math.floor(vr.dagen), 'dag', 'dagen')}</b></div><div class="r"><span>Levertijd</span><span>${CONFIG.levertijdDagen} dagen</span></div><p class="klein" style="margin:8px 0 0">Berekend uit het verbruik van de doseerpomp. Een niveausensor is niet nodig: het water komt onder druk uit de leiding.</p>`;
+    if (vr.onderweg) h += `<p class="klein" style="margin:6px 0 0">Er is een bestelling onderweg, levering over ± ${meer(Math.ceil(vr.onderweg), 'dag', 'dagen')}.</p>`;
+    else h += `<p class="klein" style="margin:6px 0 0">${vr.dagen <= CONFIG.levertijdDagen ? 'Bestel vandaag om geen tekort te krijgen.' : 'De voorraad is voldoende.'}</p><button class="knop groen" data-bestel="1">20 L bestellen</button>`;
   } else if (soort === 'legende') {
-    h = '<h3>Legende</h3>' + ['ok', 'oogst', 'oogst2', 'aandacht', 'probleem', 'nieuw', 'leeg'].map((s) => `<div class="leg"><span class="tegel ${s}" style="display:inline-flex"></span>${NAAM[s]}</div>`).join('') + '<div class="leg"><span style="width:20px;height:20px;border-radius:5px;box-shadow:inset 0 0 0 1.5px #E7A93D;background:#FCF1DC"></span>Node te koud</div>';
+    h = '<h3>Legende</h3>' + legendeHtml();
   } else if (soort === 'account') {
-    h = `<h3>Ingelogd als ${isHost() ? 'host' : 'gast'}</h3><p class="klein" style="margin:0">${isHost() ? 'Je ziet alles: sensoren, bediening, taken, bestellingen en financiën.' : 'Je ziet de serres en de oogstplanning. Log in als host voor sensoren en bediening.'}</p><button class="knop wit" data-uitlog="1">Uitloggen</button>`;
+    h = `<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span class="avatar">${isHost() ? 'H' : 'G'}</span><div><b>${isHost() ? 'Host' : 'Gast'}</b><div class="klein">${isHost() ? 'Sensoren, bediening, taken, bestellingen en financiën' : 'Serres en oogstplanning'}</div></div></div><div class="r"><span>Opslag</span><span>${Store.mode === 'gedeeld' ? 'Gedeeld, live' : 'Lokaal, alleen dit toestel'}</span></div><div class="r"><span>Simulatie</span><span>${simDatum()}</span></div><button class="knop wit" data-uitlog="1">Uitloggen</button>`;
   }
-  p.innerHTML = h; p.hidden = false; popOpen = soort;
+  p.innerHTML = h; p.hidden = false; popOpen = soort; popKnop = knop;
+  knop.setAttribute('aria-expanded', 'true');
+  $('#raster').dataset.markeer = soort === 'oogst' ? 'oogst' : soort === 'bezet' ? 'leeg' : '';
   const r = knop.getBoundingClientRect();
-  p.style.top = (r.bottom + 8) + 'px';
+  let top = r.bottom + 8;
+  if (top + p.offsetHeight > window.innerHeight - 8 && r.top - 8 - p.offsetHeight > 8) top = r.top - 8 - p.offsetHeight;
+  p.style.top = top + 'px';
   p.style.left = Math.max(12, Math.min(r.left, window.innerWidth - p.offsetWidth - 12)) + 'px';
 }
-function verbergPop() { $('#pop').hidden = true; popOpen = null; }
-
+function verbergPop() {
+  $('#pop').hidden = true; popOpen = null;
+  if (popKnop) popKnop.setAttribute('aria-expanded', 'false');
+  popKnop = null; $('#raster').dataset.markeer = '';
+}
 /* =====================================================================
    LADE: tray-detail of nieuwe teelt
    ===================================================================== */
 let ladeId = null, ladeVorm = '';
 const PIJL_TERUG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 
-function openLade(id) { const nieuw = id !== ladeId; ladeId = id; if (nieuw) ladeVorm = ''; $('#lade').hidden = false; $('#achtergrond').hidden = false; renderLade(nieuw); }
-function sluitLade() { ladeId = null; voorinstelling = null; $('#lade').hidden = true; $('#achtergrond').hidden = true; }
+function openLade(id) { const nieuw = id !== ladeId; ladeId = id; if (nieuw) ladeVorm = ''; verbergTip(); $('#lade').hidden = false; $('#achtergrond').hidden = false; renderLade(nieuw); renderRaster(); }
+function sluitLade() { ladeId = null; voorinstelling = null; $('#lade').hidden = true; $('#achtergrond').hidden = true; renderRaster(); }
 
 function renderLade(volledig) {
   if (!ladeId) return;
@@ -1013,17 +1227,17 @@ function renderLade(volledig) {
 }
 
 function kopHtml(p, s, onder, tegel) {
-  return `<div class="kop"><button class="rond" data-actie="sluit" aria-label="Sluiten">${PIJL_TERUG}</button><div style="flex:1;min-width:0"><div class="t1">Rij ${p.r} · Tray ${p.t}</div><div class="t2">${onder}</div></div>${tegel}</div>`;
+  return `<div class="kop"><button class="rond" data-actie="sluit" aria-label="Sluiten">${PIJL_TERUG}</button><div style="flex:1;min-width:0"><div class="t1">Rij ${p.r}, tray ${p.t}</div><div class="t2">${onder}</div></div>${tegel}</div>`;
 }
-const GROEI_HTML = `<div class="groei"><div class="rijtje"><span class="klein">Groei volgens de AI</span><b id="v-pct" class="mono"></b></div><div class="balk"><div id="v-balk"></div></div><div id="v-ai" class="klein" style="margin-top:8px;line-height:1.45"></div></div>`;
+const GROEI_HTML = `<div class="groei"><div class="rijtje"><span class="klein">Groei volgens de AI</span><b id="v-pct"></b></div><div class="balk"><div id="v-balk"></div></div><div id="v-ai" class="klein" style="margin-top:8px;line-height:1.45"></div></div>`;
 function bestellingInfo(t) {
   const b = t.bestelling && Store.data.bestellingen[t.bestelling];
-  return b ? `<div class="melding klant">Voor <b>${esc(b.klant)}</b> · levering ${fmtDag(b.lever)}</div>` : '';
+  return b ? `<div class="melding klant">Voor <b>${esc(b.klant)}</b>, levering ${fmtDag(b.lever)}</div>` : '';
 }
 
 function trayHtml(p, s, t) {
   const sp = SOORTEN[t.soort] || SOORTEN.radijs, hand = t.klep || t.lamp;
-  return kopHtml(p, s, `${esc(s.naam)} · ${esc(sp.naam)} · <span id="v-dag"></span>`, '<span id="v-tegel" class="tegel mini"></span>') + `
+  return kopHtml(p, s, `${esc(s.naam)}, ${esc(sp.naam.toLowerCase())}, <span id="v-dag"></span>`, '<span id="v-tegel" class="swatch"></span>') + `
   <div>
     <span id="v-pil" class="pil"></span>
     <div class="groot"><span id="v-dagen" class="mono"></span><span id="v-dagenlbl" class="lbl"></span></div>
@@ -1038,13 +1252,13 @@ function trayHtml(p, s, t) {
     <div class="meting"><div class="n">Hoogte</div><div class="w" id="v-hoogte"></div></div>
   </div>
   <div>
-    <div class="rijtje"><span class="klein">Hoogte · gemeten en verwacht</span><span class="klein">oogst rond ${komma(sp.doel, 0)} cm</span></div>
+    <div class="rijtje"><span class="klein">Hoogte, gemeten en verwacht</span><span class="klein">oogst rond ${komma(sp.doel, 0)} cm</span></div>
     <div class="kaart" style="padding:10px 12px"><svg id="v-curve" viewBox="0 0 300 90" width="100%" height="90" role="img" aria-label="Groeicurve"></svg></div>
   </div>
   <div>
     <div class="rijtje"><span class="klein">Bediening</span>${hand
       ? '<span class="modus" style="color:#3F4842"><span class="stip" style="background:#3F4842"></span>Handbediening</span>'
-      : '<span class="modus" style="color:var(--groen)"><span class="stip" style="background:var(--ok)"></span>Automatisch</span>'}</div>
+      : '<span class="modus" style="color:var(--merk)"><span class="stip" style="background:var(--ok)"></span>Automatisch</span>'}</div>
     <div class="twee">
       <button class="schakel${t.klep ? ' hand' : ''}" data-actie="klep"><span>Klep</span><b id="v-klep"></b></button>
       <button class="schakel${t.lamp ? ' hand' : ''}" data-actie="lamp"><span>Lamp</span><b id="v-lamp"></b></button>
@@ -1061,11 +1275,12 @@ function trayHtml(p, s, t) {
       <div class="twee"><button type="button" class="knop wit" data-actie="oogst-terug">Annuleren</button><button class="knop blauw">Bevestigen</button></div>
     </form>
     <div class="klein c">De AI leert van deze teelt. Daarna is de tray weer leeg.</div>
-  </div>`;
+  </div>
+  <button class="tekstknop gevaar" data-actie="stop" id="v-stop">Teelt stoppen zonder oogst</button>`;
 }
 function trayGastHtml(p, s, t) {
   const sp = SOORTEN[t.soort] || SOORTEN.radijs;
-  return kopHtml(p, s, `${esc(s.naam)} · ${esc(sp.naam)} · <span id="v-dag"></span>`, '<span id="v-tegel" class="tegel mini"></span>') + `
+  return kopHtml(p, s, `${esc(s.naam)}, ${esc(sp.naam.toLowerCase())}, <span id="v-dag"></span>`, '<span id="v-tegel" class="swatch"></span>') + `
   <div>
     <span id="v-pil" class="pil"></span>
     <div class="groot"><span id="v-dagen" class="mono"></span><span id="v-dagenlbl" class="lbl"></span></div>
@@ -1084,14 +1299,14 @@ function updateLade(t) {
   const x = sim(t, vNu());
   const zet = (id, v) => { const e = document.getElementById(id); if (e && e.textContent !== v) e.textContent = v; };
   zet('v-dag', 'dag ' + (Math.floor(x.leeftijd) + 1));
-  const tegel = $('#v-tegel'); if (tegel) { tegel.className = 'tegel mini ' + x.status; if (tegel.dataset.st !== x.status) { tegel.dataset.st = x.status; tegel.innerHTML = ICOON[x.status] || ''; } }
-  const pil = $('#v-pil'); if (pil) { pil.className = 'pil ' + x.status; pil.textContent = NAAM[x.status]; }
+  const tegel = $('#v-tegel'); if (tegel) { tegel.className = 'swatch st-' + x.status; if (tegel.dataset.st !== x.status) { tegel.dataset.st = x.status; tegel.innerHTML = ICOON[x.status] || ''; } }
+  const pil = $('#v-pil'); if (pil) { pil.className = 'pil ' + x.status; pil.textContent = x.label || NAAM[x.status]; }
   if (x.status === 'oogst2') { const d = Math.floor(x.dagenKlaar); zet('v-dagen', String(d)); zet('v-dagenlbl', d === 1 ? 'dag al oogstklaar' : 'dagen al oogstklaar'); }
   else if (x.klaar || x.aiDagen <= 1) { zet('v-dagen', '< 1'); zet('v-dagenlbl', 'dag tot oogst'); }
   else { const d = Math.round(x.aiDagen); zet('v-dagen', String(d)); zet('v-dagenlbl', d === 1 ? 'dag tot oogst' : 'dagen tot oogst'); }
   zet('v-pct', x.pct + ' %');
   const balk = $('#v-balk'); if (balk) { balk.style.width = x.pct + '%'; balk.className = x.status; }
-  zet('v-ai', x.status === 'oogst2' ? 'Oogstklaar. Oogst zo snel mogelijk, de kwaliteit gaat achteruit.'
+  zet('v-ai', x.status === 'oogst2' ? 'Oogstklaar. Oogst zo snel mogelijk, want de kwaliteit gaat achteruit.'
     : x.klaar ? 'Oogstklaar volgens de AI.'
     : `Oogst verwacht ${fmtDag(x.klaarOp)}. De AI schat dit uit hoogte, temperatuur, licht, vocht en EC.`);
   zet('v-oogstdatum', x.klaar ? 'nu' : fmtDag(x.klaarOp));
@@ -1114,7 +1329,7 @@ function updateLade(t) {
     for (let i = 0; i <= 40; i++) { const d = (maxD * i) / 40; verwacht += `${X(d).toFixed(1)},${Y(hoogte(x.sp, d * x.fCond)).toFixed(1)} `; }
     const nuD = Math.min(x.leeftijd, maxD), ratio = x.leeftijd > 0 ? x.h / hoogte(x.sp, x.leeftijd * x.fCond) : 1;
     for (let i = 0; i <= 30; i++) { const d = (nuD * i) / 30; const hv = hoogte(x.sp, d * x.fCond); const hm = hv * (1 - (1 - ratio) * (i / 30)); gemeten += `${X(d).toFixed(1)},${Y(Math.min(hm, x.h)).toFixed(1)} `; }
-    svg.innerHTML = `<line x1="0" x2="300" y1="${Y(x.sp.doel).toFixed(1)}" y2="${Y(x.sp.doel).toFixed(1)}" stroke="#B9C0BB" stroke-dasharray="2 4"/><polyline points="${verwacht}" fill="none" stroke="#9AA39C" stroke-width="2" stroke-dasharray="6 5"/><polyline points="${gemeten}" fill="none" stroke="#1F5C3B" stroke-width="3" stroke-linecap="round"/><circle cx="${X(nuD).toFixed(1)}" cy="${Y(x.h).toFixed(1)}" r="4.5" fill="#1F5C3B"/>`;
+    svg.innerHTML = `<line x1="0" x2="300" y1="${Y(x.sp.doel).toFixed(1)}" y2="${Y(x.sp.doel).toFixed(1)}" stroke="#B3BEB6" stroke-dasharray="2 4"/><polyline points="${verwacht}" fill="none" stroke="#9AA69E" stroke-width="2" stroke-dasharray="6 5"/><polyline points="${gemeten}" fill="none" stroke="#1E5A3A" stroke-width="3" stroke-linecap="round"/><circle cx="${X(nuD).toFixed(1)}" cy="${Y(x.h).toFixed(1)}" r="4.5" fill="#1E5A3A"/>`;
   }
 }
 
@@ -1123,25 +1338,25 @@ function leegHtml(p, s) {
   const open = Object.entries(Store.data.bestellingen).filter(([id, b]) => !b.geleverd && bestStatus(id, b, nu, vrij).tekort > 0).sort((a, b) => a[1].lever - b[1].lever);
   const kies = vi.soort || (open.find(([id]) => id === vi.bestelling)?.[1].soort) || 'radijs';
   const opties = Object.entries(SOORTEN).map(([k, sp]) => `<label class="optie"><input type="radio" name="soort" value="${k}"${k === kies ? ' checked' : ''}><span style="flex:1"><span class="a">${sp.naam}</span><span class="b">${sp.info}</span></span></label>`).join('');
-  const best = open.length ? `<div><label class="klein" for="v-best" style="display:block;margin-bottom:8px">Voor bestelling</label><select id="v-best" class="keuze"><option value="">Geen · voor de voorraad</option>${open.map(([id, b]) => `<option value="${id}"${id === vi.bestelling ? ' selected' : ''}>${esc(b.klant)} · ${b.aantal} × ${esc(SOORTEN[b.soort]?.naam)} · ${fmtDag(b.lever)}</option>`).join('')}</select></div>` : '';
-  return kopHtml(p, s, `${esc(s.naam)} · <span class="mono">${p.id}</span>`, '<span class="tegel mini leeg"></span>') + `
+  const best = open.length ? `<div><label class="klein" for="v-best" style="display:block;margin-bottom:8px">Voor bestelling</label><select id="v-best" class="keuze"><option value="">Geen, voor de voorraad</option>${open.map(([id, b]) => `<option value="${id}"${id === vi.bestelling ? ' selected' : ''}>${esc(b.klant)}, ${b.aantal} × ${esc(SOORTEN[b.soort]?.naam.toLowerCase())}, ${fmtDag(b.lever)}</option>`).join('')}</select></div>` : '';
+  return kopHtml(p, s, `${esc(s.naam)}, ${p.id}`, '<span class="swatch st-leeg"></span>') + `
   <div><h2 class="titel">Nieuwe teelt</h2><div class="klein" style="font-size:15px;margin-top:4px">Deze tray is leeg. Kies wat je zaait.</div></div>
   ${best}
   <fieldset class="lijst"><legend>Soort</legend><div class="kaart">${opties}</div></fieldset>
-  <div><div class="klein" style="margin-bottom:8px">Zaaidatum</div><div class="kaart veld"><span>Vandaag</span><span class="mono" style="color:var(--sub2)">${fmtDag(nu)}</span></div></div>
-  <div class="info"><span class="stip" style="background:var(--oogst)"></span><span id="v-verwacht"></span></div>
+  <div><div class="klein" style="margin-bottom:8px">Zaaidatum</div><div class="kaart veld"><span>Vandaag</span><span style="color:var(--inkt2)">${fmtDag(nu)}</span></div></div>
+  <div class="info"><span class="stip" style="background:#5D86DD"></span><span id="v-verwacht"></span></div>
   <div class="vul"></div>
   <button class="knop groen" data-actie="start">Teelt starten</button>`;
 }
 function leegGastHtml(p, s) {
-  return kopHtml(p, s, `${esc(s.naam)} · <span class="mono">${p.id}</span>`, '<span class="tegel mini leeg"></span>') + `
+  return kopHtml(p, s, `${esc(s.naam)}, ${p.id}`, '<span class="swatch st-leeg"></span>') + `
   <div><h2 class="titel">Leeg</h2><div class="klein" style="font-size:15px;margin-top:4px">Op deze tray groeit nu niets.</div></div>
   <div class="vul"></div>
   <p class="klein c" style="margin:0">Een teelt starten kan als host.</p>`;
 }
 function updateVerwacht() {
   const k = document.querySelector('input[name="soort"]:checked')?.value || 'radijs', e = $('#v-verwacht');
-  if (e) e.textContent = `Oogst verwacht rond ${fmtDag(vNu() + SOORTEN[k].dagen * DAG)} · de AI stelt bij`;
+  if (e) e.textContent = `Oogst verwacht rond ${fmtDag(vNu() + SOORTEN[k].dagen * DAG)}. De AI stelt bij tijdens de groei.`;
 }
 
 function ladeActie(actie) {
@@ -1154,7 +1369,7 @@ function ladeActie(actie) {
     Store.zet('trays', ladeId, { serre: p.sid, rij: p.r, tray: p.t, soort, groei: +(0.92 + Math.random() * 0.16).toFixed(3), gezaaid: Math.round(vNu()), traag: false, verstopt: false, klep: null, lamp: null, bestelling: best });
     const b = best && Store.data.bestellingen[best];
     voorinstelling = null;
-    toast(`Teelt gestart: ${SOORTEN[soort].naam} in rij ${p.r}, tray ${p.t}` + (b ? ` voor ${b.klant}` : ''));
+    toast(`Teelt gestart: ${SOORTEN[soort].naam.toLowerCase()} in rij ${p.r}, tray ${p.t}` + (b ? ` voor ${b.klant}` : ''));
     return;
   }
   if (!t) return;
@@ -1162,7 +1377,19 @@ function ladeActie(actie) {
   if (actie === 'klep') { const n = x.klep === 'open' ? 'dicht' : 'open'; Store.zet('trays', ladeId, { ...t, klep: n }); toast(`Klep ${n} (handbediening)`); }
   if (actie === 'lamp') { const n = x.lamp === 'aan' ? 'uit' : 'aan'; Store.zet('trays', ladeId, { ...t, lamp: n }); toast(`Lamp ${n} (handbediening)`); }
   if (actie === 'auto') { Store.zet('trays', ladeId, { ...t, klep: null, lamp: null }); toast('Terug naar automatisch'); }
-  if (actie === 'opgelost') { Store.zet('trays', ladeId, { ...t, verstopt: false }); toast('Verstopping opgelost, de klep werkt weer automatisch'); }
+  if (actie === 'opgelost') {
+    if (x.geenWater) toevoerOpgelost(t.serre);
+    else { Store.zet('trays', ladeId, { ...t, verstopt: false }); toast('Verstopping opgelost. De klep werkt weer automatisch.'); }
+  }
+  if (actie === 'stop') {
+    const k = $('#v-stop');
+    if (k.dataset.zeker !== '1') {
+      k.dataset.zeker = '1'; k.textContent = 'Zeker? Klik nog eens om de teelt te stoppen';
+      setTimeout(() => { if (k.isConnected) { k.dataset.zeker = ''; k.textContent = 'Teelt stoppen zonder oogst'; } }, 4000);
+      return;
+    }
+    Store.wis('trays', ladeId); toast(`Teelt gestopt. Rij ${p.r}, tray ${p.t} is weer leeg.`);
+  }
   if (actie === 'oogst') {
     const g = verwachtGewicht(t, x);
     $('#v-oogstknop').hidden = true; $('#v-oogstform').hidden = false;
@@ -1181,7 +1408,7 @@ function bevestigOogst() {
     tray: ladeId, serre: t.serre, soort: t.soort, gewicht, verwacht: x.sp.g, dagen: +x.leeftijd.toFixed(2), op: Math.round(nu), bestelling: t.bestelling || null,
   });
   Store.wis('trays', ladeId);
-  toast(`Oogst geregistreerd: ${gewicht} g na ${Math.floor(x.leeftijd) + 1} dagen · de AI leert bij`);
+  toast(`Oogst geregistreerd: ${gewicht} g na ${Math.floor(x.leeftijd) + 1} dagen. De AI leert bij.`);
 }
 
 /* =====================================================================
@@ -1192,34 +1419,39 @@ function maakTaken(nu) {
   for (const [id, t] of Object.entries(Store.data.trays)) {
     const s = serres[t.serre]; if (!s) continue;
     const x = sim(t, nu);
-    if (x.status === 'probleem') T.push({ prio: 1, st: 'probleem', titel: `Verstopping · ${s.naam} · rij ${t.rij}, tray ${t.tray}`, sub: 'De klep staat dicht. Check de leiding, de druppelaar en de filter.', knop: ['Openen', 'open:' + id] });
+    if (t.verstopt) T.push({ prio: 1, st: 'probleem', titel: `Verstopping in ${s.naam}, rij ${t.rij}, tray ${t.tray}`, sub: 'Alleen deze tray krijgt geen water. Check het slangetje, de druppelaar en de filter.', knop: ['Openen', 'open:' + id] });
+    else if (x.geenWater) { if (aantalZonderWater(t.serre, nu) < TOEVOER_MIN) T.push({ prio: 1, st: 'probleem', titel: `Geen water in ${s.naam}, rij ${t.rij}, tray ${t.tray}`, sub: 'De klep ging open, maar het vocht steeg niet.', knop: ['Openen', 'open:' + id] }); }
     else if (['oogst2', 'oogst', 'aandacht'].includes(x.status)) (((groep[x.status] ||= {})[t.serre]) ||= []).push(id);
   }
   const groepTaak = (st, prio, titel, sub) => Object.keys(groep[st] || {}).sort(sorteerSerres).forEach((sid) => {
     const ids = groep[st][sid].sort();
-    T.push({ prio, st, titel: `${titel(ids.length)} · ${serres[sid].naam}`, sub, chips: ids });
+    T.push({ prio, st, titel: `${titel(ids.length)} in ${serres[sid].naam}`, sub, chips: ids });
   });
   groepTaak('oogst2', 2, (n) => `Oogst ${meer(n, 'tray', 'trays')} die al ≥ 1 dag klaar ${n === 1 ? 'is' : 'zijn'}`, 'Hoe langer ze blijven staan, hoe meer kwaliteit ze verliezen.');
   groepTaak('oogst', 6, (n) => `Oogst ${meer(n, 'tray', 'trays')}`, 'Net oogstklaar volgens de AI.');
   groepTaak('aandacht', 7, (n) => `Check ${meer(n, 'tray', 'trays')} met achterstand`, 'De groei loopt achter op wat de AI verwacht.');
 
+  for (const sid of Object.keys(serres).sort(sorteerSerres)) {
+    const n = aantalZonderWater(sid, nu);
+    if (n >= TOEVOER_MIN) T.push({ prio: 0, st: 'probleem', titel: `Geen water in ${serres[sid].naam}`, sub: `${n} trays krijgen tegelijk geen water. Dat ligt aan de toevoer: check de pomp, de hoofdleiding en het reservoir.`, knop: ['Opgelost', 'toevoer:' + sid] });
+  }
   const ec = ecMeting(), vr = voorraad(nu);
-  if (ec.waarde < 0.8 && !afgevinkt('ec', nu)) T.push({ prio: 3, st: 'probleem', titel: 'EC te laag in de tank', sub: `${komma(ec.waarde, 2)} mS/cm. Check het concentraat en de doseerder.`, knop: ['Afvinken', 'klaar:ec'] });
+  if (ec.waarde < ecDoel() - 0.2 && !afgevinkt('ec', nu)) T.push({ prio: 3, st: 'probleem', titel: 'EC onder het doel', sub: `${komma(ec.waarde, 2)} mS/cm, doel ${komma(ecDoel(), 1)}. De doseerpomp haalt het doel niet: check het concentraat en de pomp.`, knop: ['Afvinken', 'klaar:ec'] });
   if (!vr.onderweg && vr.dagen <= CONFIG.levertijdDagen) T.push({ prio: vr.dagen <= 1 ? 3 : 5, st: vr.dagen <= 1 ? 'probleem' : 'aandacht', titel: 'Concentraat bestellen', sub: `Nog ± ${meer(Math.floor(vr.dagen), 'dag', 'dagen')} voorraad, de levertijd is ${CONFIG.levertijdDagen} dagen.`, knop: ['Bestellen', 'bestel-conc'] });
   for (const [sid, s] of Object.entries(serres)) (s.koud || []).forEach((n) => {
     const key = `koud-${sid}-${n}`;
-    if (!afgevinkt(key, nu)) T.push({ prio: 8, st: 'aandacht', titel: `Node ${n} te koud · ${s.naam}`, sub: '14,1 °C. Check de verwarming of tocht. De AI rekent met tragere groei.', knop: ['Afvinken', 'klaar:' + key] });
+    if (!afgevinkt(key, nu)) T.push({ prio: 8, st: 'aandacht', titel: `Node ${n} in ${s.naam} is te koud`, sub: '14,1 °C. Check de verwarming of tocht. De AI rekent met tragere groei.', knop: ['Afvinken', 'klaar:' + key] });
   });
 
   const vrij = vrijePlekken();
   for (const [id, b] of Object.entries(Store.data.bestellingen)) {
     if (b.geleverd) continue;
     const s = bestStatus(id, b, nu, vrij), sp = s.sp, dLever = s.leverDag - vandaag;
-    if (dLever <= 1) T.push({ prio: 3, st: dLever < 0 ? 'probleem' : 'oogst', titel: `Lever ${b.aantal} × ${sp.naam} aan ${b.klant}`, sub: `${dLever < 0 ? 'Leverdatum is voorbij' : dLever === 0 ? 'Vandaag' : 'Morgen'} · ${s.tekst}`, knop: ['Geleverd', 'geleverd:' + id] });
+    if (dLever <= 1) T.push({ prio: 3, st: dLever < 0 ? 'probleem' : 'oogst', titel: `Lever ${b.aantal} × ${sp.naam} aan ${b.klant}`, sub: `${dLever < 0 ? 'De leverdatum is voorbij' : dLever === 0 ? 'Vandaag' : 'Morgen'}. ${s.tekst}.`, knop: ['Geleverd', 'geleverd:' + id] });
     if (s.tekort > 0 && s.code !== 'telaat') {
       const dZaai = s.laatsteZaai - vandaag;
       const titel = `Zaai ${meer(s.tekort, 'tray', 'trays')} ${sp.naam.toLowerCase()} voor ${b.klant}`;
-      const sub = `${dZaai <= 0 ? 'Uiterlijk vandaag' : 'Uiterlijk ' + fmtDag(middag(s.laatsteZaai))} · levering ${fmtDag(b.lever)}`;
+      const sub = `${dZaai <= 0 ? 'Uiterlijk vandaag' : 'Uiterlijk ' + fmtDag(middag(s.laatsteZaai))}, levering ${fmtDag(b.lever)}`;
       if (s.code === 'plaats') T.push({ prio: 4, st: 'probleem', titel, sub: s.tekst, knop: ['Lege tray kiezen', 'zaai:' + id] });
       else T.push({ prio: dZaai <= 1 ? 4 : 9, st: dZaai <= 1 ? 'aandacht' : 'nieuw', titel, sub, knop: ['Lege tray kiezen', 'zaai:' + id] });
     } else if (s.code === 'telaat') {
@@ -1228,18 +1460,18 @@ function maakTaken(nu) {
   }
   for (const sid of Object.keys(serres).sort(sorteerSerres)) {
     const s = serres[sid], n = s.rijen * s.nodes * 6 - Object.values(Store.data.trays).filter((t) => t.serre === sid).length;
-    if (n > 0) T.push({ prio: 10, st: 'leeg', titel: `${meer(n, 'lege tray', 'lege trays')} · ${s.naam}`, sub: 'Klaar om te zaaien.', knop: ['Zaaien', 'leeg:' + sid] });
+    if (n > 0) T.push({ prio: 10, st: 'leeg', titel: `${meer(n, 'lege tray', 'lege trays')} in ${s.naam}`, sub: 'Klaar om te zaaien.', knop: ['Zaaien', 'leeg:' + sid] });
   }
   return T.sort((a, b) => a.prio - b.prio);
 }
 function taakHtml(t) {
   const chips = t.chips ? `<div class="chips">${t.chips.map((id) => `<button class="chip" data-act="open:${id}">${kortId(id)}</button>`).join('')}</div>` : '';
-  return `<div class="taak"><span class="tegel mini ${t.st}">${ICOON[t.st] || ''}</span><div class="tx"><div class="a">${esc(t.titel)}</div><div class="b">${esc(t.sub)}</div>${chips}</div>${t.knop ? `<button class="kn${t.prio <= 5 ? ' groen' : ''}" data-act="${t.knop[1]}">${t.knop[0]}</button>` : ''}</div>`;
+  return `<div class="taak"><span class="swatch st-${t.st}">${ICOON[t.st] || ''}</span><div class="tx"><div class="a">${esc(t.titel)}</div><div class="b">${esc(t.sub)}</div>${chips}</div>${t.knop ? `<button class="kn${t.prio <= 5 ? ' groen' : ''}" data-act="${t.knop[1]}">${t.knop[0]}</button>` : ''}</div>`;
 }
 function paginaTaken(nu) {
   const T = maakTaken(nu), nuT = T.filter((t) => t.prio <= 8), later = T.filter((t) => t.prio > 8);
   return `<div class="pkop"><h1>Taken</h1><p>Automatisch opgesteld uit de sensoren, de AI en de bestellingen.</p></div>
-  <section class="sectie"><h2>Nu doen <span class="klein" style="font-weight:400">· ${nuT.length}</span></h2>
+  <section class="sectie"><h2>Nu doen<span class="tel">${nuT.length}</span></h2>
     <div class="kaart">${nuT.length ? nuT.map(taakHtml).join('') : '<div class="leegstaat">Niets dringends. Alles groeit volgens plan.</div>'}</div></section>
   <section class="sectie"><h2>Straks</h2>
     <div class="kaart">${later.length ? later.map(taakHtml).join('') : '<div class="leegstaat">Geen geplande taken.</div>'}</div></section>`;
@@ -1261,11 +1493,13 @@ function staafGrafiek(kolommen, fmt, label, geheel = false) {
     <div class="gr-vlak">${lijnen}<div class="gr-staven">${kolommen.map((k) => `<div class="gr-kol" data-tip="${esc(k.tip)}"><div class="gr-staaf${k.verwacht ? ' verwacht' : ''}" style="height:${(k.waarde / max) * 100}%"></div></div>`).join('')}</div></div>
     <div class="gr-x" aria-hidden="true">${kolommen.map((k) => `<span>${k.label}</span>`).join('')}</div></div>`;
 }
-function toonTip(el, x, y) {
-  const t = $('#tip'); t.innerHTML = el.dataset.tip; t.hidden = false;
+function toonTip(el, x, y) { toonTipHtml(el.dataset.tip, x, y); }
+function toonTipHtml(html, x, y, midden = false) {
+  const t = $('#tip'); t.innerHTML = html; t.hidden = false;
   const b = t.getBoundingClientRect();
-  t.style.left = Math.max(8, Math.min(x + 14, window.innerWidth - b.width - 8)) + 'px';
-  t.style.top = Math.max(8, y - b.height - 12) + 'px';
+  const links = midden ? x - b.width / 2 : x + 14;
+  t.style.left = Math.max(8, Math.min(links, window.innerWidth - b.width - 8)) + 'px';
+  t.style.top = Math.max(8, y - b.height - 10) + 'px';
 }
 function verbergTip() { $('#tip').hidden = true; }
 
@@ -1288,18 +1522,18 @@ function paginaPlanning(nu) {
     tip: `<b>${d.i === 0 ? 'Nu oogstklaar en vandaag' : esc(fmtDag(middag(d.dn)))}</b><br>${meer(d.ids.length, 'tray', 'trays')}` + (d.ids.length ? `<br>${esc(perTekst(d))}` : '') + d.lev.map((b) => `<br>Levering: ${esc(b.klant)}`).join(''),
   }));
   const lijst = dagen.filter((d) => d.ids.length || d.lev.length).map((d) => `<details class="dag" data-dag="${d.dn}"${openDagen.has(d.dn) ? ' open' : ''}>
-      <summary><span class="d1">${d.i === 0 ? 'Nu en vandaag' : esc(fmtDag(middag(d.dn)))}</span><span class="d2">${esc(perTekst(d)) || 'Geen oogst'}${d.lev.map((b) => `<span class="levering">Levering: ${esc(b.klant)} · ${b.aantal} × ${esc(SOORTEN[b.soort]?.naam)}</span>`).join('')}</span><span class="d3">${d.ids.length}</span></summary>
+      <summary><span class="d1">${d.i === 0 ? 'Nu en vandaag' : esc(fmtDag(middag(d.dn)))}</span><span class="d2">${esc(perTekst(d)) || 'Geen oogst'}${d.lev.map((b) => `<span class="levering">Levering aan ${esc(b.klant)}: ${b.aantal} × ${esc(SOORTEN[b.soort]?.naam.toLowerCase())}</span>`).join('')}</span><span class="d3">${d.ids.length}</span></summary>
       ${d.ids.length ? `<div class="chips">${d.ids.sort().map((id) => `<button class="chip" data-act="open:${id}">${id.replace(/-/g, ' ')}</button>`).join('')}</div>` : ''}
     </details>`).join('');
-  return `<div class="pkop"><h1>Oogstplanning</h1><p>Wanneer elke tray oogstklaar is volgens de AI · alle serres · volgende 14 dagen</p></div>
-  <div class="kpis drie">
-    <div class="kpi"><div class="n">Nu oogstklaar</div><div class="w">${dagen[0].ids.length}</div><div class="s">trays</div></div>
-    <div class="kpi"><div class="n">Volgende 7 dagen</div><div class="w">${som(1, 8)}</div><div class="s">trays</div></div>
-    <div class="kpi"><div class="n">Dag 8 tot 14</div><div class="w">${som(8, 15)}</div><div class="s">trays</div></div>
+  return `<div class="pkop"><h1>Oogstplanning</h1><p>Wanneer elke tray oogstklaar is volgens de AI, voor alle serres en de komende 14 dagen.</p></div>
+  <div class="stats drie">
+    <div class="stat"><div class="sl">Nu oogstklaar</div><div class="sw">${dagen[0].ids.length}</div><div class="ss">trays</div></div>
+    <div class="stat"><div class="sl">Volgende 7 dagen</div><div class="sw">${som(1, 8)}</div><div class="ss">trays</div></div>
+    <div class="stat"><div class="sl">Dag 8 tot 14</div><div class="sw">${som(8, 15)}</div><div class="ss">trays</div></div>
   </div>
   <section class="sectie"><h2>Trays oogstklaar per dag</h2>
     <div class="kaart grafiek">${staafGrafiek(kolommen, (v) => String(Math.round(v)), 'Aantal trays dat oogstklaar wordt per dag, volgende 14 dagen', true)}</div></section>
-  <section class="sectie"><h2>Per dag</h2><p class="uitleg">Tik op een dag om de trays te zien.</p>
+  <section class="sectie"><h2>Per dag</h2><p class="uitleg">Open een dag om de trays te zien.</p>
     <div class="kaart">${lijst || '<div class="leegstaat">Geen oogst gepland.</div>'}</div></section>`;
 }
 
@@ -1322,7 +1556,7 @@ function paginaBestellingen(nu) {
     <td class="vol"><div class="acts">${s.tekort > 0 && s.code !== 'telaat' ? `<button class="kn sm" data-act="zaai:${id}">Zaaien</button>` : ''}<button class="kn sm" data-act="geleverd:${id}">Geleverd</button><button class="kn sm" data-act="wis-best:${id}" aria-label="Bestelling verwijderen">${wisZeker === id ? 'Zeker?' : '×'}</button></div></td>
   </tr>`;
   return `<div class="pkop"><h1>Bestellingen</h1><button class="kn groen" data-act="nieuw-best">+ Nieuwe bestelling</button>
-    <p>${meer(open.length, 'open bestelling', 'open bestellingen')} · ${meer(vrij, 'lege tray', 'lege trays')} vrij · laatste zaaidag = leverdatum − groeitijd van de soort</p></div>
+    <p>${meer(open.length, 'open bestelling', 'open bestellingen')} en ${meer(vrij, 'lege tray', 'lege trays')} vrij. De laatste zaaidag is de leverdatum min de groeitijd van de soort.</p></div>
   <section class="sectie"><h2>Open</h2>
     <div class="kaart tscroll">${open.length ? `<table class="tabel stapel"><thead><tr><th>Klant</th><th>Bestelling</th><th>Levering</th><th>Laatste zaaidag</th><th class="r">Trays</th><th>Status</th><th></th></tr></thead><tbody>${open.map(rij).join('')}</tbody></table>` : '<div class="leegstaat">Geen open bestellingen.</div>'}</div>
     <p class="uitleg">Trays: gezaaid voor deze bestelling ten opzichte van besteld. Koppel een tray bij het zaaien via “Voor bestelling”.</p></section>
@@ -1332,7 +1566,7 @@ function nieuweBestelling() {
   const vandaag = dagNr(vNu());
   dialoog(`<h3>Nieuwe bestelling</h3><form class="form">
     <label>Klant<input name="klant" required maxlength="40" placeholder="bv. Restaurant De Linde"></label>
-    <label>Soort<select name="soort">${Object.entries(SOORTEN).map(([k, sp]) => `<option value="${k}">${sp.naam} · ± ${komma(sp.dagen, 0)} dagen groei</option>`).join('')}</select></label>
+    <label>Soort<select name="soort">${Object.entries(SOORTEN).map(([k, sp]) => `<option value="${k}">${sp.naam}, ± ${komma(sp.dagen, 0)} dagen groei</option>`).join('')}</select></label>
     <label>Aantal trays<input name="aantal" type="number" min="1" max="100" value="4" required></label>
     <label>Leverdatum<input name="lever" type="date" min="${isoDag(vandaag + 1)}" value="${isoDag(vandaag + 12)}" required></label>
     <div class="fout" id="bestFout"></div>
@@ -1345,7 +1579,7 @@ function nieuweBestelling() {
     const id = 'B' + Date.now().toString(36);
     Store.zet('bestellingen', id, { klant, soort: String(f.get('soort')), aantal, lever, gemaakt: Math.round(vNu()), geleverd: null });
     const s = bestStatus(id, Store.data.bestellingen[id], vNu(), vrijePlekken());
-    toast(`Bestelling toegevoegd · ${s.tekst.toLowerCase()}`);
+    toast(`Bestelling toegevoegd. ${s.tekst}.`);
   });
 }
 
@@ -1421,15 +1655,15 @@ function paginaFinancieel(nu) {
   });
   const marge = F.omzet ? (F.winst / F.omzet) * 100 : 0;
   return `<div class="pkop"><h1>Financieel</h1><p>Prijzen, opbrengst en kosten per tray uit het Teeltdashboard. Maandkosten omgerekend van hun rek (24 plekken) naar ${F.pl} plekken. Investeringen zijn een schatting voor de serres. Zonder loonkosten.</p></div>
-  <div class="kpis">
-    <div class="kpi"><div class="n">Investering</div><div class="w">${eur(F.invTot)}</div><div class="s">${F.pl} plekken · ${F.nodes} nodes</div></div>
-    <div class="kpi"><div class="n">Omzet per maand</div><div class="w">${eur(F.omzet)}</div><div class="s">bij de huidige bezetting · ${Math.round(F.trays)} trays</div></div>
-    <div class="kpi"><div class="n">Winst per maand</div><div class="w">${eur(F.winst)}</div><div class="s">marge ${komma(marge, 0)} %</div></div>
-    <div class="kpi"><div class="n">Terugverdientijd</div><div class="w">${F.terug ? komma(F.terug, 1) + ' mnd' : '–'}</div><div class="s">investering ÷ winst per maand</div></div>
-    <div class="kpi"><div class="n">Teeltwaarde nu</div><div class="w">${eur(Math.round(F.teeltwaarde / 10) * 10)}</div><div class="s">wat nu groeit × groei % (AI)</div></div>
+  <div class="stats">
+    <div class="stat"><div class="sl">Investering</div><div class="sw">${eur(F.invTot)}</div><div class="ss">${F.pl} plekken, ${F.nodes} nodes</div></div>
+    <div class="stat"><div class="sl">Omzet per maand</div><div class="sw">${eur(F.omzet)}</div><div class="ss">${Math.round(F.trays)} trays bij de huidige bezetting</div></div>
+    <div class="stat"><div class="sl">Winst per maand</div><div class="sw">${eur(F.winst)}</div><div class="ss">marge ${komma(marge, 0)} %</div></div>
+    <div class="stat"><div class="sl">Terugverdientijd</div><div class="sw">${F.terug ? komma(F.terug, 1) + ' mnd' : '–'}</div><div class="ss">investering ÷ winst per maand</div></div>
+    <div class="stat"><div class="sl">Teeltwaarde nu</div><div class="sw">${eur(Math.round(F.teeltwaarde / 10) * 10)}</div><div class="ss">wat nu groeit × groei % (AI)</div></div>
   </div>
   <section class="sectie"><h2>Omzet per week</h2>
-    <div class="kaart grafiek"><div class="gr-leg"><span><span class="sw"></span>Geoogst</span><span><span class="sw verwacht"></span>Verwacht volgens de AI</span></div>
+    <div class="kaart grafiek"><div class="gr-leg"><span><span class="sw-g"></span>Geoogst</span><span><span class="sw-g verwacht"></span>Verwacht volgens de AI</span></div>
     ${staafGrafiek(weken, (v) => (v >= 1000 ? komma(v / 1000, v % 1000 ? 1 : 0) + 'k' : String(Math.round(v))), 'Omzet per week in euro: vier weken geoogst en twee weken verwacht')}</div>
     <p class="uitleg">Verwacht = trays die volgens de AI in die week oogstklaar worden. Wordt er niet geoogst, dan blijft de omzet uit.</p></section>
   <section class="sectie"><h2>Per soort</h2><div class="kaart tscroll"><table class="tabel"><thead><tr><th>Soort</th><th class="r">Bezet</th><th class="r">Trays/mnd</th><th class="r">Prijs</th><th class="r">Kost</th><th class="r">Omzet/mnd</th></tr></thead>
@@ -1437,7 +1671,7 @@ function paginaFinancieel(nu) {
       <tfoot><tr><td>Totaal</td><td class="r">${Object.values(F.soort).reduce((a, s) => a + s.bezet, 0)}</td><td class="r">${Math.round(F.trays)}</td><td></td><td></td><td class="r">${eur(F.omzet)}</td></tr></tfoot></table></div>
       <p class="uitleg">Prijs en kost per tray. Kost = zaad + substraat + verpakking + transport.</p></section>
   <div class="kolommen">
-    <section class="sectie"><h2>Oogstresultaten · 30 dagen</h2><div class="kaart tscroll">${resRijen.length ? `<table class="tabel"><thead><tr><th>Soort</th><th class="r">Trays</th><th class="r">Gem. gewicht</th><th class="r">t.o.v. norm</th><th class="r">Omzet</th></tr></thead><tbody>${resRijen.join('')}</tbody></table>` : '<div class="leegstaat">Nog geen oogsten.</div>'}</div>
+    <section class="sectie"><h2>Oogstresultaten van de laatste 30 dagen</h2><div class="kaart tscroll">${resRijen.length ? `<table class="tabel"><thead><tr><th>Soort</th><th class="r">Trays</th><th class="r">Gem. gewicht</th><th class="r">t.o.v. norm</th><th class="r">Omzet</th></tr></thead><tbody>${resRijen.join('')}</tbody></table>` : '<div class="leegstaat">Nog geen oogsten.</div>'}</div>
       <p class="uitleg">Het gewogen gewicht bij elke oogst; de AI leert hiervan.</p></section>
     <section class="sectie"><h2>Kosten per maand</h2><div class="kaart tscroll"><table class="tabel"><thead><tr><th>Post</th><th>Berekening</th><th class="r">Bedrag</th></tr></thead>
       <tbody>${F.kosten.map(([n, b, v]) => `<tr><td>${esc(n)}</td><td class="klein">${esc(b)}</td><td class="r">${eur(v)}</td></tr>`).join('')}</tbody>
@@ -1459,12 +1693,9 @@ function renderPagina() {
   if (html !== paginaHtml) { paginaHtml = html; $('#pagina').innerHTML = html; }
 }
 function renderBadge() {
-  const b = $('#takenBadge');
-  if (!isHost()) { b.hidden = true; return; }
-  const n = maakTaken(vNu()).filter((t) => t.prio <= 8).length;
-  b.hidden = !n; b.textContent = n;
+  const n = isHost() ? maakTaken(vNu()).filter((t) => t.prio <= 8).length : 0;
+  document.querySelectorAll('.takenBadge').forEach((b) => { b.hidden = !n; b.textContent = n; });
 }
-
 /* ---- scanner ---- */
 let scanner = null;
 async function openScan() {
@@ -1483,7 +1714,7 @@ async function openScan() {
     }, () => {});
   } catch (e) {
     console.warn(e);
-    lezer.textContent = 'De camera kan niet starten. Geef toestemming voor de camera, of gebruik de pagina via https (GitHub Pages). Je kan het ID ook typen.';
+    lezer.textContent = 'De camera start niet. Geef de browser toegang tot de camera, of open de app via https (GitHub Pages). Je kan het tray-ID ook typen.';
   }
 }
 function sluitScan() {
@@ -1495,11 +1726,11 @@ function sluitScan() {
 async function toonQr() {
   const sid = huidigeSerreId(), s = Store.data.serres[sid];
   $('#qrPagina').hidden = false;
-  $('#qrTitel').textContent = `QR-codes · ${s ? s.naam : ''}`;
+  $('#qrTitel').textContent = `QR-codes voor ${s ? s.naam : ''}`;
   const basis = CONFIG.basisUrl || (location.protocol.startsWith('http') ? location.origin + location.pathname : null);
   $('#qrUitleg').innerHTML = basis
-    ? `Elke code opent de tray in deze app, met de knop Scannen of met de gewone gsm-camera. Adres: <span class="mono">${esc(basis)}</span>`
-    : '<div class="waarschuwing">Je opent de app als bestand op je pc. Deze codes bevatten daarom alleen het tray-ID: ze werken met de knop Scannen, maar niet met de gewone gsm-camera. Zet de app online (GitHub Pages) en druk de codes daar af.</div>';
+    ? `Elke code opent de tray in deze app, met de scanknop of met de gewone gsm-camera. Adres: ${esc(basis)}`
+    : '<div class="waarschuwing">Je opent de app als bestand op je pc. Deze codes bevatten daarom alleen het tray-ID: ze werken met de scanknop in de app, maar niet met de gewone gsm-camera. Zet de app online (GitHub Pages) en druk de codes daar af.</div>';
   const raster = $('#qrRaster'); raster.innerHTML = '<p class="klein">QR-codes maken…</p>';
   try {
     if (!window.qrcode) await laadScript(LIB_QR_MAAK);
@@ -1507,7 +1738,7 @@ async function toonQr() {
     for (let r = 1; r <= s.rijen; r++) for (let t = 1; t <= s.nodes * 6; t++) {
       const id = trayId(sid, r, t), q = window.qrcode(0, 'M');
       q.addData(basis ? basis + '#/t/' + id : id); q.make();
-      h += `<div class="qrkaart">${q.createSvgTag(4, 2)}<div class="id">${id}</div><div class="w">${esc(s.naam)} · rij ${r} · tray ${t}</div></div>`;
+      h += `<div class="qrkaart">${q.createSvgTag(4, 2)}<div class="id">${id}</div><div class="w">${esc(s.naam)}, rij ${r}, tray ${t}</div></div>`;
     }
     raster.innerHTML = h;
   } catch (e) { raster.innerHTML = '<p class="klein">De QR-bibliotheek kon niet laden. Controleer je internet.</p>'; }
@@ -1534,11 +1765,36 @@ function serreToevoegen() {
     kiesSerre(id); toast(`${f.get('naam')} toegevoegd. Scan of tik op een tray om te zaaien.`);
   });
 }
+function serreBewerken() {
+  const sid = huidigeSerreId(), s = Store.data.serres[sid]; if (!s || !isHost()) return;
+  const bezet = Object.values(Store.data.trays).filter((t) => t.serre === sid).length;
+  dialoog(`<h3>${esc(s.naam)} bewerken</h3><form class="form">
+    <label>Naam<input name="naam" required maxlength="40" value="${esc(s.naam)}"></label>
+    <label>Teelt of omschrijving<input name="sub" maxlength="40" value="${esc(s.sub || '')}"></label>
+    <p class="hint">${s.rijen} rijen van ${s.nodes * 6} trays, ${meer(s.rijen * s.nodes, 'node', 'nodes')}.</p>
+    <div class="knoppen"><button type="button" data-nee>Annuleren</button><button class="ja">Opslaan</button></div>
+    <div class="scheiding"></div>
+    <div class="knoppen"><button type="button" class="rood" id="serreWis"${bezet ? ' disabled' : ''}>Serre verwijderen</button></div>
+    ${bezet ? `<p class="hint">Verwijderen kan pas als alle ${bezet} trays leeg zijn.</p>` : ''}</form>`, (d) => {
+    const f = new FormData(d.querySelector('form')), naam = String(f.get('naam')).trim().slice(0, 40);
+    if (!naam) return false;
+    Store.zet('serres', sid, { ...s, naam, sub: String(f.get('sub') || '').trim().slice(0, 40) });
+    toast(`${naam} opgeslagen`);
+  });
+  let zeker = false;
+  $('#serreWis')?.addEventListener('click', (e) => {
+    if (bezet) return;
+    if (!zeker) { zeker = true; e.target.textContent = 'Zeker? Klik nog eens om te verwijderen'; return; }
+    $('#dlg').close(); Store.wis('serres', sid);
+    serreId = huidigeSerreId() || 'S1'; localStorage.setItem('gd_serre', serreId);
+    toast(`${s.naam} verwijderd`); renderAlles();
+  });
+}
 function bestellen() {
   verbergPop();
   const vr = voorraad(vNu());
   if (vr.onderweg) { toast('Er is al een bestelling onderweg.'); return; }
-  dialoog(`<h3>Concentraat bestellen</h3><form class="form"><p class="klein" style="margin:0;font-size:14px">20 L concentraat bij de vaste leverancier. Nog ± ${meer(Math.floor(vr.dagen), 'dag', 'dagen')} voorraad, levertijd ${CONFIG.levertijdDagen} dagen.</p>
+  dialoog(`<h3>Concentraat bestellen</h3><form class="form"><p class="hint" style="font-size:14px">20 L concentraat bij de vaste leverancier. Nog ± ${meer(Math.floor(vr.dagen), 'dag', 'dagen')} voorraad, levertijd ${CONFIG.levertijdDagen} dagen.</p>
     <div class="knoppen"><button type="button" data-nee>Annuleren</button><button class="ja">Bestellen</button></div></form>`, () => {
     const nu = Math.round(vNu()), v = voorraad(nu);
     Store.zetInst({ voorraadL: v.liters, voorraadT: nu, concBestelling: { op: nu, liters: 20 } });
@@ -1546,16 +1802,29 @@ function bestellen() {
   });
 }
 function instellingen() {
-  const dm = dagMs();
+  const dm = dagMs(), ed = ecDoel(), sid = huidigeSerreId(), serre = Store.data.serres[sid];
   const opties = [[30000, '1 dag = 30 seconden'], [120000, '1 dag = 2 minuten (demo)'], [600000, '1 dag = 10 minuten'], [3600000, '1 dag = 1 uur'], [86400000, 'Echte tijd (1 dag = 24 uur)']];
+  const ecOpties = [0.6, 0.8, 1.0, 1.2, 1.5];
   dialoog(`<h3>Instellingen</h3><form class="form">
     <label>Simulatiesnelheid<select name="dag">${opties.map(([v, l]) => `<option value="${v}"${v === dm ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
-    <p class="klein" style="margin:0">Opslag: <b>${Store.mode === 'gedeeld' ? 'gedeeld via Firebase (gsm en pc zien hetzelfde)' : 'lokaal (alleen op dit toestel)'}</b></p>
+    <label>EC-doel van de voeding<select name="ec">${ecOpties.map((v) => `<option value="${v}"${Math.abs(v - ed) < 1e-9 ? ' selected' : ''}>${komma(v, 1)} mS/cm${v === 1.0 ? ' (standaard)' : ''}</option>`).join('')}</select></label>
+    ${serre ? `<div class="knoppen"><button type="button" id="storingKnop">${serre.storing ? `Storing stoppen in ${esc(serre.naam)}` : `Geen water simuleren in ${esc(serre.naam)}`}</button></div>` : ''}
+    <p class="hint">Opslag: <b>${Store.mode === 'gedeeld' ? 'gedeeld via Firebase, gsm en pc zien hetzelfde' : 'lokaal, alleen op dit toestel'}</b></p>
     <div class="knoppen"><button type="button" id="naarQr">QR-codes afdrukken</button></div>
     <div class="knoppen"><button type="button" id="resetKnop">Demo opnieuw starten</button></div>
     <div class="knoppen"><button type="button" data-nee>Sluiten</button><button class="ja">Bewaren</button></div></form>`, (d) => {
-    const v = +new FormData(d.querySelector('form')).get('dag');
+    const f = new FormData(d.querySelector('form')), v = +f.get('dag'), e = +f.get('ec');
     if (v !== dm) { const nu = vNu(); Store.zetInst({ dagMs: v, klok: { anker: Date.now(), virt: Math.round(nu) } }); toast('Simulatiesnelheid aangepast'); }
+    if (Math.abs(e - ed) > 1e-9) {
+      const nu = Math.round(vNu()), vr = voorraad(nu);   // voorraad vastzetten, daarna verbruik volgens het nieuwe doel
+      Store.zetInst({ ecDoel: e, voorraadL: vr.liters, voorraadT: nu, concBestelling: vr.onderweg ? Store.data.inst.concBestelling : null });
+      toast(`EC-doel op ${komma(e, 1)} mS/cm gezet. De doseerpomp regelt bij.`);
+    }
+  });
+  $('#storingKnop')?.addEventListener('click', () => {
+    $('#dlg').close();
+    if (serre.storing) toevoerOpgelost(sid);
+    else { Store.zet('serres', sid, { ...serre, storing: { sinds: Math.round(vNu()) } }); waterCache = {}; toast(`Storing gestart: geen waterdruk in ${serre.naam}`); }
   });
   $('#naarQr').addEventListener('click', () => { $('#dlg').close(); location.hash = '#/qr'; });
   let zeker = false;
@@ -1573,6 +1842,7 @@ function paginaActie(act) {
   if (soort === 'tab') { location.hash = tabHash(arg); return; }
   if (!isHost()) return;
   if (soort === 'klaar') { Store.zetTaak(arg, Math.round(nu)); toast('Afgevinkt'); }
+  if (soort === 'toevoer') toevoerOpgelost(arg);
   if (soort === 'bestel-conc') bestellen();
   if (soort === 'nieuw-best') nieuweBestelling();
   if (soort === 'geleverd') { const b = Store.data.bestellingen[arg]; if (b) { Store.zet('bestellingen', arg, { ...b, geleverd: Math.round(nu) }); toast(`Geleverd aan ${b.klant}`); } }
@@ -1616,39 +1886,41 @@ function route() {
 /* ---- alles tekenen ---- */
 function renderAlles() {
   if (!rol) return;
-  renderSerreKnop(); renderCijfers(); renderRaster(); renderPagina(); renderBadge();
+  renderSerreKnop(); renderSerreMelding(); renderCijfers(); renderRaster(); renderPagina(); renderBadge();
   if (ladeId) renderLade(false);
   renderSync();
 }
 function renderSync() {
   const g = Store.mode === 'gedeeld';
-  $('#syncStip').style.background = g ? KLEUR.ok : '#B9C0BB';
-  const datum = new Date(vNu()).toLocaleString('nl-BE', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-  $('#syncTekst').textContent = `${g ? 'Gedeeld · live' : 'Lokaal · alleen dit toestel'} · ${datum}`;
+  $('#syncStip').style.background = g ? KLEUR.ok : '#A3B0A7';
+  $('#syncTekst').textContent = g ? 'Gedeeld, live' : 'Lokaal, alleen dit toestel';
+  $('#simKlok').textContent = 'Simulatie: ' + simDatum();
 }
-
 /* ---- events ---- */
+const kanHover = window.matchMedia('(hover: hover)').matches;
 $('#loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const keuze = new FormData(e.target).get('rol'), code = $('#loginCode').value.trim();
   let ok = false;
   try { ok = !!code && (await sha256('teeltdashboard:' + code)) === CODES[keuze]; } catch (err) { ok = false; }
-  if (!ok) { $('#loginFout').textContent = `Verkeerde code voor ${keuze}.`; $('#loginCode').select(); return; }
+  if (!ok) { $('#loginFout').textContent = `De code voor ${keuze} klopt niet.`; $('#loginCode').select(); return; }
   $('#loginCode').value = ''; $('#loginFout').textContent = '';
   await Store.klaar;
   zetRol(keuze);
 });
-$('#serreKnop').addEventListener('click', (e) => { e.stopPropagation(); $('#serreMenu').hidden ? toonMenu() : verbergMenu(); });
+$('#serreKnop').addEventListener('click', (e) => { e.stopPropagation(); verbergPop(); $('#serreMenu').hidden ? toonMenu() : verbergMenu(); });
 $('#serreMenu').addEventListener('click', (e) => {
   const b = e.target.closest('[data-serre]'); if (!b) return;
   verbergMenu();
-  if (b.dataset.serre === '+') { if (isHost()) serreToevoegen(); } else kiesSerre(b.dataset.serre);
+  if (b.dataset.serre === '+') { if (isHost()) serreToevoegen(); }
+  else if (b.dataset.serre === '~') serreBewerken();
+  else kiesSerre(b.dataset.serre);
 });
-$('#cijfers').addEventListener('click', (e) => { const b = e.target.closest('[data-pop]'); if (!b) return; e.stopPropagation(); popOpen === b.dataset.pop ? verbergPop() : toonPop(b, b.dataset.pop); });
+$('#cijfers').addEventListener('click', (e) => { const b = e.target.closest('[data-pop]'); if (!b) return; e.stopPropagation(); verbergMenu(); popOpen === b.dataset.pop ? verbergPop() : toonPop(b, b.dataset.pop); });
 $('#btnLegende').addEventListener('click', (e) => { e.stopPropagation(); popOpen === 'legende' ? verbergPop() : toonPop(e.currentTarget, 'legende'); });
-$('#btnAccount').addEventListener('click', (e) => { e.stopPropagation(); popOpen === 'account' ? verbergPop() : toonPop(e.currentTarget, 'account'); });
-$('#btnInst').addEventListener('click', () => { if (isHost()) instellingen(); });
-$('#btnScan').addEventListener('click', () => { location.hash = '#/scan'; });
+document.querySelectorAll('.btnAccount').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); popOpen === 'account' && popKnop === e.currentTarget ? verbergPop() : toonPop(e.currentTarget, 'account'); }));
+document.querySelectorAll('.btnInst').forEach((b) => b.addEventListener('click', () => { if (isHost()) instellingen(); }));
+document.querySelectorAll('.btnScan').forEach((b) => b.addEventListener('click', () => { location.hash = '#/scan'; }));
 $('#pop').addEventListener('click', (e) => {
   e.stopPropagation();
   const o = e.target.closest('[data-open]'); if (o) { verbergPop(); location.hash = '#/t/' + o.dataset.open; }
@@ -1660,7 +1932,14 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('.serrekeuze')) verbergMenu();
   if (!e.target.closest('.gr-kol')) verbergTip();
 });
-$('#raster').addEventListener('click', (e) => { const b = e.target.closest('.tegel'); if (b) location.hash = '#/t/' + b.dataset.id; });
+$('#raster').addEventListener('click', (e) => { const b = e.target.closest('.tray'); if (b) { verbergTip(); location.hash = '#/t/' + b.dataset.id; } });
+$('#raster').addEventListener('mouseover', (e) => {
+  if (!kanHover) return;
+  const b = e.target.closest('.tray'); if (!b) return;
+  const r = b.getBoundingClientRect(); toonTipHtml(trayTipHtml(b.dataset.id), r.left + r.width / 2, r.top, true);
+});
+$('#raster').addEventListener('mouseout', (e) => { if (e.target.closest('.tray') && !e.relatedTarget?.closest?.('.tray')) verbergTip(); });
+$('#serreMelding').addEventListener('click', (e) => { const b = e.target.closest('[data-toevoer]'); if (b) toevoerOpgelost(b.dataset.toevoer); });
 $('#pagina').addEventListener('click', (e) => {
   const kol = e.target.closest('.gr-kol'); if (kol) { toonTip(kol, e.clientX, e.clientY); return; }
   const a = e.target.closest('[data-act]'); if (a) paginaActie(a.dataset.act);
@@ -1669,6 +1948,7 @@ $('#pagina').addEventListener('mousemove', (e) => { const kol = e.target.closest
 $('#pagina').addEventListener('mouseleave', verbergTip);
 $('#pagina').addEventListener('toggle', (e) => { const d = e.target; if (d.matches?.('details.dag')) { const dn = +d.dataset.dag; if (d.open) openDagen.add(dn); else openDagen.delete(dn); } }, true);
 window.addEventListener('scroll', verbergTip, { passive: true });
+document.querySelector('.plan-scroll').addEventListener('scroll', verbergTip, { passive: true });
 $('#achtergrond').addEventListener('click', () => { location.hash = tabHash(tab); });
 $('#ladeInhoud').addEventListener('click', (e) => { const b = e.target.closest('[data-actie]'); if (b) ladeActie(b.dataset.actie); });
 $('#ladeInhoud').addEventListener('submit', (e) => { e.preventDefault(); if (e.target.id === 'v-oogstform') bevestigOogst(); });
@@ -1683,21 +1963,27 @@ $('#scanSluit').addEventListener('click', () => { location.hash = tabHash(tab); 
 $('#scanForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const p = parseId($('#scanId').value);
-  if (geldig(p)) { sluitScan(); location.hash = '#/t/' + p.id; } else $('#scanTekst').textContent = 'Onbekend tray-ID. Voorbeeld: S1-R05-T15';
+  if (geldig(p)) { sluitScan(); location.hash = '#/t/' + p.id; } else $('#scanTekst').textContent = 'Onbekend tray-ID. Een voorbeeld: S1-R05-T15.';
 });
 $('#qrTerug').addEventListener('click', () => { location.hash = tabHash(tab); });
 $('#qrPrint').addEventListener('click', () => window.print());
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && rol && (ladeId || !$('#scanner').hidden || !$('#qrPagina').hidden)) location.hash = tabHash(tab); });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !rol) return;
+  if (popOpen || !$('#serreMenu').hidden) { verbergPop(); verbergMenu(); return; }
+  if (ladeId || !$('#scanner').hidden || !$('#qrPagina').hidden) location.hash = tabHash(tab);
+});
 window.addEventListener('hashchange', route);
 
 /* ---- start ---- */
 document.body.dataset.rol = rol || 'uit';
+zetRolLabels(); renderLegenda(); tekenLoginPlan();
 if (!rol) { $('#login').hidden = false; toonLoginInfo(); }
-Store.op(() => renderAlles());
+Store.op(() => { waterCache = {}; renderAlles(); });
 Store.klaar = Store.start();
 await Store.klaar;
 if (rol) { renderAlles(); route(); }
-setInterval(() => { if (!rol) return; renderCijfers(); renderRaster(); renderPagina(); renderBadge(); renderSync(); if (ladeId) renderLade(false); }, 1000);
+
+setInterval(() => { if (!rol) return; renderSerreKnop(); renderSerreMelding(); renderCijfers(); renderRaster(); renderPagina(); renderBadge(); renderSync(); if (ladeId) renderLade(false); }, 1000);
 </script>
 </body>
 </html>
