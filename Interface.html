@@ -36,7 +36,7 @@ h1,h2,h3{font-weight:650;letter-spacing:-.015em}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--merk);outline-offset:2px}
 .mono{font-variant-numeric:tabular-nums}
-body[data-rol="gast"] .alleen-host{display:none!important}
+body[data-rol="medewerker"] .alleen-host{display:none!important}
 body:not([data-tab="serres"]) .alleen-serres{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
@@ -459,8 +459,8 @@ dialog h3{margin:0 0 16px;font-size:20px}
       <fieldset class="rollen">
         <legend>Rol</legend>
         <div class="twee">
-          <label class="rol"><input type="radio" name="rol" value="gast" checked><b>Gast</b><span>Overzicht van de serres en de oogstplanning</span></label>
-          <label class="rol"><input type="radio" name="rol" value="host"><b>Host</b><span>Alles: sensoren, bediening, taken, bestellingen en financiën</span></label>
+          <label class="rol"><input type="radio" name="rol" value="medewerker" checked><b>Medewerker</b><span>Scannen, zaaien, oogsten en taken</span></label>
+          <label class="rol"><input type="radio" name="rol" value="host"><b>Host</b><span>Alles, ook bestellingen, financiën en instellingen</span></label>
         </div>
       </fieldset>
       <label class="veldlabel">Code<input id="loginCode" type="password" inputmode="numeric" autocomplete="off" aria-describedby="loginFout"></label>
@@ -479,7 +479,7 @@ dialog h3{margin:0 0 16px;font-size:20px}
   </button>
   <nav class="nav">
     <a class="tab" href="#/" data-tab="serres"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5V11a9 7.5 0 0 1 18 0v9.5"/><path d="M2 20.5h20M12 3.5v17M3.5 14.5h17"/></svg>Serres</a>
-    <a class="tab alleen-host" href="#/taken" data-tab="taken"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="M3.5 6.5l1.5 1.5 2.5-3M3.5 12l1.5 1.5 2.5-3M3.5 17.5l1.5 1.5 2.5-3"/></svg>Taken<span class="badge takenBadge" hidden></span></a>
+    <a class="tab" href="#/taken" data-tab="taken"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="M3.5 6.5l1.5 1.5 2.5-3M3.5 12l1.5 1.5 2.5-3M3.5 17.5l1.5 1.5 2.5-3"/></svg>Taken<span class="badge takenBadge" hidden></span></a>
     <a class="tab" href="#/planning" data-tab="planning"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Oogstplanning</a>
     <a class="tab alleen-host" href="#/bestellingen" data-tab="bestellingen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8.5l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8.5"/></svg>Bestellingen</a>
     <a class="tab alleen-host" href="#/financieel" data-tab="financieel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20.5h18"/></svg>Financieel</a>
@@ -487,7 +487,7 @@ dialog h3{margin:0 0 16px;font-size:20px}
   <div class="zij-onder">
     <button class="zij-item btnInst alleen-host"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Instellingen</button>
     <div class="status"><div class="r1"><span id="syncStip" class="stip"></span><span id="syncTekst">Laden</span></div><div id="simKlok"></div></div>
-    <button class="account btnAccount"><span class="avatar rolLetter">G</span><span><span class="n rolNaam">Gast</span><span class="s">Uitloggen of wisselen</span></span></button>
+    <button class="account btnAccount"><span class="avatar rolLetter">M</span><span><span class="n rolNaam">Medewerker</span><span class="s">Uitloggen of wisselen</span></span></button>
   </div>
 </aside>
 
@@ -526,7 +526,7 @@ dialog h3{margin:0 0 16px;font-size:20px}
 
 <nav class="onderbalk" aria-label="Pagina's">
   <a class="tab" href="#/" data-tab="serres"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5V11a9 7.5 0 0 1 18 0v9.5"/><path d="M2 20.5h20M12 3.5v17M3.5 14.5h17"/></svg>Serres</a>
-  <a class="tab alleen-host" href="#/taken" data-tab="taken"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="M3.5 6.5l1.5 1.5 2.5-3M3.5 12l1.5 1.5 2.5-3M3.5 17.5l1.5 1.5 2.5-3"/></svg>Taken<span class="badge takenBadge" hidden></span></a>
+  <a class="tab" href="#/taken" data-tab="taken"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="M3.5 6.5l1.5 1.5 2.5-3M3.5 12l1.5 1.5 2.5-3M3.5 17.5l1.5 1.5 2.5-3"/></svg>Taken<span class="badge takenBadge" hidden></span></a>
   <a class="tab" href="#/planning" data-tab="planning"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Planning</a>
   <a class="tab alleen-host" href="#/bestellingen" data-tab="bestellingen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8.5l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8.5"/></svg>Bestellingen</a>
   <a class="tab alleen-host" href="#/financieel" data-tab="financieel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20.5h18"/></svg>Financieel</a>
@@ -591,7 +591,7 @@ try {
 
 // Inlogcodes, zoals in het Teeltdashboard: SHA-256 van "teeltdashboard:" + code
 const CODES = {
-  gast: 'dc8a8c5807ee47352a0e8ba39a1299ffbd2e480263e440f9b42f3d3a7d9aa05e',
+  medewerker: 'dc8a8c5807ee47352a0e8ba39a1299ffbd2e480263e440f9b42f3d3a7d9aa05e',   // 1234
   host: 'dc8a8c5807ee47352a0e8ba39a1299ffbd2e480263e440f9b42f3d3a7d9aa05e',   // ook 1234
 };
 
@@ -999,17 +999,18 @@ function bestStatus(id, b, nu, vrij) {
    ===================================================================== */
 let rol = null;
 try { rol = localStorage.getItem(ROL_KEY); } catch (e) { /* geen opslag */ }
-if (rol !== 'gast' && rol !== 'host') rol = null;
+if (rol === 'gast') rol = 'medewerker';   // oude rolnaam
+if (rol !== 'medewerker' && rol !== 'host') rol = null;
 const isHost = () => rol === 'host';
-const HOST_TABS = ['taken', 'bestellingen', 'financieel'];
+const HOST_TABS = ['bestellingen', 'financieel'];   // medewerker: scannen, zaaien, oogsten, taken
 const TABS = { '': 'serres', '#': 'serres', '#/': 'serres', '#/serres': 'serres', '#/taken': 'taken', '#/planning': 'planning', '#/bestellingen': 'bestellingen', '#/financieel': 'financieel' };
 let tab = 'serres';
 const tabHash = (t) => (t === 'serres' ? '#/' : '#/' + t);
 let voorinstelling = null;   // bij 'zaaien voor bestelling': soort en bestelling al ingevuld
 
 function zetRolLabels() {
-  document.querySelectorAll('.rolNaam').forEach((e) => (e.textContent = rol === 'host' ? 'Host' : 'Gast'));
-  document.querySelectorAll('.rolLetter').forEach((e) => (e.textContent = rol === 'host' ? 'H' : 'G'));
+  document.querySelectorAll('.rolNaam').forEach((e) => (e.textContent = rol === 'host' ? 'Host' : 'Medewerker'));
+  document.querySelectorAll('.rolLetter').forEach((e) => (e.textContent = rol === 'host' ? 'H' : 'M'));
 }
 function zetRol(r) {
   rol = r;
@@ -1070,11 +1071,11 @@ function renderSerreKnop() {
 function renderSerreMelding() {
   const sid = huidigeSerreId(), s = Store.data.serres[sid], el = $('#serreMelding');
   const n = s ? aantalZonderWater(sid, vNu()) : 0;
-  const html = n >= TOEVOER_MIN ? `<div class="banner" role="alert"><span class="swatch st-probleem">${ICOON.probleem}</span><div class="tx"><b>Geen water in ${esc(s.naam)}</b>${n} trays krijgen tegelijk geen water. Dan ligt het niet aan de trays maar aan de toevoer: check de pomp, de hoofdleiding en het reservoir.</div>${isHost() ? `<button class="kn" data-toevoer="${esc(sid)}">Opgelost</button>` : ''}</div>` : '';
+  const html = n >= TOEVOER_MIN ? `<div class="banner" role="alert"><span class="swatch st-probleem">${ICOON.probleem}</span><div class="tx"><b>Geen water in ${esc(s.naam)}</b>${n} trays krijgen tegelijk geen water. Dan ligt het niet aan de trays maar aan de toevoer: check de pomp, de hoofdleiding en het reservoir.</div><button class="kn" data-toevoer="${esc(sid)}">Opgelost</button></div>` : '';
   if (el.dataset.html !== html) { el.dataset.html = html; el.innerHTML = html; el.hidden = !html; }
 }
 function toevoerOpgelost(sid) {
-  const s = Store.data.serres[sid]; if (!s || !isHost()) return;
+  const s = Store.data.serres[sid]; if (!s || !rol) return;
   Store.zet('serres', sid, { ...s, storing: null }); waterCache = {};
   toast(`Watertoevoer hersteld in ${s.naam}`);
 }
@@ -1105,11 +1106,12 @@ function renderCijfers() {
     { k: 'bezet', l: 'Bezet', w: String(tel.bezet), u: `van ${tel.totaal}`, c: KLEUR.ok },
     { k: 'oogst', l: 'Oogstklaar', w: String(tel.oogst.length), u: tel.oogst.length === 1 ? 'tray' : 'trays', c: KLEUR.oogst },
   ];
-  if (isHost()) {
-    const ec = ecMeting(), vr = voorraad(nu), d = Math.floor(vr.dagen);
+  const ec = ecMeting();
+  items.push({ k: 'ec', l: 'EC voeding', w: komma(ec.waarde, 2), u: 'mS/cm', c: ec.ok ? KLEUR.ok : KLEUR.probleem });
+  if (isHost()) {   // voorraad en aankoop van concentraat = beheer
+    const vr = voorraad(nu), d = Math.floor(vr.dagen);
     const vrKleur = vr.dagen <= 1 ? KLEUR.probleem : vr.dagen <= CONFIG.levertijdDagen && !vr.onderweg ? KLEUR.aandacht : KLEUR.ok;
-    items.push({ k: 'ec', l: 'EC voeding', w: komma(ec.waarde, 2), u: 'mS/cm', c: ec.ok ? KLEUR.ok : KLEUR.probleem },
-      { k: 'conc', l: 'Concentraat', w: String(d), u: d === 1 ? 'dag' : 'dagen', c: vrKleur });
+    items.push({ k: 'conc', l: 'Concentraat', w: String(d), u: d === 1 ? 'dag' : 'dagen', c: vrKleur });
   }
   const nav = $('#cijfers');
   if (nav.children.length !== items.length) {
@@ -1162,7 +1164,7 @@ function renderRaster() {
 }
 function trayTipHtml(id) {
   const p = parseId(id), t = Store.data.trays[id];
-  if (!t) return `<b>Rij ${p.r}, tray ${p.t}</b><br>Leeg${isHost() ? '. Klik om te zaaien.' : ''}`;
+  if (!t) return `<b>Rij ${p.r}, tray ${p.t}</b><br>Leeg. Klik om te zaaien.`;
   const x = sim(t, vNu()), d = Math.floor(x.dagenKlaar), a = Math.max(1, Math.round(x.aiDagen));
   const wanneer = x.status === 'oogst2' ? `al ${meer(d, 'dag', 'dagen')} oogstklaar` : x.klaar ? 'oogstklaar' : `oogst over ± ${meer(a, 'dag', 'dagen')}`;
   return `<b>Rij ${p.r}, tray ${p.t}</b><br>${esc(x.sp.naam)}, ${(x.label || NAAM[x.status]).toLowerCase()}<br>Groei ${x.pct} %, ${wanneer}`;
@@ -1174,12 +1176,12 @@ function toonPop(knop, soort) {
   const nu = vNu(), sid = huidigeSerreId(), tel = serreTellers(sid, nu), p = $('#pop');
   let h = '';
   if (soort === 'bezet') {
-    h = `<h3>Bezetting</h3><div class="r"><span>Bezet</span><b>${meer(tel.bezet, 'tray', 'trays')}</b></div><div class="r"><span>Leeg</span><b>${meer(tel.totaal - tel.bezet, 'tray', 'trays')}</b></div><p class="klein" style="margin:8px 0 0">De lege plaatsen zijn nu aangeduid op de plattegrond.${isHost() ? ' Klik erop of scan de tray om te zaaien.' : ''}</p>`;
+    h = `<h3>Bezetting</h3><div class="r"><span>Bezet</span><b>${meer(tel.bezet, 'tray', 'trays')}</b></div><div class="r"><span>Leeg</span><b>${meer(tel.totaal - tel.bezet, 'tray', 'trays')}</b></div><p class="klein" style="margin:8px 0 0">De lege plaatsen zijn nu aangeduid op de plattegrond. Klik erop of scan de tray om te zaaien.</p>`;
   } else if (soort === 'oogst') {
     h = `<h3>Oogstklaar volgens de AI</h3>` + (tel.oogst.length ? tel.oogst.sort().map((id) => { const p2 = parseId(id); const x = sim(Store.data.trays[id], nu), d = Math.floor(x.dagenKlaar); return `<div class="r"><button class="traylink" data-open="${id}">Rij ${p2.r}, tray ${p2.t}</button><span class="klein">${esc(x.sp.naam)}, ${d >= 1 ? `al ${meer(d, 'dag', 'dagen')} klaar` : 'net klaar'}</span></div>`; }).join('') : '<p class="klein" style="margin:0">Nu zijn er geen trays oogstklaar.</p>');
   } else if (soort === 'ec') {
     const ec = ecMeting();
-    h = `<h3>EC van de voeding</h3><div class="r"><span>Gemeten</span><b>${komma(ec.waarde, 2)} mS/cm</b></div><div class="r"><span>Doel</span><span>${komma(ecDoel(), 1)} mS/cm</span></div><div class="r"><span>Meting</span><span>Continu, na de doseerpomp</span></div><div class="r"><span>Doseerpomp</span><span>${ec.ok ? 'Regelt bij op de EC' : 'Haalt het doel niet'}</span></div><p class="klein" style="margin:8px 0 0">${ec.ok ? 'Eén leiding en één klep per tray: elke tray krijgt altijd water met een beetje voeding. De EC-sensor bepaalt hoeveel concentraat de doseerpomp bijmengt.' : 'De EC is te laag: het concentraat is op of de doseerpomp hapert. Alle trays krijgen dan alleen water en groeien trager.'}</p>` + (isHost() ? '<p class="klein" style="margin:6px 0 0">Het doel pas je aan bij Instellingen.</p>' : '');
+    h = `<h3>EC van de voeding</h3><div class="r"><span>Gemeten</span><b>${komma(ec.waarde, 2)} mS/cm</b></div><div class="r"><span>Doel</span><span>${komma(ecDoel(), 1)} mS/cm</span></div><div class="r"><span>Meting</span><span>Continu, na de doseerpomp</span></div><div class="r"><span>Doseerpomp</span><span>${ec.ok ? 'Regelt bij op de EC' : 'Haalt het doel niet'}</span></div><p class="klein" style="margin:8px 0 0">${ec.ok ? 'Eén leiding en één klep per tray: elke tray krijgt altijd water met een beetje voeding. De EC-sensor bepaalt hoeveel concentraat de doseerpomp bijmengt.' : 'De EC is te laag: het concentraat is op of de doseerpomp hapert. Alle trays krijgen dan alleen water en groeien trager.'}</p>` + (isHost() ? '<p class="klein" style="margin:6px 0 0">Het doel pas je aan bij Instellingen.</p>' : '<p class="klein" style="margin:6px 0 0">Het doel stelt de host in.</p>');
   } else if (soort === 'conc') {
     const vr = voorraad(nu);
     h = `<h3>Concentraat</h3><div class="r"><span>Voorraad</span><b>${komma(vr.liters)} L</b></div><div class="r"><span>Verbruik</span><span>± ${komma(vr.verbruik)} L per dag</span></div><div class="r"><span>Op over</span><b>± ${meer(Math.floor(vr.dagen), 'dag', 'dagen')}</b></div><div class="r"><span>Levertijd</span><span>${CONFIG.levertijdDagen} dagen</span></div><p class="klein" style="margin:8px 0 0">Berekend uit het verbruik van de doseerpomp. Een niveausensor is niet nodig: het water komt onder druk uit de leiding.</p>`;
@@ -1188,7 +1190,7 @@ function toonPop(knop, soort) {
   } else if (soort === 'legende') {
     h = '<h3>Legende</h3>' + legendeHtml();
   } else if (soort === 'account') {
-    h = `<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span class="avatar">${isHost() ? 'H' : 'G'}</span><div><b>${isHost() ? 'Host' : 'Gast'}</b><div class="klein">${isHost() ? 'Sensoren, bediening, taken, bestellingen en financiën' : 'Serres en oogstplanning'}</div></div></div><div class="r"><span>Opslag</span><span>${Store.mode === 'gedeeld' ? 'Gedeeld, live' : 'Lokaal, alleen dit toestel'}</span></div><div class="r"><span>Simulatie</span><span>${simDatum()}</span></div><button class="knop wit" data-uitlog="1">Uitloggen</button>`;
+    h = `<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span class="avatar">${isHost() ? 'H' : 'M'}</span><div><b>${isHost() ? 'Host' : 'Medewerker'}</b><div class="klein">${isHost() ? 'Alles, ook bestellingen, financiën en instellingen' : 'Scannen, zaaien, oogsten en taken'}</div></div></div><div class="r"><span>Opslag</span><span>${Store.mode === 'gedeeld' ? 'Gedeeld, live' : 'Lokaal, alleen dit toestel'}</span></div><div class="r"><span>Simulatie</span><span>${simDatum()}</span></div><button class="knop wit" data-uitlog="1">Uitloggen</button>`;
   }
   p.innerHTML = h; p.hidden = false; popOpen = soort; popKnop = knop;
   knop.setAttribute('aria-expanded', 'true');
@@ -1220,8 +1222,8 @@ function renderLade(volledig) {
   const vorm = rol + (t ? ':tray:' + t.gezaaid + (t.verstopt ? 'v' : '') + (t.klep || '') + (t.lamp || '') : ':leeg');
   if (volledig || vorm !== ladeVorm) {
     ladeVorm = vorm;
-    box.innerHTML = t ? (isHost() ? trayHtml(p, s, t) : trayGastHtml(p, s, t)) : (isHost() ? leegHtml(p, s) : leegGastHtml(p, s));
-    if (!t && isHost()) updateVerwacht();
+    box.innerHTML = t ? trayHtml(p, s, t) : leegHtml(p, s);
+    if (!t) updateVerwacht();
   }
   if (t) updateLade(t);
 }
@@ -1278,23 +1280,6 @@ function trayHtml(p, s, t) {
   </div>
   <button class="tekstknop gevaar" data-actie="stop" id="v-stop">Teelt stoppen zonder oogst</button>`;
 }
-function trayGastHtml(p, s, t) {
-  const sp = SOORTEN[t.soort] || SOORTEN.radijs;
-  return kopHtml(p, s, `${esc(s.naam)}, ${esc(sp.naam.toLowerCase())}, <span id="v-dag"></span>`, '<span id="v-tegel" class="swatch"></span>') + `
-  <div>
-    <span id="v-pil" class="pil"></span>
-    <div class="groot"><span id="v-dagen" class="mono"></span><span id="v-dagenlbl" class="lbl"></span></div>
-  </div>
-  ${GROEI_HTML}
-  <div class="kaart">
-    <div class="veld"><span class="klein">Soort</span><b>${esc(sp.naam)}</b></div>
-    <div class="veld"><span class="klein">Gezaaid</span><span>${fmtDag(t.gezaaid)}</span></div>
-    <div class="veld"><span class="klein">Verwachte oogst</span><span id="v-oogstdatum"></span></div>
-  </div>
-  <div class="vul"></div>
-  <p class="klein c" style="margin:0">Sensoren en bediening zie je als host.</p>`;
-}
-
 function updateLade(t) {
   const x = sim(t, vNu());
   const zet = (id, v) => { const e = document.getElementById(id); if (e && e.textContent !== v) e.textContent = v; };
@@ -1348,12 +1333,6 @@ function leegHtml(p, s) {
   <div class="vul"></div>
   <button class="knop groen" data-actie="start">Teelt starten</button>`;
 }
-function leegGastHtml(p, s) {
-  return kopHtml(p, s, `${esc(s.naam)}, ${p.id}`, '<span class="swatch st-leeg"></span>') + `
-  <div><h2 class="titel">Leeg</h2><div class="klein" style="font-size:15px;margin-top:4px">Op deze tray groeit nu niets.</div></div>
-  <div class="vul"></div>
-  <p class="klein c" style="margin:0">Een teelt starten kan als host.</p>`;
-}
 function updateVerwacht() {
   const k = document.querySelector('input[name="soort"]:checked')?.value || 'radijs', e = $('#v-verwacht');
   if (e) e.textContent = `Oogst verwacht rond ${fmtDag(vNu() + SOORTEN[k].dagen * DAG)}. De AI stelt bij tijdens de groei.`;
@@ -1362,7 +1341,7 @@ function updateVerwacht() {
 function ladeActie(actie) {
   const t = Store.data.trays[ladeId], p = parseId(ladeId);
   if (actie === 'sluit') { location.hash = tabHash(tab); return; }
-  if (!isHost()) return;
+  if (!rol) return;
   if (actie === 'start') {
     const soort = document.querySelector('input[name="soort"]:checked')?.value || 'radijs';
     const best = $('#v-best')?.value || null;
@@ -1400,7 +1379,7 @@ function ladeActie(actie) {
   if (actie === 'oogst-terug') { $('#v-oogstknop').hidden = false; $('#v-oogstform').hidden = true; }
 }
 function bevestigOogst() {
-  const t = Store.data.trays[ladeId]; if (!t || !isHost()) return;
+  const t = Store.data.trays[ladeId]; if (!t || !rol) return;
   const gewicht = Math.round(+$('#v-gewicht').value);
   if (!(gewicht > 0)) { $('#v-gewicht').focus(); return; }
   const nu = vNu(), x = sim(t, nu);
@@ -1437,7 +1416,7 @@ function maakTaken(nu) {
   }
   const ec = ecMeting(), vr = voorraad(nu);
   if (ec.waarde < ecDoel() - 0.2 && !afgevinkt('ec', nu)) T.push({ prio: 3, st: 'probleem', titel: 'EC onder het doel', sub: `${komma(ec.waarde, 2)} mS/cm, doel ${komma(ecDoel(), 1)}. De doseerpomp haalt het doel niet: check het concentraat en de pomp.`, knop: ['Afvinken', 'klaar:ec'] });
-  if (!vr.onderweg && vr.dagen <= CONFIG.levertijdDagen) T.push({ prio: vr.dagen <= 1 ? 3 : 5, st: vr.dagen <= 1 ? 'probleem' : 'aandacht', titel: 'Concentraat bestellen', sub: `Nog ± ${meer(Math.floor(vr.dagen), 'dag', 'dagen')} voorraad, de levertijd is ${CONFIG.levertijdDagen} dagen.`, knop: ['Bestellen', 'bestel-conc'] });
+  if (!vr.onderweg && vr.dagen <= CONFIG.levertijdDagen) T.push({ prio: vr.dagen <= 1 ? 3 : 5, st: vr.dagen <= 1 ? 'probleem' : 'aandacht', titel: 'Concentraat bestellen', sub: `Nog ± ${meer(Math.floor(vr.dagen), 'dag', 'dagen')} voorraad, de levertijd is ${CONFIG.levertijdDagen} dagen.`, knop: ['Bestellen', 'bestel-conc'], beheer: true });
   for (const [sid, s] of Object.entries(serres)) (s.koud || []).forEach((n) => {
     const key = `koud-${sid}-${n}`;
     if (!afgevinkt(key, nu)) T.push({ prio: 8, st: 'aandacht', titel: `Node ${n} in ${s.naam} is te koud`, sub: '14,1 °C. Check de verwarming of tocht. De AI rekent met tragere groei.', knop: ['Afvinken', 'klaar:' + key] });
@@ -1447,7 +1426,7 @@ function maakTaken(nu) {
   for (const [id, b] of Object.entries(Store.data.bestellingen)) {
     if (b.geleverd) continue;
     const s = bestStatus(id, b, nu, vrij), sp = s.sp, dLever = s.leverDag - vandaag;
-    if (dLever <= 1) T.push({ prio: 3, st: dLever < 0 ? 'probleem' : 'oogst', titel: `Lever ${b.aantal} × ${sp.naam} aan ${b.klant}`, sub: `${dLever < 0 ? 'De leverdatum is voorbij' : dLever === 0 ? 'Vandaag' : 'Morgen'}. ${s.tekst}.`, knop: ['Geleverd', 'geleverd:' + id] });
+    if (dLever <= 1) T.push({ prio: 3, st: dLever < 0 ? 'probleem' : 'oogst', titel: `Lever ${b.aantal} × ${sp.naam} aan ${b.klant}`, sub: `${dLever < 0 ? 'De leverdatum is voorbij' : dLever === 0 ? 'Vandaag' : 'Morgen'}. ${s.tekst}.`, knop: ['Geleverd', 'geleverd:' + id], beheer: true });
     if (s.tekort > 0 && s.code !== 'telaat') {
       const dZaai = s.laatsteZaai - vandaag;
       const titel = `Zaai ${meer(s.tekort, 'tray', 'trays')} ${sp.naam.toLowerCase()} voor ${b.klant}`;
@@ -1455,14 +1434,14 @@ function maakTaken(nu) {
       if (s.code === 'plaats') T.push({ prio: 4, st: 'probleem', titel, sub: s.tekst, knop: ['Lege tray kiezen', 'zaai:' + id] });
       else T.push({ prio: dZaai <= 1 ? 4 : 9, st: dZaai <= 1 ? 'aandacht' : 'nieuw', titel, sub, knop: ['Lege tray kiezen', 'zaai:' + id] });
     } else if (s.code === 'telaat') {
-      T.push({ prio: 4, st: 'probleem', titel: `${b.klant}: te laat om nog te zaaien`, sub: `${meer(s.tekort, 'tray', 'trays')} ${sp.naam.toLowerCase()} tekort voor ${fmtDag(b.lever)}. Bel de klant of pas de bestelling aan.`, knop: ['Bekijken', 'tab:bestellingen'] });
+      T.push({ prio: 4, st: 'probleem', titel: `${b.klant}: te laat om nog te zaaien`, sub: `${meer(s.tekort, 'tray', 'trays')} ${sp.naam.toLowerCase()} tekort voor ${fmtDag(b.lever)}. Bel de klant of pas de bestelling aan.`, knop: ['Bekijken', 'tab:bestellingen'], beheer: true });
     }
   }
   for (const sid of Object.keys(serres).sort(sorteerSerres)) {
     const s = serres[sid], n = s.rijen * s.nodes * 6 - Object.values(Store.data.trays).filter((t) => t.serre === sid).length;
     if (n > 0) T.push({ prio: 10, st: 'leeg', titel: `${meer(n, 'lege tray', 'lege trays')} in ${s.naam}`, sub: 'Klaar om te zaaien.', knop: ['Zaaien', 'leeg:' + sid] });
   }
-  return T.sort((a, b) => a.prio - b.prio);
+  return T.filter((t) => isHost() || !t.beheer).sort((a, b) => a.prio - b.prio);
 }
 function taakHtml(t) {
   const chips = t.chips ? `<div class="chips">${t.chips.map((id) => `<button class="chip" data-act="open:${id}">${kortId(id)}</button>`).join('')}</div>` : '';
@@ -1693,7 +1672,7 @@ function renderPagina() {
   if (html !== paginaHtml) { paginaHtml = html; $('#pagina').innerHTML = html; }
 }
 function renderBadge() {
-  const n = isHost() ? maakTaken(vNu()).filter((t) => t.prio <= 8).length : 0;
+  const n = rol ? maakTaken(vNu()).filter((t) => t.prio <= 8).length : 0;
   document.querySelectorAll('.takenBadge').forEach((b) => { b.hidden = !n; b.textContent = n; });
 }
 /* ---- scanner ---- */
@@ -1719,7 +1698,10 @@ async function openScan() {
 }
 function sluitScan() {
   $('#scanner').hidden = true;
-  if (scanner) { const s = scanner; scanner = null; s.stop().then(() => s.clear()).catch(() => {}); }
+  if (!scanner) return;
+  const s = scanner; scanner = null;
+  // stop() gooit meteen een fout als de camera nooit gestart is (geen toestemming, geen camera)
+  try { Promise.resolve(s.stop()).then(() => s.clear()).catch(() => {}); } catch (e) { try { s.clear(); } catch (e2) { /* niets te wissen */ } }
 }
 
 /* ---- QR-codes afdrukken ---- */
@@ -1840,9 +1822,10 @@ function paginaActie(act) {
   const nu = vNu();
   if (soort === 'open') { location.hash = '#/t/' + arg; return; }
   if (soort === 'tab') { location.hash = tabHash(arg); return; }
-  if (!isHost()) return;
+  if (!rol) return;
   if (soort === 'klaar') { Store.zetTaak(arg, Math.round(nu)); toast('Afgevinkt'); }
   if (soort === 'toevoer') toevoerOpgelost(arg);
+  if (['bestel-conc', 'nieuw-best', 'geleverd', 'wis-best'].includes(soort) && !isHost()) return;   // beheer
   if (soort === 'bestel-conc') bestellen();
   if (soort === 'nieuw-best') nieuweBestelling();
   if (soort === 'geleverd') { const b = Store.data.bestellingen[arg]; if (b) { Store.zet('bestellingen', arg, { ...b, geleverd: Math.round(nu) }); toast(`Geleverd aan ${b.klant}`); } }
